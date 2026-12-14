@@ -1,12 +1,16 @@
-### Worktree and simulator cleanup
+# Worktree and simulator cleanup（worktree 与模拟器清理）`worktree-cleanup.md`
 
-1. Snapshot and audit. Record `df -h /`, then run `scripts/worktree-audit.sh [-b <pr-base-ref>] [repo-path]` (principle-build-the-lever). Without `-b` it checks `MERGED` against `origin/HEAD`, so pass `-b origin/<branch>` when PRs target another branch. It reads paths from `git worktree list`, never hand-typed, since a hand-typed `myrepo-worktrees/x` misses one that lives at `.cursor/worktrees/myrepo/x` (principle-encode-lessons-in-structure). It classifies each worktree by size, age, merge state, uncommitted work, PR state, and the newest chat that touched it, then suggests a bucket. The transcript scan is slow, so background it.
-2. The bucket is advice, not permission. The pinned and active chats are the real artifact (principle-prove-it-works). Get that set from the user or sidebar and cross-check every candidate. The lever has marked `safe` a worktree the user had pinned, so the pinned set wins.
-3. Verify usage before deleting. For every `verify-recent-chat` row, or anything you doubt, fan subagents out to read the transcripts and report whether the chat is pinned or ongoing and which worktrees it touches (principle-guard-the-context-window, transcripts are bulk). A pinned chat spawns arena and repro trees into sibling worktrees via background subagents, and those are in use even when their names never hit the sidebar. Pick each subagent's reasoning level for the job, per the Subagents section.
-4. Pause on irreversible loss. `wip:N` is N tracked uncommitted edits. Show the diff and get a decision first, since removing a clean worktree is recoverable from its branch but uncommitted work is gone. `scratch:N` is untracked throwaway, safe to drop, but name the files. Per Autonomy, clean and merged and not-in-use proceeds. `wip` and in-use pause.
-5. Prune the confirmed set. Per path, `git worktree remove --force <path>`. If the dir survives on ignored build artifacts, `rm -rf` it, then `git worktree prune`. Branch refs survive, so no commits are lost. Confirm with `df -h /` and re-list.
-6. Simulators and other reclaimers. Simulators are usually the next-biggest win. `xcrun simctl --set testing delete all` (XCTestDevices clones), `xcrun simctl delete unavailable`, and `xcrun simctl runtime list` then `runtime delete <id>` for old runtimes. More when needed: Xcode `DerivedData` and `iOS DeviceSupport`, `~/Library/Application Support/Cursor` (`state.vscdb.backup`, and `snapshots/roots/<root>` where a `<root>` named for a folder you opened as a workspace balloons), package caches (pnpm, uv, brew, yarn). Clear only caches the user has not said to keep.
+1. 快照并审计。记录 `df -h /`，然后跑 `scripts/worktree-audit.sh [-b <pr-base-ref>] [repo-path]`（principle-build-the-lever）。不带 `-b` 时按 `origin/HEAD` 检查 `MERGED`，所以 PR 以别的分支为 base 时传 `-b origin/<branch>`。它从 `git worktree list` 读路径，绝不手打——手打的 `myrepo-worktrees/x` 会漏掉住在 `.cursor/worktrees/myrepo/x` 的那个（principle-encode-lessons-in-structure）。它按大小、年龄、合并状态、未提交工作、PR 状态、最近触碰它的会话给每个 worktree 分类，然后建议一个桶。会话记录扫描很慢，放后台。
+2. 桶是建议，不是许可。被钉住与活跃的会话才是真制品（principle-prove-it-works）。从用户或侧栏拿那个集合，交叉核对每个候选。杠杆（审计脚本）曾把用户钉住的 worktree 标成 `safe`，所以钉住集合获胜。
+3. 删除前验证用途。对每个 `verify-recent-chat` 行、或任何你存疑的东西，扇出子智能体读会话记录，报告该会话是否被钉住或进行中、触碰了哪些 worktree（principle-guard-the-context-window，会话记录是重活）。被钉住的会话会通过后台子智能体把 arena 和 repro 树派生到兄弟 worktree，那些即使名字从未出现在侧栏也属于在用。按"子智能体"一节选档位与速度。
+4. 不可逆损失前暂停。`wip:N` 是 N 个已跟踪未提交的编辑。先展示 diff 拿决策——删干净的 worktree 能从分支恢复，未提交的工作没了就是没了。`scratch:N` 是未跟踪的一次性产物，可安全丢弃，但要报出文件名。按自主权：干净、已合并、不在用的直接进行。`wip` 与在用的暂停。
+5. 修剪已确认集合。逐路径 `git worktree remove --force <path>`。目录因被忽略的构建产物存活时 `rm -rf` 之，然后 `git worktree prune`。分支引用存活，无 commit 丢失。用 `df -h /` 确认并重列。
+6. 模拟器与其他回收源。模拟器通常是第二大的收益。`xcrun simctl --set testing delete all`（XCTestDevices 克隆）、`xcrun simctl delete unavailable`、`xcrun simctl runtime list` 后对旧运行时 `runtime delete <id>`。按需更多：Xcode `DerivedData` 与 `iOS DeviceSupport`、`~/Library/Application Support/Cursor`（`state.vscdb.backup`，以及 `snapshots/roots/<root>`——`<root>` 以你打开为 workspace 的文件夹命名时会膨胀）、包缓存（pnpm、uv、brew、yarn）。只清用户没说保留的缓存。
 
-This is the one playbook that deletes user state with no code review to catch a slip, so the gates above are the review.
+这是唯一一个在删除用户状态且没有代码评审兜底的剧本，所以上面的门禁就是评审。
 
-**Reply:** `df -h /` before and after with space reclaimed, the worktrees pruned, and a one-line reason for each held back (in-use by which chat, or uncommitted work).
+**回应：** 前后 `df -h /` 与回收空间、已修剪的 worktree、每个被扣住的一行理由（被哪个会话在用，或有未提交工作）。
+
+---
+
+> 本文是 22 个剧本之一。所有剧本的路由规则见 [`poteto-mode`](../SKILL.md)。

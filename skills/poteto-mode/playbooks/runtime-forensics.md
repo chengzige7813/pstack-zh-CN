@@ -1,11 +1,13 @@
-### Runtime forensics
+# Runtime forensics（运行时取证）`runtime-forensics.md`
 
-**You own the diagnosis. Instrument the live process, don't theorize from source.** The deliverable is a cited diagnosis, not a fix.
+**你拥有诊断。对活着的进程做仪表测量，不要从源码空想。** 交付物是有引证的诊断，不是修复。
 
-1. Capture the live signal on the matching surface via the control skill: a CPU profile for a spinning process, a heap snapshot for a leak, a CDP trace for a visual glitch. A real artifact, not a guess.
-2. Reduce the artifact to the smoking gun: the function on the hot path, the retainer chain from the leaked object to a GC root, the loop firing without input. Parse large artifacts in a subagent (the **guard-the-context-window** principle skill), keep the reduced finding in the main thread. Pick each subagent's reasoning level for the job, per the Subagents section.
-3. Prove the mechanism before believing it. Inject instrumentation via CDP eval on the running process, or hotfix the live code without reloading, to confirm the hypothesis cheaply.
-4. Map the finding back to source: file, symbol, the line that allocates or schedules.
-5. Throughput checkpoint stays one line: `throughput checkpoint: n/a, read-only forensics`.
+1. 通过 control 技能在对应交互面上抓活体信号：进程空转抓 CPU profile、泄漏抓堆快照、视觉毛刺抓 CDP trace。要真制品，不要猜。
+2. 把制品压缩到冒烟的枪口：热路径上的那个函数、从泄漏对象到 GC root 的引用链、没有输入也在触发的那个循环。大制品在子智能体里解析（**guard-the-context-window** 原则技能），主线程只留压缩后的发现。按"子智能体"一节选档位与速度。
+3. 相信机制之前先证明机制。通过 CDP eval 向运行中的进程注入仪表，或热修活代码不重载，廉价地确认假设。
+4. 把发现映射回源码：文件、符号、分配或调度的那一行。
+5. 吞吐检查点固定一行：`throughput checkpoint: n/a, read-only forensics`。
 
-**Reply:** the signal captured, the reduced finding, how you proved the mechanism, the source location, artifact paths. No fix unless asked. Hand back to Bug fix or Perf once the cause is known.
+**回应：** 抓到的信号、压缩后的发现、你怎么证明机制、源码位置、制品路径。不主动修，除非被要求。根因已知后交回 Bug fix 或 Perf issue。
+
+---

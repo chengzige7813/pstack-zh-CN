@@ -1,39 +1,39 @@
 ---
 name: benchmark-checklist
-description: "Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it. Use when you run a benchmark or report a speedup or regression you measured."
+description: 在汇报一个性能测量（瓶颈限制器、调优、限制、错误、可复现性、相关性，以及工作是否真的发生了）或据以行动之前，先审查它。当你跑了基准（benchmark），或要汇报你测出的加速或回退时使用。
 disable-model-invocation: true
 ---
 
-# Benchmark checklist
+## Benchmark checklist
 
-Use this when you produce a performance number: a PR's before and after, a regression claim, a hillclimb harness, or a library or config choice. Answer each question with evidence from a run, not a guess about the code.
+只要你产出一个性能数字就要用它：PR 的前后对比、一次回退论断、一个爬山（hillclimb）宿主，或一次库/配置选型。每个问题都用一次运行得来的证据回答，不是对代码的猜测。
 
-For a quick ballpark the user asked for, one run is enough. Still check questions 4 and 7, and say that it is one run. Skip the rest unless that run looks wrong. A choice between options is never a ballpark.
+用户要的只是快速量级（ballpark）的话，跑一次就够。仍要检查第 4、7 问，并说明这是一次运行。其余问题跳过，除非那次运行看起来不对。在选项之间做选型永远不算快速量级。
 
-## Before you run anything
+## 动手跑之前
 
-- Write down the claim you expect to make, in the words you would ship ("export is 30% faster at p50 on the 60k-row dataset"). The questions test that sentence.
-- Read the measurement script. Note what it times, counts, and ignores.
-- Check the load average with `uptime` and the core count with `nproc`. If the machine is busy, find out what is running. If you cannot stop it, interleave the sides so both see the same noise, and say so in the report.
+- 写下你预期要下的论断，用你会交付的措辞（"export 在 60k 行数据集上 p50 快了 30%"）。这些问题检验的就是那句话。
+- 读测量脚本。记下它计时什么、计数什么、忽略什么。
+- 用 `uptime` 查负载均值，用 `nproc` 查核数。机器忙的话，弄清在跑什么。停不掉的话，把两侧交错执行让它们看到同样的噪音，并在报告里说明。
 
-## The questions
+## 问题清单
 
-1. **Why not double?** Name the limiter. Profile in a run you do not report, because profilers and tracers slow the work down. Use CPU per process (`top`, `pidstat`), a runtime profiler (`node --cpu-prof`, `py-spy`, `perf`), I/O wait, and syscall counts (`strace -c` on Linux), then map the hot spot to source. Watch the load generator too: if it saturates first, you measured the load generator. If a change did not move the number, the limiter explains why, so find it before you call the change useless.
-2. **Was it tuned?** Run every side the way production runs it: release builds, production flags and env, batching and transaction settings, connection pools, caches as warm or cold as production sees them, and the same versions and data. If one side runs on defaults, you compared configurations, not implementations. A limiter that is a setting (a commit per row, a debug build, a missing index) means that side is untuned. Tune it and measure again before you pick a winner. If you cannot tune it, do not pick a winner from that run. When the user is choosing what to adopt, narrowing the claim to the code as it ships today does not fix this, because they adopt the option, not today's settings.
-3. **Did it break limits?** Do the arithmetic. Compare bytes per second with disk and network bandwidth, operations per second times cost per operation with your cores, and the time saved with the time the changed piece took. Removing a piece that takes 10% of the run can make the run at most about 11% faster. A result past a limit measured something other than the work, such as a cache, a no-op, or a bug.
-4. **Did it error?** Count failures and non-success responses, and check that outputs are correct, not just present. Rejections are often fast, and timeouts and retries are slow. If the script does not count errors, add the count.
-5. **Does it reproduce?** Run each side at least 5 times, alternating (A, B, A, B, and so on) so warmup, lazy initialization, caches, and drift favor neither. Report the median and range. A gap smaller than the run-to-run variation is no measurable difference. When the call is close, use a rank-sum test or the harness's own statistics.
-6. **Does it matter?** Next to any micro result, measure the end-to-end path a user waits on, with realistic data sizes and concurrency, and report the micro result as a share of the whole. A helper that takes 1% of a request can make the request at most 1% faster, however fast the helper gets.
-7. **Did it even happen?** Confirm the work ran inside the timed region: the request reached the server, the rows were written, the bytes were read, and the code used the result. Lazy code (generators nobody iterates, promises nobody awaits, results the JIT can discard) and timeouts produce numbers for work that never happened.
+1. **为什么不再快一倍？** 点名限制器（limiter）。在你不上报的那次运行里做剖析（profile），因为剖析器与追踪器会拖慢工作。用每进程 CPU（`top`、`pidstat`）、运行时剖析器（`node --cpu-prof`、`py-spy`、`perf`）、I/O 等待、系统调用计数（Linux 上 `strace -c`），然后把热点映射到源码。负载生成器也要盯：它先饱和的话，你测到的是负载生成器。某个改动没有推动数字，限制器能解释原因，所以在断言这个改动没用之前先找到它。
+2. **调过优吗？** 每一侧都按生产方式跑：release 构建、生产 flag 与环境变量、批处理与事务设置、连接池、与生产一致的热/冷缓存，以及相同的版本与数据。一侧跑在默认配置上，你比的是配置，不是实现。限制器是一个设置（每行一次 commit、debug 构建、缺索引）就意味着那一侧没调优。选出赢家之前先调优再测。调不了的话，不要从那次运行里选赢家。用户在选型要采纳的东西时，把论断收窄到"今天交付的代码"解决不了这个问题，因为他们采纳的是那个选项，不是今天的设置。
+3. **撞到物理上限了吗？** 做算术。把每秒字节数与磁盘和网络带宽对比，把每秒操作数乘以每次操作成本与你拥有的核数对比，把省下的时间与被改那部分花掉的时间对比。移除一个占整次运行 10% 的部分，至多让运行快约 11%。超出某个上限的结果测到的是别的东西：缓存、no-op 或一个 bug。
+4. **出错了吗？** 统计失败与非成功响应，并确认输出正确，不只是存在。拒绝往往很快，超时和重试很慢。脚本不数错误的话，把计数加上。
+5. **可复现吗？** 每侧至少跑 5 次，交替进行（A、B、A、B……），让预热、惰性初始化、缓存和漂移都不偏向任何一侧。报告中位数与极差。小于运行间波动的差距不算可测差异。结论接近时，用秩和检验或宿主自带的统计。
+6. **重要吗？** 任何微观结果旁边，都要测用户等待的端到端路径，用真实的数据规模与并发，并把微观结果汇报为整体的一个占比。占请求 1% 的辅助函数，无论变得多快，至多让请求快 1%。
+7. **工作真的发生了吗？** 确认工作跑在计时区间内：请求到达了服务器、行写进了库、字节读了出来、代码用上了结果。惰性代码（没人迭代的生成器、没人 await 的 promise、JIT 可以丢弃的结果）与超时会产生"工作从未发生"的数字。
 
-## Report
+## 报告（Report）
 
-- Lead with the verdict: faster, slower, no measurable difference, or inconclusive.
-- Give the number with its unit, the run count, the range, and the limiter. For example, "p50 41 ms → 33 ms, median of 7 runs per side, range 32 to 35 ms after, bound by JSON parsing on one core."
-- Call the verdict inconclusive when you claim a difference but cannot name the limiter, when a side ran untuned, or when you could not check questions 4 and 7. Name the gap.
-- Keep a PR body to one primary number. Put the runs, range, and limiter evidence in a linked artifact or notes file.
+- 先给结论：更快、更慢、无可测差异，或无法定论。
+- 给出数字及其单位、运行次数、极差和限制器。例如："p50 41 ms → 33 ms，每侧 7 次运行的中位数，之后极差 32 到 35 ms，受限于单核 JSON 解析。"
+- 以下情形把结论标为无法定论：你声称差异却点不出限制器；某侧没调优就跑了；或你没法检查第 4、7 问。说明缺口在哪。
+- PR 正文只保留一个主数字，按 **Opening a PR** 剧本（playbook）的要求。把运行、极差和限制器证据放进一个链接的制品（artifact）或笔记文件。
 
-## Other perf material
+## 其他性能材料
 
-- Vet the **Perf issue** playbook's baseline before the playbook plans from it, and every number after that.
-- Vet the **Hillclimb** playbook's harness before it is frozen. The frozen harness then prints error and work counts, so each keep-or-revert checks questions 4 and 7 for free.
+- **Perf issue** 剧本拿基线做计划之前，先审查那份基线；之后的每一个数字也一样。
+- **Hillclimb** 剧本的宿主冻结之前先审查它。冻结后的宿主会打印错误与工作量计数，于是每次保留还是回退的判断都免费过一遍第 4、7 问。

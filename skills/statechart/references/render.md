@@ -1,16 +1,16 @@
-# Render a chart
+# 渲染图表
 
-Install the npm package `pele@1.9.0` once outside the repo. Use Pele to render each `.mmd` file you show, and write each SVG beside its `.mmd` file with the same base name. Give each SVG to the operator. See the [Pele API](https://pele.run/api). Pass `{ limit: 1_000_000, outputLimit: 8_000_000, maxEdges: 10_000 }` to `render`, because Pele's defaults are too small for a 500-state chart. When Pele throws a `PeleError`, show the operator the Mermaid text and the error.
+在仓库外安装一次 npm 包 `pele@1.9.0`。使用 Pele 渲染要展示的每个 `.mmd` 文件，并在同目录下写入同名 SVG。将每个 SVG 提供给操作者。参阅 [Pele API](https://pele.run/api)。调用 `render` 时传入 `{ limit: 1_000_000, outputLimit: 8_000_000, maxEdges: 10_000 }`，因为 Pele 默认值不足以渲染 500 个状态的图表。Pele 抛出 `PeleError` 时，向操作者展示 Mermaid 文本和错误信息。
 
-## Colors
+## 颜色
 
-Pele ignores Mermaid `theme` and `themeVariables`. Set `--pele-*` CSS variables on `.pele`, as listed in the [Pele theming reference](https://pele.run/theming).
+Pele 忽略 Mermaid 的 `theme` 和 `themeVariables`。按 [Pele 主题参考](https://pele.run/theming)列出的变量，在 `.pele` 上设置 `--pele-*` CSS 变量。
 
-For TLA+ `stateDiagram-v2` charts, each state gets its group color class, such as `class sN teal`. Bad states get `breaks` or `mayBreak`, shortest bug paths get `bugPath`, and states repeated forever by a `PROPERTY` counterexample get `repeats`. Only `breaks` and `mayBreak` have `classDef` lines in the `.mmd` file.
+对于 TLA+ `stateDiagram-v2` 图表，每个状态都使用其分组颜色类，例如 `class sN teal`。错误状态使用 `breaks` 或 `mayBreak`；最短缺陷路径使用 `bugPath`；`PROPERTY` 反例中无限重复的状态使用 `repeats`。`.mmd` 文件中只有 `breaks` 和 `mayBreak` 带有 `classDef` 行。
 
-For Lean 4 `flowchart TD` charts, `lemmas.mmd` and `proof.mmd` emit `classDef` and `class` lines for `target`, `goalRoot`, `subRoot`, `termRoot`, `closed`, `sorry`, `error`, `open`, `axiom`, `native`, `restsOn`, `doubtPath`, `folded`, `stub`, and `note`. Flowchart nodes render as `rect`, `polygon`, or `circle`, so the CSS rules below match all three.
+对于 Lean 4 `flowchart TD` 图表，`lemmas.mmd` 和 `proof.mmd` 会为 `target`、`goalRoot`、`subRoot`、`termRoot`、`closed`、`sorry`、`error`、`open`、`axiom`、`native`、`restsOn`、`doubtPath`、`folded`、`stub` 和 `note` 输出 `classDef` 与 `class` 行。流程图节点会渲染为 `rect`、`polygon` 或 `circle`，因此下方 CSS 规则对三种形状都适用。
 
-Pele writes `classDef` colors as inline `style` attributes, which take precedence over normal CSS rules. The mark rules below use `!important` so dark mode overrides those inline colors, and come after group colors so marks show over them. Put this `<style>` block first inside the root `<svg>` element so the SVG is valid XML and follows the viewer's light or dark theme.
+Pele 将 `classDef` 颜色写成内联 `style` 属性，其优先级高于普通 CSS 规则。下方标记规则使用 `!important`，使深色主题覆盖这些内联颜色；并放在分组颜色之后，以便标记显示在分组颜色之上。将此 `<style>` 块放在根 `<svg>` 元素内部最前面，确保 SVG 是有效 XML，并遵循查看器的明暗主题。
 
 ```css
 .pele {

@@ -1,15 +1,23 @@
 ---
 name: principle-model-the-domain
-description: "Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files."
+description: 编写有状态逻辑、分支繁多，或多个文件重复同一种形态假设时应用。
 disable-model-invocation: true
 ---
+**适用时机**：写有状态逻辑，或代码分支很多、或在多文件间重复同一形状假设时。
 
-# Model the Domain
+把真实领域编码进一个数据结构，而不是散落在条件判断里。匹配领域的结构让非法状态不可表示，并删掉分支。写代码时选它很便宜；之后再恢复它看起来像一次重构，于是被无限推迟。
 
-Encode the domain in a data structure instead of scattering it across conditionals. The right structure makes invalid states unrepresentable and deletes branches.
+够向：
 
-Reach for a state machine instead of scattered booleans or phase checks, a typed model instead of loose parameters, a map, registry, or discriminated union instead of branching spread across files, a reducer instead of ad hoc mutations, and an index, queue, or normalized collection where the access pattern calls for it.
+- 用状态机，不用散落的布尔量、阶段、生命周期检查。
+- 用带类型的模型，不用松散参数或重复的形状假设。
+- 用 map、注册表、查找表、可判别联合，不用散落多文件的分支。
+- 用 reducer 或命令/事件模型，不用临时的状态变更。
+- 用围绕一份领域知识组织的模块，不用"加载、校验、转换、保存"这样的顺序。执行顺序不是所有权。
+- 用一个小的模块边界收拢重复的行为、所有权或不变式。
+- 访问模式需要时，用队列、缓存、索引、图、树或规范化集合。
+- 任何其他合适的结构。都不合适时，弄清代码绝不允许什么、数据怎么被读，然后找到恰好编码这两件事的结构。
 
-Do not force it. Keep boring code when the shape is clear, local, and unlikely to grow, and distrust an abstraction that adds indirection without removing branches or invalid states.
+不硬造抽象。当前形状已经清晰、局部、不太会长时，无聊的代码就留着。对"加了间接层却没删掉分支、重复规则、非法状态或生命周期风险"的抽象保持怀疑。
 
-The sign that you skipped this: a feature that grows an if/else chain by one more branch, or a second boolean that must stay in sync with the first.
+跳过本条的标志：一个新功能让已有的 if/else 链长出一个分支，或第二个必须与第一个保持同步的布尔量。按时间分解是另一个标志：以阶段命名的模块在多个步骤里重复同样的领域规则。

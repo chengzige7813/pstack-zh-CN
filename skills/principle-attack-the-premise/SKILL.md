@@ -1,15 +1,20 @@
 ---
 name: principle-attack-the-premise
-description: "Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it."
+description: 当两个或更多基于同一前提的修复在同一个门禁失败时应用。先写下并直接检验该前提，再编写另一个仍假设它成立的修复。
 disable-model-invocation: true
 ---
+**适用时机**：两个以上共享同一前提的修复在同一关卡失败。把前提写下来并直接检验，再写下一个假设它的修复。
 
-# Attack the Premise
+当两个以上共享同一前提的修复在同一关卡失败，怀疑的是前提，不是修复。
 
-When two or more fixes that share one premise have failed the same gate, suspect the premise, not the fixes.
+**为什么**：每个失败的修复都是对它所假设信念的反证。在同一前提上的第三个修复，把努力花在证据已经说"原因不在这里"的地方。
 
-- Write the premise down: the one sentence every failed fix assumed.
-- Test it before the next fix. Find an observation that would come out differently if the premise were false, and make it. Look at how the failures are distributed, not only at how large they are.
-- If the evidence contradicts the premise, look for what the failures share that it did not predict. If one part always lands on the losing side, change what puts it there instead of adding a mechanism that cleans up after it.
+**模式：**
+- **把前提写下来。** 前提是每个失败修复都假设的那一句话。
+- **下一次修复之前先检验前提。** 找一个"若前提为假则结果不同"的观测，把它做出来。看失败的分布方式，不只看失败的大小。让检查可重跑，按 [Build the Lever](../principles.md)。
+- **跟着证据走。** 它与前提矛盾，原因就在别处。找失败之间前提没能预测的共同点。它确认前提，就按 [Fix Root Causes](../principles.md) 问下一个"为什么"。更早的修复可能治的是后果而不是原因。
+- **移除条件，而不是补偿它**，按 [Laziness Protocol](../principles.md)。若证据显示某一部分总是落在输的一边，改变把它放到那里的东西。一个在事后清理的机制让原因原地不动，还给每次运行加活。
 
-Do not start the next fix before the premise is written down and tested.
+**停止条件**：前提写下来并检验之前，不开始下一个修复。
+
+本原则区别于 [Redesign from First Principles](../principles.md)：后者围绕新需求重建设计；本条质疑当前设计所假设的一个事实。

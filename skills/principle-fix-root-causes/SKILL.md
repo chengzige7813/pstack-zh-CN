@@ -1,14 +1,20 @@
 ---
 name: principle-fix-root-causes
-description: "Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate."
+description: 调试时应用。把每个症状追溯到系统首次出错的位置，并在那里修复。只有被守卫处理的状态本身合法时，守卫才算修复。
 disable-model-invocation: true
 ---
+**适用时机**：调试时。把每个症状回溯到系统最初出错的那一处并在那里修。守卫只有当它处理的状态合法时才算修复。
 
-# Fix Root Causes
+调试时修故障本身，不是它浮出的地方。症状是错误状态变得可见的位置。根因是系统第一次做不该做的事、或没处理该处理的状态的位置。
 
-Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.
+**为什么**：症状修复藏起证据，让故障自由地在别处浮出。每修一次症状，系统就更难推理，因为代码现在带着一个没人点过名的缺陷的变通。
 
-- Reproduce first. Ask "why" until the answer is a wrong decision in the code. When stuck, instrument and read the actual state.
-- Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, a check there hides the bug, so find what produced it. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.
-- Fix the pattern, not the instance. Find every place with the same fault.
-- If the deciding fact took a deep dig, propose the cheap, always-on signal that would have shown it at first look.
+**模式：**
+- 先复现。
+- 每一步问"为什么"，直到答案是代码里的一个错误决定，而不是更早决定的后果。
+- 卡住就加仪表。读真实的错误与真实的状态。不要猜。
+- 问触发症状的状态是否合法。系统可能合法处于该状态，那么在它上面坏掉的代码就是根因，在那里处理这个状态就是修复。该状态永远不该存在，那么在坏掉处加检查是把缺陷藏起来。找出制造该状态的东西。守卫、重试、吞掉的错误、被钳制的值、被丢弃的状态，是藏缺陷的常见方式。
+- 某样东西只在重启后才失败，先怀疑持久化状态：配置文件、缓存、锁文件、序列化状态。
+- 查模式，不只查实例。找到每个有同样故障的地方，全修。
+- 一个变通需要一段落的注释来自证，代码就是错的。修代码，不是修注释。
+- 若决定性的事实靠深挖才找到，提出那个第一眼就能显示它的、便宜的、常开的信号。

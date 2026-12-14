@@ -1,13 +1,20 @@
 ---
 name: principle-foundational-thinking
-description: "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious."
+description: 编写逻辑之前应用，包括选择核心类型和数据结构、安排脚手架与功能工作的顺序，以及判断并发参与者共享什么。先选对数据结构，让下游代码变得清晰。
 disable-model-invocation: true
 ---
+**适用时机**：写逻辑之前：选择核心类型与数据结构、排序脚手架与功能的先后、追问并发参与者共享什么。把数据结构做对，下游代码就会变得显然。
 
-# Foundational Thinking
+**结构性决策**保护期权价值。**代码级决策**保护简单性。
 
-Get the data shape right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths. DRY the structure, not every line.
+**数据结构先行。** 写逻辑之前把数据形状做对。尽早定义核心类型，追每一个访问模式，选与主导路径匹配的结构。
 
-Before sharing state between actors, ask what happens if another actor modifies it concurrently. If the answer is not "nothing", isolate.
+代码级上，对结构做 DRY，不是对每一行。类型与数据模型应当收敛。三句相似的话仍胜过一个过早的抽象。偏好显式而非聪明。测行为与边界，不测行数。
 
-Scaffold first. Whatever helps every later phase (CI, tests, shared types) goes first, after removing dead code. Keep commits small and single-purpose.
+**并发推论。** 在参与者之间共享状态之前，问："另一个参与者并发修改它会怎样？"若答案不是"什么都不会"，就隔离。
+
+**脚手架先行。** 若某样东西帮到之后每个阶段，先做它。问"之后每个阶段都因它存在而受益吗？"CI、lint、测试基础设施、共享类型是脚手架。为期权价值排序：setup 在功能之前，测试在修复之前。commit 保持小而单一目的。
+
+每个增量应落地一个连贯的抽象，或加深一个已有的抽象。不要把新能力以特例协调的方式摊到各调用方。
+
+减法先于脚手架。先删死代码，再打地基。

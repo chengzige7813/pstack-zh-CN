@@ -1,132 +1,132 @@
-# Recipes and pitfalls
+# 配方与常见问题
 
-Prompts worth copying, then the mistakes everyone makes once. Swap in your own paths and finish conditions. The recipes are deliberately informal. That's how they get typed in practice, and the skills read intent fine.
+值得照抄的 prompt，然后是每个人都会犯一次的错误。把其中的路径与完成判据换成你自己的。配方刻意写得随意——实际使用时人们就是这么敲的，技能读得懂意图。
 
-![She tastes a finished dish while robots cook from a recipe box, with pinned cards reading /how, /tdd, and /loop above the counter.](./images/recipes.jpg)
+图示：她尝了一道成品菜，机器人按配方盒做菜，台面上方钉着写着 /how、/tdd、/loop 的卡片。
 
-## Understand an unfamiliar subsystem
+### 理解一个陌生子系统（Understand an unfamiliar subsystem）
 
 ```text
 use /how first to understand how this initialization works. then use /why to figure out why it broke recently.
 ```
 
-Mechanics first, history second. Each skill's report tells you which sources it searched, so you know what the answer is grounded in.
+先弄机制，再问历史。每个技能的报告都会告诉你它搜了哪些来源，所以你知道答案建立在什么之上。
 
-## Restate a noisy report before touching code
+### 动代码前先复述一份吵闹的报告（Restate a noisy report before touching code）
 
 ```text
 /poteto-mode read this thread. restate the underlying issue in your own words, in plain english. don't change any code yet.
 ```
 
-A misreading shows up in the restatement, where it costs one message to correct. Keep your own theory to yourself until the agent has stated its own. `/in-your-own-words` asks for the restatement alone, with no playbook.
+误读会在复述里现形，纠正它只花一条消息。在 agent 说出自己的理论之前，别把你的猜想说出口。只要复述、不要剧本，用 `/in-your-own-words`。
 
-## Sharpen a prompt before you send it
+### 发送前磨尖一个 prompt（Sharpen a prompt before you send it）
 
 ```text
 /sharpen write the onboarding doc for the new billing service.
 ```
 
-The agent names what an expert would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. It hands back your prompt rewritten to ask for that and doesn't do the task. Send the rewrite when it reads right.
+agent 会点名专家会做但你没要求的事、他们会从什么最原始的材料出发、他们的方法与工具、以及一个证明结果正确的外部检查。它把你的 prompt 重写为索要这些内容，而不执行任务。重写稿读着对了就发。
 
-## Prototype before you pick
+### 先原型再挑选（Prototype before you pick）
 
 ```text
 /poteto-mode prototype a few options for the settings layout. put them behind a switcher and send me screenshots of each.
 ```
 
-You pick from things that run, not from descriptions. The agent answers its own layout and timing questions along the way.
+你从能跑的东西里挑，不从描述里挑。agent 顺路回答自己遇到的布局与时机问题。
 
-## Turn a settled design into a plan
+### 把定稿的设计变成计划（Turn a settled design into a plan）
 
 ```text
 /poteto-mode turn this design into a plan. small verifiable PRs, each with its own proof.
 ```
 
-Ask only after the design settles. The plan is the deliverable, and it names the playbook that will execute it.
+设计定稿之后再要。计划的交付物就是这个计划本身，它会点名将来执行它的剧本。
 
-## Get a second opinion on a design
+### 给设计找第二意见（Get a second opinion on a design）
 
 ```text
 ask /arena for a second opinion on this thread and our approach
 ```
 
-Your current design becomes one candidate among several, and the synthesis tells you whether the panel found something better or confirmed what you had. It costs little next to a design that is expensive to reverse.
+你当前的设计成为若干候选之一，综合结论会告诉你评审面板是找到了更好的、还是确认了你原有的。相对一个难以回退的设计，这点成本不值一提。
 
-## Check independent slices in parallel
+### 并行检查相互独立的切片（Check independent slices in parallel）
 
 ```text
 /swarm check every package under packages/ against its check.sh. one worker per package. one report.
 ```
 
-Each worker owns one package. The parent waits for every slice and returns one `PASS`, `ISSUES`, or `BLOCKED` report instead of raw worker dumps.
+每个 worker 负责一个包。父级等所有切片跑完，返回一份 `PASS`、`ISSUES` 或 `BLOCKED` 的汇总报告，而不是把 worker 的原始输出倒给你。
 
-## Review a branch skeptically
+### 带着怀疑评审一个分支（Review a branch skeptically）
 
 ```text
 /interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's an actual bug or regression in behavior.
 ```
 
-The qualifiers do real work. "don't change anything yet" keeps it read-only, and the nitpick rule pre-filters the noise so the verified findings are worth your time.
+限定词都在干真活。"don't change anything yet" 保持只读，"no nitpicks" 这条规则预先滤掉噪声，让验证过的发现值得你花时间。
 
-## Fix a bug through a failing test
+### 通过一个失败的测试修 bug（Fix a bug through a failing test）
 
 ```text
 /poteto-mode repro the duplicate write first. if there's a cheap test path, /tdd it. then fix and rerun.
 ```
 
-"if there's a cheap test path" matters. Forcing a test through brittle mocks proves less than running the real command, and the playbook is allowed to say so.
+"if there's a cheap test path" 这半句有用。逼着测试穿过脆弱的 mock，证明力不如跑真实命令，剧本有权这么说。
 
-## Repro and fix a report with proof
+### 带证据复现并修复一份报告（Repro and fix a report with proof）
 
 ```text
 /poteto-mode repro this with /verify-<app>. if it repros on main, fix it and show me a video as proof.
 ```
 
-"if it repros on main" lets the run stop early when the bug is already gone. The video lets you check the fix before you read the diff.
+"if it repros on main" 让运行在 bug 已经消失时提前收工。视频让你在读 diff 之前先检查修复效果。
 
-## Prove a property tests rarely reach
+### 证明测试很少触及的性质（Prove a property tests rarely reach）
 
 ```text
 /create-formal-verification-skill the retry queue. a message must never be delivered twice.
 ```
 
-You get one property checked in every case within a stated scope, a counterexample in your code's terms if the code already breaks it, and a project skill the next agent runs on any change to that code.
+你得到：在声明范围内的每一种情况下都检查一个性质；如果代码已经违反它，得到一个用你代码术语写出的反例；外加一个项目技能，之后任何 agent 改这段代码都会跑它。
 
-## Vet a number before you post it
+### 发出去之前审一个数字（Vet a number before you post it）
 
 ```text
 /benchmark-checklist vet this 40% speedup before it goes in the pr description
 ```
 
-You get faster, slower, no measurable difference, or inconclusive, with the run count, the range, and what limits the number.
+你得到：更快、更慢、无可测量差异或不可判定，外加运行次数、数值区间、以及是什么在限制这个数字。
 
-## Stop correcting the same mistake
+### 停止重复纠正同一个错误（Stop correcting the same mistake）
 
 ```text
 /correct agents keep adding new config flags without registering them in the schema
 ```
 
-The fix lands in the repo as architecture, a type, a lint, or a test, so the next agent can't make the mistake.
+修复以架构、类型、lint 或测试的形式落进仓库，下一个 agent 就犯不了这个错。
 
-## Ask how without starting the work
+### 只问怎么走、不启动工作（Ask how without starting the work）
 
 ```text
 /poteto-help how do i get poteto-mode to stay on every turn?
 ```
 
-You get an answer, a prompt to send, and a link to the source. Nothing runs until you send that prompt.
+你得到一个答案、一个可发送的 prompt、一个指向来源的链接。你不发那个 prompt，什么都不跑。
 
-## Keep a run honest while you're away
+### 你不在时让运行保持诚实（Keep a run honest while you're away）
 
 ```text
 im going to bed, keep going autonomously until every fixture passes. do not stop. keep a decision log i can audit in the morning.
 ```
 
-The full contract is on the [overnight page](./07-overnight.md). The short form works once the task and finish condition are already in the conversation.
+完整契约在"睡觉时干活"页（07-overnight.md）。任务与完成判据已经在对话里时，短版就够用。
 
-## Redirect a drifting run
+### 拉回一次漂移的运行（Redirect a drifting run）
 
-Steering prompts are one line:
+转向 prompt 只有一行：
 
 ```text
 i said the goal is to repro. i did not ask for a fix yet.
@@ -140,43 +140,45 @@ apply prove it works. show me the real output, not the build log.
 /unslop that, no emdashes
 ```
 
-You rarely need more words. You need the right name, and [the principles page](./08-principles.md) is the vocabulary.
+你很少需要更多字。你需要的是对的名字，原则页（08-principles.md）就是那份词汇表。
 
-## Get the reply in plain words
+### 让回复说人话（Get the reply in plain words）
 
 ```text
 /bro
 ```
 
-That's the whole prompt. [`/bro`](../../skills/bro/SKILL.md) restates the last message like one human talking to another, no jargon, shorter. Use it when a reply is technically thorough and you still don't know what it said.
+整条 prompt 就是这两个词。[`/bro`](../../skills/bro/SKILL.md) 把最后一条消息复述得像一个人对另一个人说话，没有术语，更短。当一条回复技术上很详尽、你却还是不知道它说了什么时，用它。
 
-## Catch up on a chat you left running
+### 接上一个你放着跑的 chat（Catch up on a chat you left running）
 
 ```text
 /ketchup
 ```
 
-[`/ketchup`](../../skills/ketchup/SKILL.md) tells you in plain words what changed since your last message, then lists each call waiting on you with its pick, evidence, and risk. It changes nothing while it reports.
+[`/ketchup`](../../skills/ketchup/SKILL.md) 用平实的话告诉你，自你上一条消息以来发生了什么，然后逐项列出等你裁决的调用、它的选择、证据与风险。报告期间它什么都不改。
 
-To watch the catch-up instead, run [`/ketchup-video`](../../skills/ketchup-video/SKILL.md). It shows what happened in a short subtitled video of slides, and lists the calls waiting on you as text under it.
+想"看"这份小结，跑 [`/ketchup-video`](../../skills/ketchup-video/SKILL.md)。它用一组带字幕的幻灯片短视频展示发生了什么，并把等你裁决的调用以文字列在视频下面。
 
-## The pitfalls
+### 那些坑（The pitfalls）
 
-- **Enumerating skills in the prompt.** "use /architect then /arena then /interrogate" reorders steps the playbook already sequences. State the goal and constraints. Name a skill only to override a default.
-- **A vague finish condition.** "make it better" gives `/loop` nothing to check. Give a command or artifact that can pass or fail.
-- **Leading with your theory of the cause.** The agent searches wherever you pointed. Ask it to restate the problem first, then share your hunch.
-- **Taking the first design.** One attempt locks in the first shape the model thought of. Ask for prototypes or `/architect` and pick from evidence.
-- **Polishing an abstract plan.** Adversarial review of a plan with no code behind it invents risks that will never happen. Settle the open questions with prototypes, then review what got built.
-- **Parallel agents in one worktree.** They overwrite each other, and nobody can tell which agent changed what. Run them as cloud agents, or say "own worktree per attempt".
-- **Looping before you trust the loop.** A loop that can't verify its own work only makes unchecked work faster. Get the verification skill working first.
-- **Trusting an unvetted number.** A warm cache or a skipped code path can fake a speedup. Run `/benchmark-checklist` before the number goes anywhere.
-- **Correcting the same mistake by hand.** A correction in chat helps one run. `/correct` fixes the repo so no later run repeats it.
-- **Using `/arena` for coverage.** `/arena` repeats one design or code brief, then picks a base and grafts the best parts. `/swarm` partitions slices or declared race arms and aggregates one report.
-- **Accepting every review comment.** Bots and humans both file real catches and noise in one list. `/interrogate` keeps only the findings a rerun proves and lists what it dropped and why, and you can override either way.
-- **Treating `auto` as a model slug.** `auto` and `inherit-parent` mean "omit the model field so the subagent inherits the parent chat model." [Setup](./01-setup.md) covers the roles.
-- **Reporting success off a green build.** A build proves it compiles. Ask for the real command, flow, stored value, or profile, and expect the evidence in the reply.
-- **Writing a `SKILL.md` freehand.** Route it through the [Authoring or modifying a skill playbook](../../skills/poteto-mode/playbooks/authoring-a-skill.md) so validation and review happen.
+- **在 prompt 里枚举技能。**"use /how then /architect then /arena" 会重排剧本本已排好顺序的步骤。说目标与约束。只在要覆盖某个默认时才点名技能。
+- **含糊的完成判据。**"make it better" 让 `/loop` 没东西可查。给一条能通过或失败的命令或制品。
+- **上来就抛你的成因理论。**agent 会去你指的地方搜。先让它复述问题，再分享你的猜想。
+- **接受第一个设计。**一次尝试就锁死模型最先想到的形状。要原型、或跑 `/architect`，从证据里挑。
+- **打磨一份抽象计划。**对没有代码支撑的计划做对抗性评审，会编造永远不会发生的风险。用原型解决悬而未决的问题，再评审建出来的东西。
+- **多个并行 agent 挤一个 worktree。**它们互相覆盖，没人说清哪个 agent 改了什么。让它们跑成云子智能体，或明说 "own worktree per attempt"。
+- **还没信任循环就开循环。**不能验证自身工作的循环，只会更快地产出没人检查过的工作。先把验证技能跑通。
+- **相信没审过的数字。**热缓存或被跳过的代码路径能伪造加速。数字见人之前先跑 `/benchmark-checklist`。
+- **手工纠正同一个错误。**chat 里的一次纠正只帮一次运行。`/correct` 修的是仓库，之后的运行不会再犯。
+- **拿 `/arena` 做覆盖。**`/arena` 重复的是同一个设计或代码任务简报，然后挑一个基底、嫁接最好的部分。`/swarm` 划分切片或声明的竞速臂，聚合出一份报告。
+- **接受每一条评审意见。**bot 与人类都会把真发现和噪声混进同一份清单。`/interrogate` 只保留重跑能证明的发现，并列出它丢弃了什么、为什么；无论保留还是丢弃，你都可以推翻。
+- **把 `auto` 当模型 slug。**`auto` 与 `inherit-parent` 的意思是"省略 model 字段，让子智能体继承父级 chat 的模型"。安装篇讲各个角色。
+- **拿绿灯构建报告成功。**构建只证明能编译。要真实命令、真实流程、存储的值或性能画像，并要求证据出现在回复里。
+- **徒手写 `SKILL.md`。**走"创作或修改技能"剧本（authoring-a-skill.md）那条路，让验证与评审都真正发生。
 
-That's the guide. If you skipped ahead, go back to [setup](./01-setup.md) and run one real task. The habits stick from use, not from reading.
+这就是指南的全部。如果你是跳着翻到这里的，回到安装篇（01-setup.md）跑一个真实任务。这些习惯靠使用养成，不靠阅读。
 
-Back to the [guide index](./README.md).
+回到指南总目录（README.md）。
+
+---

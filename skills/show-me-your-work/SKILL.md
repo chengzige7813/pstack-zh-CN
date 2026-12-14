@@ -1,27 +1,29 @@
 ---
 name: show-me-your-work
-description: "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Local by default; commit it when a reviewer needs the trail to trust the result. Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away."
+description: 为长时间或无人值守工作保留可审阅的决策轨迹，每个决策用 TSV 记录事项、理由、证据和结果。默认保存在本地，仅在审阅者需要轨迹时提交。用于
+  `/show-me-your-work`、自主或多阶段运行，或人类稍后会审阅的任务。
 disable-model-invocation: true
 ---
+## Show me your work（亮出你的工作）`show-me-your-work`（技能）
 
-# Show me your work
+**为长程或无人值守的工作保留一条可评审的决策轨迹：TSV 日志，每个决策一行（做了什么、为什么、证据、结果）。默认留在本地；评审者需要凭轨迹信任结果时才提交入库。**
 
-Keep one canonical log.
+保留唯一权威日志。
 
-## The format
+### 格式
 
-A single TSV file, one row per decision. Cells stay single-line. Evidence is a pointer, not prose.
+单个 TSV 文件，每个决策一行。单元格保持单行。证据是指针，不是散文。
 
-Copy `references/decision-log-template.tsv` (the header row) to start a clean log. Columns:
+复制 `references/decision-log-template.tsv`（表头行）开始一份干净日志。列：
 
-- **ts.** ISO8601 timestamp.
-- **phase.** The phase or workstream.
-- **decision.** What was chosen or done, one line.
-- **why.** The reason in plain words. If a principle drove it, say it plainly, not as a jargon tag.
-- **evidence.** A link or path that proves it: commit SHA, PR number, `file:line`, or an artifact, trace, or screenshot path. Never a paragraph.
-- **result.** The outcome or predicate state: `tests green`, `reverted`, `pixel-diff 0`, `INCONCLUSIVE`, `open`.
+- **ts.** ISO8601 时间戳。
+- **phase.** 阶段或工作流。
+- **decision.** 选了什么或做了什么，一行。
+- **why.** 平实语言的理由。若是某条原则驱动，平白说出它，不要堆术语标签。
+- **evidence.** 证明它的链接或路径：commit SHA、PR 号、`file:line`、或制品/trace/截图路径。绝不是一个段落。
+- **result.** 结果或谓词状态：`tests green`、`reverted`、`pixel-diff 0`、`INCONCLUSIVE`、`open`。
 
-An example, plain-spoken so a reviewer reads it at a glance.
+示例（平白到评审者一眼读完）：
 
 ```
 ts	phase	decision	why	evidence	result
@@ -31,52 +33,54 @@ ts	phase	decision	why	evidence	result
 2026-05-24T12:30:00Z	widget	threw out a helper's work because its screenshots were blank	checked the real files instead of trusting its summary	worktree reset	reverted, tightened the instructions for next time
 ```
 
-## Logging a row
+### 记一行
 
-Write each entry the way you'd tell a teammate what you did. Plain words, concrete actions, no AI speak or abstract jargon (the **unslop** skill applies to log text too).
+每条按"你会怎么跟同事说"来写。平实的词、具体的动作，没有 AI 腔或抽象行话（**unslop** 技能同样适用于日志文本）。
 
-Use the helper `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It stamps `ts`, writes the header on first use, strips stray tabs/newlines, and prefixes any cell starting with `=`, `+`, `-`, or `@` with a single quote. A bare `printf` appending a row works too, but mind those same bytes if cells come from generated or user-supplied text.
+用辅助脚本 `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`。它盖 `ts` 时间戳、首次使用时写表头、剥掉游离的制表符与换行、并给以 `=`、`+`、`-`、`@` 开头的单元格加单引号前缀。裸 `printf` 追加一行也行，但单元格来自生成文本或用户输入时，当心同样的字节。
 
-Log decision points and checkpoints, not every action: a fork chosen, a unit completed with its verification result, a pivot or revert with its trigger, a blocker surfaced, a gate fixed. For loop runs, one row per iteration. Skip the trivial and self-evident.
+记决策点与检查点，不是每个动作：选定的一次分叉、一个单元及其验证结果、一次转向或回退及其触发、一个浮出的阻塞、一个修好的门禁。循环运行每次迭代一行。琐碎与自明的跳过。
 
-A run is one agent conversation, including its later turns and any summary of it. A pickup, a replacement agent, or a new chat starts a new run. When a run adds to a log that already has rows, its first row has phase `start`, and so does its first row after another run's `start` row. So a run that comes back to a log in a later turn first reads the log's last rows to see whether another run wrote since. A `start` row names the `ts` range of the rows before it that this run did not write, and its evidence names this run, such as its agent id. Use phase `start` for nothing else.
+一次 run 是一个 agent 会话，包括其后续回合及对它的任何总结。一次 pickup、一个替补 agent、或一个新 chat 开启新的 run。run 向已有行的日志追加时，它的第一行 phase 为 `start`；在另一个 run 的 `start` 行之后的第一行也是。所以回到旧日志的 run，先读最后几行确认是否有别的 run 写入过。`start` 行写明本次未写的之前各行的 `ts` 范围，其 evidence 指明本次 run（如 agent id）。phase `start` 不作他用。
 
-## Where it lives
+### 放在哪
 
-By default the log is a working artifact, not committed. Keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of git.
+默认日志是工作制品，不入库。放在工作目录的 `decisions.tsv`，多个工作并行时放 `.audit/<task-slug>.tsv`，排除在 git 之外。
 
-Commit it only when the work is ambitious enough that a reviewer needs the trail to trust the result.
+只有当工作雄心到评审者需要轨迹来信任结果时才提交。
 
-## Rules
+### 规则
 
-- Append-only. A wrong call gets a new row that supersedes it. Never edit or delete history.
-- Prefer evidence produced by committed scripts over hand-made one-offs (the **encode-lessons-in-structure** principle skill).
+- 只追加。错误的判断用新的一行去取代它。绝不编辑或删除历史。
+- 优先用已入库脚本产出的证据，而不是手工一次性产物（**encode-lessons-in-structure** 原则技能）。
 
-## Audit the log against the transcript
+### 对照会话记录审计日志
 
-At the end of the run, before handing back, check the log told the truth. Read this run's transcript from the active workspace's session directory: in Cursor, the `agent-transcripts/` directory the system prompt names. In Claude Code, `~/.claude/projects/<slug>/` (the workspace path with every character that isn't a letter or digit turned into "-"). In Pi, `~/.pi/agent/sessions/--<slug>--/`. In Codex, the `~/.codex/sessions/` file whose first line has `payload.cwd` equal to the workspace path. Don't glob across every project's directory. That reads unrelated private chats. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
+run 结束、交回之前，检查日志说了真话。从当前 workspace 的会话目录读本次会话记录：Cursor 是系统提示点名的 `agent-transcripts/`；Claude Code 是 `~/.claude/projects/<slug>/`（workspace 路径中每个非字母数字字符换成 "-"）；Pi 是 `~/.pi/agent/sessions/--<slug>--/`；Codex 是 `~/.codex/sessions/` 中首行 `payload.cwd` 等于 workspace 路径的文件。不要跨所有项目的目录 glob，那会读到无关的私人聊天。把本次 run 的各行与实际发生的事对走。每段从本次 run 的一个 `start` 行开始（或本次 run 创建日志时的第一行），到下一个其他 run 的 `start` 行结束：
 
-- Check that every row maps to a real decision or action.
-- Check that each row's evidence resolves and shows what the row claims.
-- A fork, pivot, or abandoned approach that shaped the work but isn't logged is a gap. Add it.
+- 检查每行都对应一个真实决策或动作。
+- 检查每行的 evidence 能解析、且显示该行主张的东西。
+- 塑造了工作却没有入册的分叉、转向或被放弃的方案是缺口，补上。
 
-Correct the log, not the story. The audit never edits or removes a row, even an invented one. When a row records neither a real decision nor a real action, or its claim or evidence is wrong, add a row that supersedes it with what actually happened and a pointer that resolves. This audit does not check rows outside this run's stretches. If this run's own work shows one of them is wrong, supersede it like any wrong call.
+**修正日志，而不是修正故事。** 审计绝不编辑或删除行——哪怕是编造的行。某行既非真实决策也非真实动作、或其主张与证据有错时，加一行取代之，写明实际发生的事和能解析的指针。本审计不检查本次 run 区段之外的行；若本次工作显示某行有错，像任何错误判断一样取代它。
 
-## Cross-model review of the trail
+### 轨迹的跨模型评审
 
-Before handing back, spawn a subagent on another vendor's model than the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
+交回之前，派一个与干活模型**不同家族**的子智能体。自我评审不是替代品。子智能体读审计轨迹与会话记录，标出用户该注意什么。不是重做工作，是扫描次优与风险。按 **poteto-mode** 的"子智能体"一节选档位与速度。
 
-- Decisions logged with weak or absent evidence.
-- Verification steps skipped or claimed without proof in the transcript.
-- Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
-- Gaps the user would otherwise miss on a casual skim.
+- 证据薄弱或缺失的已记决策。
+- 会话记录里被跳过、或宣称却无证明的验证步骤。
+- 事后看有风险的选择（过早、范围蔓延、粉饰症状）。
+- 用户粗读会漏掉的缺口。
 
-Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value. The model name is not.
+产出轨迹的 run，每条回应以"Attention"一节收尾。首行单独写评审模型（`reviewed by <model>`），然后逐条列出 flag 并指向具体行或时刻。"No flags" 是合法值。模型名不是。
 
-## Reviewing the trail
+### 评审轨迹
 
-Read top to bottom, follow the evidence pointers, spot-check. GitHub renders a committed TSV as a table. `column -s$'\t' -t decisions.tsv` renders it in a terminal.
+自顶向下读、跟着证据指针、抽查。GitHub 把入库的 TSV 渲染成表格。终端里用 `column -s$'\t' -t decisions.tsv`。
 
-## Composing this skill
+### 组合本技能
 
-Other skills route their audit trail here instead of inventing one. Reference it by name and let it own the format. Don't restate the columns.
+其他技能把审计轨迹路由到这里，而不是各造一份。按名字引用，让它拥有格式。不要复述列定义。
+
+---

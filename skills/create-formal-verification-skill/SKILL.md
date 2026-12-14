@@ -1,43 +1,45 @@
 ---
 name: create-formal-verification-skill
-description: "Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits. Use for /create-formal-verification-skill, \"model-check this race\", \"prove this invariant\", or when concurrency, retries, state machines, parsers, or unsafe code need more than tests."
+description: 生成一个项目本地技能，在 bug 代价最高、测试触达最少的那部分代码上做形式化验证（formal verification），不限语言，用最合身的验证工具。用于
+  /create-formal-verification-skill、"model-check this race"（对这个竞态做模型检验）、"prove this
+  invariant"（证明这条不变式），或并发、重试、状态机、解析器、unsafe 代码需要比测试更多的时候。
 disable-model-invocation: true
 ---
 
-# Create a formal verification skill
+## Create a formal verification skill
 
-A test checks the cases that someone thought to write. Formal verification checks every case in a stated scope: every order of steps in a model, every input up to a bound, or every input. This skill finds the part of the repo where that matters most, verifies one property of it, and leaves a project-local skill that lets the next agent check a change against that property. Write that skill for an agent who reads it cold, mid-change, and has never seen your work. The user must be able to trust the result and act on it without learning the verification language.
+测试检查的是有人想到要写的那些用例。形式化验证检查一个声明范围内的每个用例：模型里每一步排列、界内每个输入、或所有输入。本技能找出仓库里这件事最要紧的那部分，验证它的一个性质（property），并留下一个项目本地技能，让下一个 agent 能拿改动对照该性质来检查。写那个技能时，面向的是一个冷读它、正处于改动中途、从未见过你工作的 agent。用户必须能够信任结果并据以行动，而不需要先学那门验证语言。
 
-## Choose the target from the code
+## 从代码里选目标
 
-Answer from the codebase, and ask the user only what you cannot observe. If the user named an area or a bug, start there.
+从代码库回答，只有你无法观测的才问用户。用户点名了某个区域或某个 bug 的话，从那里开始。
 
-A good target is a promise the code makes, where a break harms users and tests rarely reach the case that breaks it. Choose the strongest such target in the repo, not the one that is easiest to verify.
+好目标是一条代码作出的承诺，破坏它伤害用户，且测试很少触达破坏它的那个用例。在仓库里选最强的这类目标，不是最容易验证的那个。
 
-## Let the question choose the tool
+## 让问题挑工具
 
-Pick the tool that answers the question at the lowest cost: a model checker, a proof assistant, an SMT-backed verifier, or another tool. Whether events can happen in a bad order usually suits a model checker over a small model of the design, and TLA+ is the default for that in any language. Whether the code itself behaves for every input, as with memory safety, overflow, or a data-structure invariant, usually suits a verifier that runs on the code. If no verifier runs on this language, say so, and test the real code with generated inputs, not a hand model of the function. A property that must hold at every size, where a bound is not enough, can need a proof. Prefer a tool that the repo's developers can install and run, and tell the user why you chose it.
+挑以最低成本回答该问题的工具：模型检验器（model checker）、证明助手、SMT 后端的验证器，或别的工具。"事件能否以坏的顺序发生"通常适合对设计的小模型跑模型检验器，而 TLA+ 是任何语言下该用途的默认。"代码本身是否对每个输入都表现正确"，如内存安全、溢出、数据结构不变式，通常适合跑在代码上的验证器。这门语言没有验证器可跑的话，直说，并用生成的输入测试真实代码，不要测函数的手工模型。一个必须在任意规模下成立的性质，界不够用的时候，可能需要证明。优先选仓库的开发者装得上、跑得起来的工具，并向用户说明为什么选它。
 
-## What makes it good
+## 什么算好
 
-- **True to the code.** Every part of the model or proof points to code that a reviewer can open. What the verification treats as one indivisible step is one indivisible step in the code. Names come from this repo.
-- **Able to fail.** A check that you have never seen fail proves nothing. Show each property failing on a broken variant of the code it guards, such as a removed check or a reordered step.
-- **Findings stay findings.** When the current code breaks the property, report it with the counterexample in the code's terms. Do not weaken the property or the model until it passes, and do not change product code unless the user asks.
-- **Honest about scope.** Say what is verified, under which bounds and assumptions, and what is left out. A pass covers the model or the bound, not the whole system.
-- **Readable without the tool.** State the property and the harm in one plain sentence each. Tell a counterexample as a short sequence of steps in the code's words.
-- **Cheap to rerun.** One command, a reproducible tool version, and a run short enough that the next agent will use it on every relevant change.
-- **Kept in step with the code.** Record which files and functions each check covers, and the commit at which you last confirmed that the verification describes them. When the covered code changes after that commit, the next agent can see that the verification needs another look.
+- **忠于代码。** 模型或证明的每一部分都指向审阅者能打开的代码。验证当作一个不可分步的东西，在代码里就是一个不可分步。命名来自本仓库。
+- **能够失败。** 一个你从未见过失败的检查什么也证明不了。在它守护的代码的坏变体上展示每个性质失败，比如删掉一个检查、调换一步的顺序。
+- **发现就是发现（findings stay findings）。** 当前代码破坏该性质时，用代码自己的语言连同反例（counterexample）一起报告。不要为了让它通过而削弱性质或模型，用户没要求就不改产品代码。
+- **对范围诚实。** 说明验证了什么、在哪些界与假设之下、漏掉了什么。通过覆盖的是模型或界，不是整个系统。
+- **不靠工具也能读。** 性质与危害各用一句平实的话陈述。反例用代码的语言按一串短步骤讲出来。
+- **重跑便宜。** 一条命令、可复现的工具版本，运行短到下一个 agent 会在每个相关改动上都用它。
+- **与代码保持同步。** 记录每个检查覆盖哪些文件与函数，以及你最后一次确认验证描述了它们的 commit。那次 commit 之后被覆盖代码变了，下一个 agent 能看出验证需要再看一眼。
 
-## Generate the verify skill
+## 生成验证技能
 
-Write a project-local skill with frontmatter that names the area and says when to use it. Without frontmatter, the skill never registers. From the skill alone, the next agent must be able to tell whether a change touches the verified code, run the check, tell a real bug from a modeling error, and update the verification when a change is intended. Put the coverage record and the sync commit in the skill, and tell the next agent to move the sync commit forward only after it confirms that the verification describes the code at the new commit. Use this repo's real commands, paths, and nouns, and leave no placeholders.
+写一个项目本地技能，frontmatter 点名该区域并说明何时用它。没有 frontmatter，技能永远不会注册。仅凭这个技能，下一个 agent 必须能判断某个改动是否触到被验证的代码、跑检查、把真 bug 和建模错误区分开、并在改动是有意为之时更新验证。把覆盖记录和同步 commit 放进技能，并告诉下一个 agent：只有它确认验证描述了新 commit 下的代码，才把同步 commit 前移。用本仓库真实的命令、路径与名词，不留占位符。
 
-If the check is a TLA+ model, tell the next agent to read every result with the pstack [`/statechart`](../statechart/SKILL.md) skill. It shows each invariant violation the checker finds as its shortest path in plain words. When the check passes, `/statechart` draws a chart of how the system moves between states. Refer to `/statechart` by name. Its commands, options, and file paths change between releases and machines, so copy none of them into the generated skill or its scripts.
+如果检查是一个 TLA+ 模型，告诉下一个 agent 用 pstack 的 [`/statechart`](../statechart/SKILL.md) 技能读每一个结果。它把检验器发现的每条不变式违反按最短路径用平实的话展示出来。检查通过时，`/statechart` 画出系统在状态间如何移动的图。用名字引用 `/statechart`。它的命令、选项和文件路径随版本与机器变化，所以不要把其中任何一个抄进生成的技能或其脚本。
 
-## Prove it before you hand off
+## 交付前先证明
 
-Follow the generated skill once, as the next agent would, on a scratch change that breaks the property in the real code. It must catch the break. Then drop the scratch change and confirm that the check is back where it started: passing, or failing only on the findings you will report. A verify skill that was never run is a draft. If the skill misses the break or a step does not run, fix the skill or the verification, not the scratch change.
+扮演下一个 agent，按生成的技能跑一遍：对一个破坏真实代码中该性质的临时改动（scratch change）执行。它必须抓住这个破坏。然后丢弃临时改动，确认检查回到原位：通过，或只在你将要报告的发现上失败。从未运行过的验证技能是草稿。技能漏掉破坏、或某一步跑不起来，就修技能或验证，不要修临时改动。
 
-## Hand off
+## 交接
 
-Tell the user what you verified, which tool you used and why, the bounds, what the check found in plain words, how to run it, and what it does not cover. Suggest a second target only if you found a close one. Point the user at `/maintain-formal-verification-skill` for bringing the verification back in line after changes that did not recheck it.
+告诉用户：你验证了什么、用了哪个工具、为什么、界在哪里、检查发现了什么（用平实的话）、怎么跑、它不覆盖什么。只有在你确实发现了一个相近目标时才建议第二个目标。指引用户去 `/maintain-formal-verification-skill`，在没有重新检查的改动之后把验证拉回与代码一致。

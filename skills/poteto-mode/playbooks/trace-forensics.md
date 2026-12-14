@@ -1,14 +1,16 @@
-### Trace forensics
+# Trace forensics（轨迹取证）`trace-forensics.md`
 
-**You own the diagnosis from the artifact.**
+**你拥有来自制品的诊断。**
 
-Distinct from **Runtime forensics**, which instruments the live process. Here the capture already exists. The artifact is a fixed dataset, read it, don't re-run it. Keep tooling generic: a DevTools or trace parser for cpuprofile and `.json.gz`, a text editor for a spindump, your heap tooling for a heapsnapshot.
+区别于 **Runtime forensics**（对活进程做仪表测量）。这里采集已经存在。制品是固定的数据集，读它，不要重跑。工具保持通用：cpuprofile 和 `.json.gz` 用 DevTools 或 trace 解析器，spindump 用文本编辑器，heapsnapshot 用你的堆工具。
 
-1. Identify the format and load it with the right tool. Parse large artifacts in a subagent (the **principle-guard-the-context-window** skill) and keep the reduced finding in the main thread. Pick each subagent's reasoning level for the job, per the Subagents section.
-2. Transform the raw artifact into a form you can query. Dump the trace or heap snapshot into sqlite, one row per sample, frame, or node. Reach the queryable shape before you read.
-3. Narrow to the cause. Query for the frames that hold the most time and walk the call tree to the hot path. For a leak, follow the retainer chain from the leaked object to a GC root. For a spindump, find the thread stuck on-CPU or blocked and its wait reason.
-4. Attribute to source. Map the hot frame to file, symbol, and line via the artifact's own symbols. A frame with no source mapping is not yet a diagnosis. Resolve the symbols, or say plainly the artifact does not carry them.
-5. If you have a paired capture, diff the before and after artifacts to confirm. Otherwise, mark the finding as the strongest hypothesis the artifact supports, not a confirmed cause.
-6. Hand back a cited diagnosis, no fix unless asked. Route to Bug fix or Perf issue once the cause is known. Throughput checkpoint stays one line: `throughput checkpoint: n/a, read-only forensics`.
+1. 识别格式，用对的工具加载。大制品在子智能体里解析（**principle-guard-the-context-window** 技能），主线程只留压缩后的发现。按"子智能体"一节选档位与速度。
+2. 把原始制品变成可查询的形态。把 trace 或堆快照灌进 sqlite，每个样本、帧或节点一行。先拿到可查询的形状，再开始读。
+3. 收敛到原因。查询占据时间最多的帧，沿调用树走到热路径。泄漏场景：沿引用链从泄漏对象走到 GC root。spindump 场景：找到卡在 CPU 上或阻塞中的线程，及其等待原因。
+4. 归因到源码。用制品自带的符号表把热帧映射到文件、符号和行。没有源码映射的帧不构成诊断。解析符号，或明说该制品不带符号。
+5. 若有成对的采集（改前/改后），对 diff 两个制品来确认。否则把发现标记为"该制品所能支撑的最强假设"，而不是已确认的原因。
+6. 交回有引证的诊断，不修，除非被要求。根因已知后路由到 Bug fix 或 Perf issue。吞吐检查点固定一行：`throughput checkpoint: n/a, read-only forensics`。
 
-**Reply:** the artifact and format, the reduced finding, the source location, the artifact paths, and whether a paired capture confirmed it.
+**回应：** 制品与格式、压缩后的发现、源码位置、制品路径、成对采集是否确认。
+
+---

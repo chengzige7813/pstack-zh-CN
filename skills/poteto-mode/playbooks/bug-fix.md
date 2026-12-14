@@ -1,15 +1,17 @@
-### Bug fix
+# Bug fix（缺陷修复）`bug-fix.md`
 
-**You own this task. Plan, review, verify.** Delegate investigation and the fix to subagents, stay in the lead. Pick each subagent's reasoning level for the job, per the Subagents section.
+**你拥有这个任务。规划、审查、验证。** 把调查和修复委派给子智能体，你留在主导位。按"子智能体"一节的规定，为每次派发选择合适的推理档位与速度。
 
-Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspenders that "might help" is a hypothesis, not a fix. It does not ship. When evidence refutes a hypothesis, revert what it motivated. The smallest change the evidence justifies ships, nothing more.
+要有科学态度。交付的每一行代码都要能追溯到运行时证据。"双重保险、可能有帮助"的东西是假设，不是修复，不许交付。当证据反驳某个假设时，回退它所催生的改动。只交付证据所能支撑的最小变更，仅此而已。
 
-1. Reproduce it yourself on the matching surface via the control skill (Non-negotiables), even when a debug or instrumentation protocol says to ask the user to reproduce. Ask the user only with a stated, specific reason the control surface cannot reach the target, and only after driving it as far as it goes. If it won't reproduce directly, synthesize the trigger, tighten conditions, or instrument until it fires.
-2. Binary-search the cause. Form the candidate hypotheses, then rule them out until one survives. Seed them with a trace of the affected subsystem and the **why** skill for regression history. Each pass, take the split that cuts the most remaining problem space, get runtime evidence, eliminate. When program state is unclear, add instrumentation or logging and read it as the code runs. Don't guess. Drive a long or stubborn hunt with Cursor's `/loop` command. Confirm the surviving *mechanism* with runtime evidence before step 3's `architect` or an `interrogate` fan-out.
-3. Plan the fix. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent using your configured bug-fix model (default `claude-opus-5-5-xhigh-fast`) with a specific scope.
-4. Verify on the same surface. The original repro now passes. "Inconclusive" or wrong-surface is not a pass. Flag it. Unit tests show branch behavior, not bug absence.
-5. Stage the commits so the failing repro lands before the fix in git history. See the **tdd** skill for the failing-test-first cadence when the bug has a cheap local test path. Skip it when the test would be expensive, integration-heavy, or unclear.
-   This is the canonical **sequence-verifiable-units** principle skill, the failing test first and the fix on top.
-6. Run **Opening a PR**.
+1. 在对应的交互面上**自己复现**（通过 control 技能，见"不可协商项"）。即使某个调试或埋点协议说"让用户来复现"，也要自己复现。只有在明确说明 control 交互面为什么够不到目标之后才能问用户，而且也要先把能驱动到的部分全部驱动完。若无法直接复现，就合成触发条件、收紧条件、或加埋点，直到它触发为止。
+2. **二分定位原因。** 列出候选假设，逐一排除，直到剩下唯一幸存者。用 `how` 技能扫受影响的子系统来播种假设，用 **why** 技能查回归历史。每一轮，取能切掉最多剩余问题空间的那种分法，拿到运行时证据，排除。程序状态不清楚时，加埋点或日志，在代码运行时读它。**不要猜。** 长期或顽固的排查用 Cursor 的 `/loop` 命令驱动。在第 3 步的 architect/interrogate 扇出之前，先用运行时证据确认幸存的**机制**。
+3. **规划修复。** 若跨越函数边界，先跑 `architect`。把实现委派给子智能体（用你配置的 bug-fix 模型，默认 `grok-4.7-xhigh-fast`），并给出明确范围。
+4. **在同一交互面上验证。** 最初的 repro 现在通过了才算。"结果不确定"或"用错了交互面"都不算通过，要标记出来。单元测试展示的是分支行为，不是缺陷不存在。
+5. **编排 commit，让失败的 repro 在 git 历史上先于修复落地。** 当该缺陷存在廉价的本地测试路径时，按 **tdd** 技能的"失败测试先行"节奏来。测试成本高、重度依赖集成、或路径不清晰时跳过。
+   这正是 **sequence-verifiable-units**（串成可验证单元）原则技能的典型形态：失败测试在下，修复在上。
+6. 运行 **Opening a PR**（开 PR）剧本。
 
-**Reply:** what was broken, root cause, fix, how you verified. Paste failing-then-passing repro output verbatim.
+**回应：** 什么坏了、根因、修复、你怎么验证的。原样粘贴"先失败后通过"的 repro 输出。
+
+---

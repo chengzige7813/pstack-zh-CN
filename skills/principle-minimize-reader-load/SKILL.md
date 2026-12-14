@@ -1,15 +1,17 @@
 ---
 name: principle-minimize-reader-load
-description: "Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope."
+description: 评审或塑造难以追踪的代码时应用。计算问题与答案之间的层数，以及读者必须记住的隐藏状态；合并单调用方包装并缩小可变作用域。
 disable-model-invocation: true
 ---
+**适用时机**：审阅或塑形难以追踪的代码。数清问题与答案之间的层数、读者脑中的隐藏状态；收掉单调用方包装，缩小可变作用域。
 
-# Minimize Reader Load
+可维护性是读者理解代码必须做的工作。追踪两个轴：**要追的层**（问题与答案之间的间接层）与**要持有的状态**（读者必须记在脑中的隐藏或可变上下文）。LOC、圈复杂度、"clean architecture"都是代理指标。读者负荷才是要紧的东西。两个轴相互独立：一个 50 个全局变量的扁平文件，可以和 6 层适配器栈一样难推理。两个都守。这是 [Guard the Context Window](../principles.md) 的人类版本——读者的工作记忆同样是有限的。
 
-Reader load is the work a reader must do to understand code. It has two independent axes: layers to trace between the question and the answer, and hidden or mutable state to hold in their head. Guard both.
+- **收掉省不过本的层**：只有一个调用方的包装、没有第二个实现的适配器、从未被需要的投机间接层。内联它们。
+- **相邻层必须改变抽象。** 重复同样方法与参数的层只加负荷不加压缩。收掉直通层。
+- **要求接口压缩。** 藏不住多少复杂度的宽接口让读者既学表面又学实现。优先能藏住有意义决策的边界。
+- **缩小状态作用域**：纯函数（返回而非变更）优于局部变量，局部变量优于字段，字段优于模块状态，模块状态优于全局。派生优于同步。
+- **在边界点名不变式**，而不是在每个消费方，让读者只学一次。
+- 加一层或一份数据状态之前问：它在别处减少的读者负荷至少与它增加的相当吗？
 
-- Collapse layers that only forward: wrappers with one caller, adapters with no second implementation, pass-through methods. Inline them.
-- Shrink state scope: returns over mutations, locals over fields, fields over module state, module state over globals. Derive instead of sync.
-- Name an invariant once at the boundary, not in every consumer.
-
-The test: can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.
+**检验**：一个新读者能在 30 秒内回答"X 从哪来？"和"什么能改 X？"吗？不能，就砍层或砍状态。

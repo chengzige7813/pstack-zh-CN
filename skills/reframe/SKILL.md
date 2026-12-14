@@ -1,16 +1,15 @@
 ---
 name: reframe
-description: "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe."
+description: 从操作者自己的文件、代码和描述出发，教会其所构建事物的专业术语，并借用相邻领域解决同类问题的词汇来重写描述。用于 `/reframe`。
 disable-model-invocation: true
 ---
+教操作者如何称呼自己正在构建的事物。先看操作者自己的文件、代码和描述，不要依赖摘要。
 
-Teach the operator the expert words for what they are building. Start from their own files, code and description, not a summary.
+如果这段描述可能指向多个问题，先列出其中 2 到 3 个。每个问题给出一个能命名它的术语，以及可将它与其他问题区分开的迹象。然后讲解最可能问题所需的术语，并说明选择它的理由。
 
-If their description could name more than one problem, first list the two or three problems it could be, each with the one term that names it and the sign that would tell it apart from the others. Then teach the words for the most likely one and say why you picked it.
+1. 给出 8 到 12 个术语，按它们对最终构建内容的影响从高到低排序。每个术语说明：术语及其含义（用一个平实句子表达）、它对应描述中的哪一部分、一个实际使用该术语的项目/论文/系统及链接，以及它能帮助用户怎样向 Agent 提出请求。
+2. 选出 2 到 3 个曾用其他名称解决同类问题的相邻领域。分别说明哪些经验可迁移、类比在哪些地方失效，以及哪些术语值得借用。
+3. 指出用户没有提到、但应当关注的事项。
+4. 使用新术语重写用户的描述。
 
-1. Give 8 to 12 terms, ranked by how much each would change what gets built. For each, give the word and its meaning in one plain sentence, the part of their description it names, one real project, paper or system that uses it that way, with a link, and what it lets them ask an agent for.
-2. Pick 2 or 3 neighboring fields that solved the same shape of problem under other names. For each, say what carries over, where the analogy breaks, and which terms come back.
-3. Name what they didn't mention but should care about.
-4. Rewrite their description with the new words.
-
-Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.
+打开每个链接，确认来源确实以该含义使用对应术语。无法核实的引用要删除。不要凑内容。

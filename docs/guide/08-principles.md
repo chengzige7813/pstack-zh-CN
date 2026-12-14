@@ -1,72 +1,74 @@
-# Steer with principle names
+# 用原则名称引导工作
 
-pstack ships 24 principles as individual skills. `/poteto-mode` reads their index at the start of every multi-step task, applies the ones the task triggers, and names each applied principle in its reply along with the decision it changed.
+pstack 自带 24 条原则，每条原则都是一个独立的技能。`/poteto-mode` 在每一个多步骤任务开始时读取它们的索引，应用这轮任务触发的那些原则，并在回复里逐条点名被应用的原则，连同它所改变了的那个决策。
 
-You don't invoke principles. You use their names to steer. Each name points at a complete rule the agent has already read, so one phrase redirects the work more precisely than a paragraph of instructions.
+你不"调用"原则。你用它们的名字来给工作转向。每个名字都指向一条 agent 已经读过的完整规则，所以短短一个短语就能让工作改道，比一整段指令更精确。
 
-## Steering in practice
+### 实战中的转向
 
-Say the agent is about to bolt a new adapter onto three existing ones:
+设想 agent 正要往三个已有的适配器旁边再拴上第四个：
 
 ```text
 use subtract before you add. delete the obsolete adapters first, then design what's left.
 ```
 
-Say it claims success because the build passed:
+再设想它因为构建通过就宣称任务成功：
 
 ```text
 apply prove it works. run the real import flow and show me the written records.
 ```
 
-Say two parallel attempts are about to write to the same branch:
+还设想两个并行进行的尝试正要往同一个分支上写：
 
 ```text
 separate before serializing shared state. give each attempt its own worktree, no locks.
 ```
 
-Each phrase lands because the rule behind it is specific. The agent still has to say, in its reply, which decision the rule changed. A principle citation with no decision behind it means the agent named the rule without applying it.
+每个短语都能奏效，因为它背后的规则是具体的。agent 仍然必须在回复里说明，这条规则改变了哪个具体的决策。一条背后没有任何决策的原则引用，意味着 agent 只是点了规则的名，却没有真正应用它。
 
-## The 24, briefly
+### 24 条，简版
 
-The core principles decide how much to build and when to rethink the design:
+核心组原则决定要建多少、以及什么时候该回头重新思考设计：
 
-- [Laziness Protocol](../../skills/principle-laziness-protocol/SKILL.md) prefers deletion and the smallest change that solves the problem.
-- [Foundational Thinking](../../skills/principle-foundational-thinking/SKILL.md) chooses the core data structures before writing logic.
-- [Redesign from First Principles](../../skills/principle-redesign-from-first-principles/SKILL.md) integrates a new requirement as if it had been there from day one.
-- [Attack the Premise](../../skills/principle-attack-the-premise/SKILL.md) writes down the premise that two or more failed fixes shared and tests it directly before the next fix.
-- [Subtract Before You Add](../../skills/principle-subtract-before-you-add/SKILL.md) removes dead weight before building on top of it.
-- [Minimize Reader Load](../../skills/principle-minimize-reader-load/SKILL.md) collapses layers and hidden state a reader must hold in their head.
-- [Outcome-Oriented Execution](../../skills/principle-outcome-oriented-execution/SKILL.md) converges rewrites on the target design instead of preserving throwaway compatibility states.
-- [Experience First](../../skills/principle-experience-first/SKILL.md) chooses the user's result over implementation convenience.
-- [Exhaust the Design Space](../../skills/principle-exhaust-the-design-space/SKILL.md) builds two or three competing prototypes when there's no precedent.
-- [Build the Lever](../../skills/principle-build-the-lever/SKILL.md) builds the script that does or proves the work, so a reviewer can rerun it. When an agent keeps doing the same thing by hand, have it write the tool or skill it wishes it had. If a script can do a step the same way every time, use the script, and save agents for the judgment calls.
+- [Laziness Protocol（懒惰协议）](../../skills/principle-laziness-protocol/SKILL.md)偏向删除，以及能解决问题的那个最小变更。
+- [Foundational Thinking（根基思考）](../../skills/principle-foundational-thinking/SKILL.md)在写逻辑之前，先选定核心的数据结构。
+- [Redesign from First Principles（第一性重设计）](../../skills/principle-redesign-from-first-principles/SKILL.md)接入一个新需求时，把它当作从项目第一天起就已经存在那里。
+- [Attack the Premise（攻击前提）](../../skills/principle-attack-the-premise/SKILL.md)把两个以上失败修复所共享的那个前提写下来，在下一次修复之前直接检验它。
+- [Subtract Before You Add（先减后加）](../../skills/principle-subtract-before-you-add/SKILL.md)在它上面开始构建之前，先移除死重（dead weight）。
+- [Minimize Reader Load（最小化读者负荷）](../../skills/principle-minimize-reader-load/SKILL.md)收掉读者必须记在脑子里的那些间接层与隐藏状态。
+- [Outcome-Oriented Execution（结果导向执行）](../../skills/principle-outcome-oriented-execution/SKILL.md)让重写向目标架构收敛，而不是保住一次性的兼容状态。
+- [Experience First（体验优先）](../../skills/principle-experience-first/SKILL.md)当用户的结果与实现便利发生冲突时，选用户的结果。
+- [Exhaust the Design Space（穷尽设计空间）](../../skills/principle-exhaust-the-design-space/SKILL.md)没有先例可循时，造两三个相互竞争的原型。
+- [Build the Lever（造杠杆）](../../skills/principle-build-the-lever/SKILL.md)造那个能做这份工作或能证明它的脚本，让评审者可以重跑。agent 反复用手工做同一件事时，让它写下它希望自己已有的那个工具或技能。一个脚本能每次以同样的方式完成某个步骤时，就用脚本，把 agent 留给需要判断的地方。
 
-The architecture principles decide where state, validation, and compatibility live:
+架构组原则决定状态、校验与兼容各自住在哪里：
 
-- [Model the Domain](../../skills/principle-model-the-domain/SKILL.md) encodes repeated rules in one structure, not scattered conditionals.
-- [Boundary Discipline](../../skills/principle-boundary-discipline/SKILL.md) validates at the boundary and trusts internal types.
-- [Type System Discipline](../../skills/principle-type-system-discipline/SKILL.md) makes illegal states unrepresentable.
-- [Make Operations Idempotent](../../skills/principle-make-operations-idempotent/SKILL.md) converges retries on the same end state.
-- [Migrate Callers Then Delete Legacy APIs](../../skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) migrates and deletes in one wave.
-- [Separate Before Serializing Shared State](../../skills/principle-separate-before-serializing-shared-state/SKILL.md) removes the sharing before adding coordination.
+- [Model the Domain（为领域建模）](../../skills/principle-model-the-domain/SKILL.md)把重复出现的规则编码进一个结构，而不是散落各处的条件判断。
+- [Boundary Discipline（边界纪律）](../../skills/principle-boundary-discipline/SKILL.md)在边界校验，信任内部类型。
+- [Type System Discipline（类型系统纪律）](../../skills/principle-type-system-discipline/SKILL.md)让非法状态不可表示。
+- [Make Operations Idempotent（让操作幂等）](../../skills/principle-make-operations-idempotent/SKILL.md)无论跑多少次，都让重试收敛到同一个终态。
+- [Migrate Callers Then Delete Legacy APIs（先迁移调用方再删旧 API）](../../skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md)迁移调用方与删除旧 API 在同一波里完成。
+- [Separate Before Serializing Shared State（先分离再串行化共享状态）](../../skills/principle-separate-before-serializing-shared-state/SKILL.md)先消除共享本身，然后再添加协调机制。
 
-The verification principles define what counts as proof:
+验证组原则定义什么东西算作证明：
 
-- [Prove It Works](../../skills/principle-prove-it-works/SKILL.md) verifies the real artifact, not a proxy.
-- [Fix Root Causes](../../skills/principle-fix-root-causes/SKILL.md) reproduces and traces to the cause before changing code.
-- [Sequence Work into Verifiable Units](../../skills/principle-sequence-verifiable-units/SKILL.md) ends each small unit in a check before starting the next.
-- [Test Behavior, Not Implementation](../../skills/principle-test-behavior-not-implementation/SKILL.md) asserts what the code's users can observe, so a test fails when that behavior breaks and survives a change to the internals.
-- [Explain the Number](../../skills/principle-explain-the-number/SKILL.md) names what limits a measured number and rules out that it measured something else, before anyone trusts or reports it. [`/benchmark-checklist`](../../skills/benchmark-checklist/SKILL.md) turns it into seven questions you answer from real runs.
+- [Prove It Works（证明它真的能跑）](../../skills/principle-prove-it-works/SKILL.md)验证的是真实制品本身，而不是代理指标。
+- [Fix Root Causes（修根因）](../../skills/principle-fix-root-causes/SKILL.md)在改任何代码之前先复现，并一路追到原因。
+- [Sequence Work into Verifiable Units（串成可验证单元）](../../skills/principle-sequence-verifiable-units/SKILL.md)每个小单元以一次检查收尾，然后才开始下一个。
+- [Test Behavior, Not Implementation（测行为不测实现）](../../skills/principle-test-behavior-not-implementation/SKILL.md)断言代码的使用者能观测到的东西，于是行为坏了测试就失败，只改内部实现测试仍然通过。
+- [Explain the Number（解释那个数字）](../../skills/principle-explain-the-number/SKILL.md)在任何人信任或汇报一个测出来的数字之前，点名是什么在限制它，并排除它测的其实是别的东西。[`/benchmark-checklist`](../../skills/benchmark-checklist/SKILL.md) 把它变成七个要用真实运行来回答的问题。
 
-The delegation principles keep parallel work sane:
+委派组原则让并行的多人工作保持理智：
 
-- [Guard the Context Window](../../skills/principle-guard-the-context-window/SKILL.md) routes bulk reading to subagents and keeps findings in the main chat.
-- [Never Block on the Human](../../skills/principle-never-block-on-the-human/SKILL.md) proceeds on reversible work and presents the result.
+- [Guard the Context Window（守住上下文窗口）](../../skills/principle-guard-the-context-window/SKILL.md)把批量阅读路由给子智能体，把发现（findings）留在主 chat。
+- [Never Block on the Human（绝不停下来等人类）](../../skills/principle-never-block-on-the-human/SKILL.md)可逆的工作直接推进，做完之后再呈现结果。
 
-And one meta principle:
+最后还有一条元原则：
 
-- [Encode Lessons in Structure](../../skills/principle-encode-lessons-in-structure/SKILL.md) turns advice you've repeated twice into a lint, check, or script. [`/correct`](../../skills/correct/SKILL.md) applies it to a whole repo, as shown in [Make it yours](./09-make-it-yours.md#fix-the-environment-with-correct).
+- [Encode Lessons in Structure（把教训编码进结构）](../../skills/principle-encode-lessons-in-structure/SKILL.md)把你已经重复说过两次的建议变成一个 lint、检查或脚本。[`/correct`](../../skills/correct/SKILL.md) 对整个仓库应用它，见下文「用 `/correct` 修环境」。
 
-Don't memorize the list. Skim it now, then come back when you catch the agent doing something a name here would have prevented. That's how the vocabulary sticks.
+不要去背这份清单。现在扫一眼就行，之后当你抓到 agent 正在做这里某个名字本可以阻止的事时，再回来查。这套词汇就是这样一点点记住的。
 
-Next: [Make it yours](./09-make-it-yours.md).
+下一篇是《把它变成你的》（09-make-it-yours.md，见下文）。
+
+---

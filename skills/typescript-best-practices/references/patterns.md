@@ -1,10 +1,10 @@
-# TypeScript patterns
+# TypeScript 模式
 
-Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic. See the **type-system-discipline** and **boundary-discipline** principle skills.
+`SKILL.md` 中各项规则的代码示例。底层原则与语言无关。参阅 **type-system-discipline** 和 **boundary-discipline** 原则技能。
 
-## Branded types
+## 品牌类型
 
-Brand primitives so they can't be mixed up. Validate once at the boundary. Downstream code trusts the type.
+为原始类型添加品牌以避免混用。在边界处验证一次，下游代码信任该类型。
 
 ```ts
 type AgentId = string & { readonly __brand: "AgentId" };
@@ -23,11 +23,11 @@ function focusAgent(id: AgentId): void {
 }
 ```
 
-Match the `readonly __brand: 'X'` shape. Don't invent a new convention.
+遵循 `readonly __brand: 'X'` 形式，不要另造约定。
 
-## Discriminated unions
+## 可辨识联合类型
 
-Model variants with a literal discriminant. Every variant shares the field name and each variant's value is unique, so impossible combos can't be represented.
+使用字面量判别字段建模变体。每个变体共享字段名，且字段值唯一，因此类型无法表示不可能的组合。
 
 ```ts
 // Don't. Boolean + optionals lets contradictory states exist.
@@ -40,13 +40,13 @@ type DiffState =
   | { kind: "error"; error: string };
 ```
 
-Pick one discriminant name (`kind`, `type`, `tag`) and stick to it.
+选择一个判别字段名（`kind`、`type` 或 `tag`）并始终保持一致。
 
-## Constructive modeling
+## 构造式建模
 
-Build the type from parts that are all legal instead of restricting a loose type with runtime checks.
+由合法部分构造类型，而不是用运行时检查限制过于宽泛的类型。
 
-Non-empty, via a variadic tuple:
+使用可变元组表示非空集合：
 
 ```ts
 type NonEmpty<T> = [T, ...T[]];
@@ -63,19 +63,19 @@ function pickWinner(entries: NonEmpty<string>): string {
 }
 ```
 
-Where a plain `T[]` arrives, narrow once with a guard. The fact then travels in the type:
+收到普通 `T[]` 时，用守卫收窄一次。之后该事实由类型承载：
 
 ```ts
 const isNonEmpty = <T>(arr: T[]): arr is NonEmpty<T> => arr.length > 0;
 ```
 
-Even length, as pairs:
+偶数长度的数组表示为成对元素：
 
 ```ts
 type Pairs<T> = [T, T][];
 ```
 
-A time range, as start plus duration:
+时间范围表示为起点加持续时长：
 
 ```ts
 // Don't: a comment holds the invariant
@@ -85,17 +85,17 @@ type TimeRange = { start: Date; end: Date }; // start <= end
 type TimeRange = { start: Date; durationMs: number };
 ```
 
-Keep `durationMs` a plain number. Brand it (per Branded types) only if a raw number could be passed where a duration is expected, not by reflex. Pick the representation that makes the bad state unconstructable, then expose the reading you need on top (`pairs.flat()`, a `rangeEnd()` helper).
+让 `durationMs` 保持普通数字。只有当原始数字可能被传入需要时长的地方时，才按「品牌类型」一节为其添加品牌，不要习惯性添加。选择一种无法构造非法状态的表示方式，再通过上层接口暴露所需读取形式，例如 `pairs.flat()` 或 `rangeEnd()` 辅助函数。
 
-## Simplest total type
+## 最简单的全定义类型
 
-Don't strengthen everything. Keep `T[]` when every operation on it is total:
+不要把所有类型都强化。当数组上的每种操作都有定义时，保留 `T[]`：
 
 ```ts
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0); // [] is 0, fine
 ```
 
-Strengthen when the loose type forces a lie at a use site. The tells are `!`, `arr[0] as T`, and a "should never happen" throw:
+当宽泛类型迫使调用点说谎时再强化类型。信号包括 `!`、`arr[0] as T` 和“理论上不会发生”的异常：
 
 ```ts
 // Don't: partiality smuggled past the compiler
@@ -109,11 +109,11 @@ function newestSession(sessions: NonEmpty<Session>): Session {
 }
 ```
 
-Weakening the result to `Session | undefined` is the other total signature.
+另一种全定义签名是将结果放宽为 `Session | undefined`。
 
-## `unknown` over `any`
+## 优先使用 `unknown`，而非 `any`
 
-External data is always `unknown`. Narrow before use.
+外部数据一律视为 `unknown`，收窄后再使用。
 
 ```ts
 // Don't
@@ -129,11 +129,11 @@ function handle(input: unknown) {
 }
 ```
 
-External sources include RPC payloads, `JSON.parse`, `postMessage`, IPC, file contents, environment variables, database results.
+外部来源包括 RPC payload、`JSON.parse`、`postMessage`、IPC、文件内容、环境变量和数据库结果。
 
-## Schemas before hand-rolled guards
+## 先用 schema，再手写守卫
 
-Before writing a property-by-property type guard for external data, look for the repository's runtime schema library and existing schemas. Let one schema own validation and derive the TypeScript type from it. Do not maintain a schema, a duplicate interface, and a guard that can drift apart.
+为外部数据逐字段编写类型守卫前，先查找仓库的运行时 schema 库和现有 schema。让一个 schema 负责校验，并从中派生 TypeScript 类型。不要同时维护可能彼此漂移的 schema、重复接口和守卫。
 
 ```ts
 import { z } from "zod";
@@ -150,11 +150,11 @@ function parseUser(input: unknown): User {
 }
 ```
 
-Use `safeParse` when failure is an expected branch. Use the equivalent inference helper when the repository uses another schema library. Do not add a new schema dependency for one guard. This rule prefers the schema system the codebase already trusts.
+失败属于预期分支时使用 `safeParse`。仓库使用其他 schema 库时，采用等价的类型推导辅助函数。不要仅为一个守卫新增 schema 依赖。本规则优先采用代码库已信任的 schema 系统。
 
-## No `as` casts
+## 不使用 `as` 断言
 
-Every `as` is a potential runtime crash. Cast only after the type system has verified the claim.
+每个 `as` 都可能导致运行时崩溃。只有类型系统已验证该断言后才允许转换。
 
 ```ts
 import { z } from "zod";
@@ -176,7 +176,7 @@ function parseUser(data: unknown): User {
 }
 ```
 
-When the type comes first, annotate the validator with the type it proves. The compiler then rejects a validator that proves less than the type. Remove `name` from the object below and the assignment fails to compile.
+先定义类型时，用该类型标注验证器。这样，编译器会拒绝证明范围不足的验证器。从下面的对象中删除 `name` 后，赋值将无法通过编译。
 
 ```ts
 type User = { id: string; name: string };
@@ -184,22 +184,22 @@ type User = { id: string; name: string };
 const userSchema: z.ZodType<User> = z.object({ id: z.string(), name: z.string() });
 ```
 
-When refactoring an `as` out of existing code, identify why TypeScript can't infer:
+从现有代码中移除 `as` 时，先查明 TypeScript 无法推导的原因：
 
-- Missing discriminant: add one, switch to a discriminated union.
-- Overly wide source type (e.g. `Record<string, unknown>`): narrow it.
-- Untyped boundary: parse with the schema that owns the shape. Add a schema only where none exists.
-- Genuinely inexpressible: use a branded type or `satisfies`.
+- 缺少判别字段：添加判别字段，改用可辨识联合类型。
+- 来源类型过宽（例如 `Record<string, unknown>`）：先收窄它。
+- 边界未定型：使用负责该数据结构的 schema 解析。仅在没有现有 schema 时新增。
+- 确实无法表达：使用品牌类型或 `satisfies`。
 
-## Narrowing hierarchy
+## 类型收窄顺序
 
-From best to last-resort:
+从优先到兜底：
 
-1. **Discriminated union switch / if.** Compiler narrows automatically.
-2. **`in` operator.** `"key" in obj` narrows to variants containing that key.
-3. **`typeof` / `instanceof`.** For primitives and class instances.
-4. **User-defined type guard.** When the above aren't enough.
-5. **`as` cast.** Only after validation.
+1. **可辨识联合的 `switch` / `if`。** 编译器会自动收窄类型。
+2. **`in` 运算符。** `"key" in obj` 会收窄到包含该键的变体。
+3. **`typeof` / `instanceof`。** 用于原始类型和类实例。
+4. **用户自定义类型守卫。** 仅当前几种方法不足时使用。
+5. **`as` 断言。** 仅在完成校验后使用。
 
 ```ts
 function area(s: Shape): number {
@@ -208,9 +208,9 @@ function area(s: Shape): number {
 }
 ```
 
-## Type guards
+## 类型守卫
 
-A guard must actually verify the claim. A lying guard is worse than `as`.
+守卫必须真正验证其声明。虚假的守卫比 `as` 更糟。
 
 ```ts
 function isCircle(s: Shape): s is Shape & { kind: "circle" } {
@@ -218,11 +218,11 @@ function isCircle(s: Shape): s is Shape & { kind: "circle" } {
 }
 ```
 
-Prefer discriminant narrowing when possible.
+条件允许时，优先使用判别字段收窄。
 
-## Exhaustiveness
+## 穷尽性
 
-In default arms, assign the discriminant to a `never`-typed local.
+在 `default` 分支中，把判别值赋给 `never` 类型的局部变量。
 
 ```ts
 // Value-returning switch
@@ -256,11 +256,11 @@ function handle(s: Shape): void {
 }
 ```
 
-Return-style in value-returning switches, void-style in statement switches.
+返回值的 `switch` 使用返回式写法；语句型 `switch` 使用 `void` 写法。
 
-## `satisfies` over `as`
+## 优先使用 `satisfies`，而非 `as`
 
-`satisfies` validates without widening literal types.
+`satisfies` 可以执行校验，同时不扩大字面量类型。
 
 ```ts
 // Don't. Widens, loses literal types.
@@ -271,17 +271,17 @@ const config = { theme: "dark", cols: 3 } satisfies Config;
 // config.theme is "dark" (literal), not string
 ```
 
-## Boundary validation
+## 边界校验
 
-Validate once where data crosses in. Trust types inside. See the **boundary-discipline** principle skill.
+在数据进入系统的边界处校验一次，系统内部信任类型。参阅 **boundary-discipline** 原则技能。
 
-- **Wire formats** (proto, JSON-RPC): parse with `ignoreUnknownFields` so forward-compatible changes don't break old clients.
-- **Persisted JSON:** versioned blob with a try/catch around the parse.
-- **Don't re-validate** deep in call chains.
+- **线格式**（proto、JSON-RPC）：使用 `ignoreUnknownFields` 解析，避免前向兼容变更破坏旧客户端。
+- **持久化 JSON：** 使用带版本的 blob，并在解析时用 try/catch 处理异常。
+- **不要在调用链深处重复校验。**
 
-## Schema-derived types
+## 从 schema 派生类型
 
-When a `.proto`, OpenAPI spec, GraphQL schema, or database migration already defines a shape, derive from the generated types instead of duplicating them.
+`.proto`、OpenAPI 规范、GraphQL schema 或数据库迁移已定义数据结构时，应从生成类型派生，而不是重复定义。
 
 ```ts
 // Don't. Duplicate shape, drifts when the schema changes.
@@ -300,9 +300,9 @@ function renderChecks(s: Pick<ChecksMessage, "totalCount" | "checks">) {
 }
 ```
 
-Reach for `Pick`, `Omit`, `Parameters`, `ReturnType`, `Awaited`, `typeof` before writing a new interface.
+编写新接口前，先考虑使用 `Pick`、`Omit`、`Parameters`、`ReturnType`、`Awaited` 或 `typeof`。
 
-## Object args
+## 对象参数
 
 ```ts
 // Don't. Swap two args, still compiles.
@@ -325,4 +325,4 @@ openFile({
 });
 ```
 
-Skip on hot paths: per-frame render, tokenizers, parsers, anything in a tight loop where the allocation cost matters.
+热路径中跳过对象参数模式，例如逐帧渲染、分词器、解析器，以及分配成本重要的紧密循环。

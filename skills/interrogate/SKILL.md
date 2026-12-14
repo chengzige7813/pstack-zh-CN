@@ -1,31 +1,33 @@
 ---
 name: interrogate
-description: "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Adversaries try to break a change or design, and only findings proven by a run survive."
+description: 用于 "interrogate"、"adversarial review"、"multi-model review"、"challenge
+  this"、"stress test this code"、"find blind spots" 或 "tear this apart"。对抗者（adversary）试图打破一个变更或设计，只有被一次运行证明的
+  finding（审查发现）才能存活。
 disable-model-invocation: true
 ---
 
-# Interrogate
+## Interrogate
 
-Adversaries try to break a change or a design. A finding survives only when a run proves it. Report the findings. Do not apply fixes.
+对抗者试图打破一个变更或一个设计。finding（审查发现）只有被一次运行证明才算存活。报告这些 findings，不要动手修。
 
-## Frame
+## 定框（Frame）
 
-The scope is what the user names. Otherwise it is the branch diff from its merge base with the base branch, through the working tree. State the intent with the **in-your-own-words** skill, from the user's message, the commits, and the PR description. Ask the user when the intent is unclear.
+范围是用户点名的那个。没点名时，就是该分支相对其与基准分支（base branch）的 merge base 的 diff，包含工作树（working tree）。用 **in-your-own-words** 技能陈述意图，依据用户的消息、commit 与 PR 描述。意图不清楚时问用户。
 
-## Fan out
+## 扇出（Fan out）
 
-Run Phase A steps 3 and 4 and Phase B of the **arena** skill, with four changes. Read the `interrogate reviewers` line in place of `arena runners`. Copy the scope's uncommitted changes into each worktree. Spawn each adversary as a general-purpose subagent (`generalPurpose` in Cursor). In place of the arena task and rationale, give each adversary the scope, the intent, and this brief:
+跑 **arena** 技能的 Phase A 第 3、4 步与 Phase B，改四处：改读 `interrogate reviewers` 行，替代 `arena runners`；把范围的未提交变更复制进每个 worktree（Git 工作树）；每个对抗者作为 general-purpose 子智能体派生（Cursor 中为 `generalPurpose`）；不放 arena 的任务与 rationale，改给每个对抗者范围、意图与这份任务简报：
 
-> Break this change. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own worktree. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.
+> 打破这个变更。每个 finding 都用对真实代码的一次运行来证明，比如一个失败的测试、一个 repro（复现）脚本、或显示错误行为的命令输出。对设计或方案，跑一个原型（prototype）或在当前树上探查。repro 留在你自己的 worktree 里。每个 finding 报告四件事：标题、确切命令、它打印的输出、以及意图所要求的输出。没跑过的东西一律不报。这包括风格、命名、结构，以及要靠未来变更才成立的风险。没有 findings 也是一个合法结果。
 
-## Verify
+## 验证（Verify）
 
-Verify each finding per arena Phase F by rerunning its command. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause.
+按 arena 的 Phase F 验证每个 finding：重跑它的命令。输出显示失败、且失败破坏意图时，保留该 finding。其余丢掉。共享同一根因的 findings 合并。
 
-Skip arena Phases C, D, and E. Adversaries find different failures, so the verdict keeps every verified finding, not one adversary's list.
+跳过 arena 的 Phase C、D、E。各对抗者找到的失败不同，所以裁决保留每一个已验证的 finding，而不是某一个对抗者的清单。
 
-## Output
+## 输出（Output）
 
-- **Intent**: the restatement.
-- **Findings**: for each verified finding, the command, its output, how it breaks the intent, and the adversaries that found it. Say "no verified findings" when none survive.
-- **Dropped**: for each adversary, the count of dropped findings and why.
+- **Intent（意图）**：那段复述。
+- **Findings**：每个已验证的 finding 给出命令、其输出、它如何破坏意图、以及发现它的对抗者。一个都没活下来时写 "no verified findings"。
+- **Dropped（丢弃）**：每个对抗者被丢弃的 finding 数量及原因。

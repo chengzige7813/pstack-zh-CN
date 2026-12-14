@@ -1,110 +1,100 @@
-# Make it yours
+# 定制 pstack
 
-poteto-mode is one person's style. The playbooks, routing, and model roles underneath it work just as well with yours. This page covers generating a personal mode, capturing lessons from a session, fixing the repo so agents stop repeating mistakes, pruning agent-facing prose, authoring a focused skill, and testing a skill change before you trust it.
+poteto-mode 只是一个人自己的风格。它底下的那些剧本、路由与模型角色，换上你的风格照样好使。本页覆盖五件事：生成一个个人 mode、从一次会话里沉淀教训、修好仓库让 agent 不再重复犯错、创作一个聚焦的技能、以及在你信任一次技能变更之前先把它测试一遍。
 
-Start smaller than you think. You don't need many skills on day one, or even this whole plugin. Prompt plainly, watch where agents fail, and add a skill or a check when the same failure shows up twice.
+起步的规模可以比你以为的更小。第一天你不需要很多技能，甚至不需要这整个插件。平实地写 prompt，观察 agent 在哪里失败，等同一个失败出现第二次时，就加一个技能或一个检查。
 
-## Generate your own mode with `/automate-me`
+### 用 `/automate-me` 生成你自己的 mode
 
 ```text
 /automate-me
 ```
 
-You don't describe your style, because [`/automate-me`](../../skills/automate-me/SKILL.md) reads it out of your history. It mines your recent transcripts in the active workspace for repeated preferences, in how you like replies, delegation, verification, code, prose, and process, then asks you which patterns are really you. It drafts `.cursor/skills/<your-name>-mode/SKILL.md` through Cursor's built-in `create-skill` flow, runs the draft through [`/unslop`](../../skills/unslop/SKILL.md), and opens a PR from a worktree so you review it like any other change.
+你不用费劲描述自己的风格，因为 [`/automate-me`](../../skills/automate-me/SKILL.md) 会直接从你的历史里把它读出来。它在当前工作区的近期会话记录里挖掘重复出现的偏好——你喜欢什么样的回复、怎么委派、怎么验证、怎么写代码、怎么写文字、怎么走流程——然后回过头来问你，哪些模式真的是你。它经 Cursor 内置的 `create-skill` 流程起草 `.cursor/skills/<your-name>-mode/SKILL.md`，把起草出来的稿子过一遍 /unslop，再从一个 worktree 开出一个 PR，让你像评审任何其他变更一样去评审它。
 
-Run it again whenever your habits drift:
+每当你的习惯漂移（drift）了，就重跑一次：
 
 ```text
 /automate-me update my mode skill with everything since its last edit
 ```
 
-Update mode mines only the history since the skill last changed. It keeps rules you haven't contradicted, revises the ones with new evidence, and adds sections only for new patterns.
+更新模式只挖掘该技能上次变更之后的那段历史。它保留你没有反驳过的规则，修订那些有了新证据的规则，并且只为新出现的模式添加小节。
 
-## Capture a session's lessons with `/reflect`
+### 用 `/reflect` 沉淀一次会话的教训
 
-Right after a task that taught you something, run:
+在一个教会了你一些东西的任务刚结束之后，马上运行：
 
 ```text
 /reflect that took way too long. capture what we learned so the next run doesn't repeat it.
 ```
 
-[`/reflect`](../../skills/reflect/SKILL.md) reads the transcript, keeps only lessons that would change a future agent's work, and sorts the proposals into `Accepted`, `Rejected`, and `Backlog`. It waits for your approval before any skill changes. Approve a proposal only if it would change a future decision. One weird session is an anecdote, not a rule.
+[`/reflect`](../../skills/reflect/SKILL.md) 把会话记录发给三个并行的评审者，然后由一个综合者把收到的提案分进 `Accepted`、`Rejected` 与 `Backlog` 三档，并在任何技能变更发生之前等你的批准。只有那种会改变未来某个决策的提案才值得批准。一次诡异的会话是一段轶事，不是一条规则。
 
-## Fix the environment with `/correct`
+### 用 `/correct` 修环境
 
-When you correct agents for the same mistake again and again, the fix belongs in the repo, not in your next prompt. Rank the options by how well they hold:
+当你一遍又一遍地为同一个错误去纠正 agent，这个修复就应该落进仓库里，而不是写进你的下一条 prompt。按稳固程度从高到低给各个选项排序：
 
-1. Make the mistake impossible with architecture or a better data structure.
-2. Block it with types, or with a lint or CI check whose error names the fix.
-3. Catch it with a test.
-4. Write it down as a doc or agent rule. Nothing fails when an agent skips a rule, so this comes last.
+1. 用架构或更好的数据结构，让这个错误不可能发生。
+2. 用类型、或用一个错误信息直接写出修法的 lint 或 CI 检查，把它拦住。
+3. 用一个测试抓住它。
+4. 把它写成文档或 agent 规则。agent 跳过一条规则时什么都不会失败，所以它只能排在最后。
 
-Human review isn't on the list. A reviewer who must catch the same mistake on every PR is the problem this fixes. [`/correct`](../../skills/correct/SKILL.md) does the work:
+人工评审不在这份清单上。一个必须在每个 PR 上都抓住同一个错误的评审者，正是本技能要修掉的那个问题。[`/correct`](../../skills/correct/SKILL.md) 来干这个活：
 
 ```text
 /correct agents keep calling the database client directly instead of going through the repository layer
 ```
 
-It reads recent commits, reverts, review comments, and comments that explain workarounds, then groups the mistakes into classes. A class counts once it has happened twice. It fixes the most frequent classes one commit each, at the highest level that works, and proves each new check fails on a real past mistake. It also keeps a table in the agent instruction file that pairs each rule with what enforces it, so a rule that nothing enforces shows up as a repeat. The reply lists each class with its evidence, the level chosen, and why a higher level didn't work.
+它读近期的提交、回滚、评审评论，以及那些解释变通办法的评论，然后把错误归成一个个类。一个类发生两次就算数。它按每个类一个提交的节奏修掉出现得最频繁的那些类，取能奏效的最高层级，并证明每一个新检查在真实的既有错误上确实会失败。它还在 agent 指令文件里维护一张表，把每条规则与执行它的那个东西配成对，于是没有任何东西执行的规则就会作为重复项再次现身。回复逐类列出它的证据、所选的层级、以及更高的层级为什么行不通。
 
-Run it with no argument and it finds the classes from history on its own. `/reflect` and `/correct` split the work. `/reflect` improves skills from one session. `/correct` changes the repo so a mistake class can't come back. Pair it with `/architect` when the fix is a new boundary. [Run many projects in parallel](./07-overnight.md#run-many-projects-in-parallel) has a prompt that does both across a whole repo.
+不带任何参数运行，它会自己从历史里找出这些错误类。`/reflect` 与 `/correct` 的分工是这样的：`/reflect` 从一次会话里改进技能；`/correct` 改动仓库本身，让一个错误类再也回不来。当修复涉及一个新边界时，配上 `/architect`。前文[「并行跑多个项目」](07-overnight.md#并行跑多个项目)里的整仓库 prompt，就同时做了这两件事。
 
-## Prune agent-facing prose with `/no-prose`
+### 创作一个聚焦的技能
 
-```text
-/no-prose
-```
-
-[`/no-prose`](../../skills/no-prose/SKILL.md) audits unstructured agent-facing markdown in scope (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture docs), encodes mechanically enforceable claims as code, types, lints, or tests, and deletes claims that code or existing checks already enforce. If prose survives, it runs a 3-arm blinded ablation following the [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) and deletes any text that misses the pre-registered prune bar.
-
-`/correct` and `/no-prose` split the work. `/correct` starts from recurring agent mistakes and encodes fixes. `/no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
-
-## Author a focused skill
-
-When you already know the workflow you want to capture:
+当你已经想好要沉淀哪一个工作流时：
 
 ```text
 /poteto-mode write a skill for verifying database migrations in this repo
 ```
 
-Writing a skill matches the [Authoring or modifying a skill playbook](../../skills/poteto-mode/playbooks/authoring-a-skill.md), which routes through Cursor's built-in `create-skill`, validates the frontmatter and links, and ships the result through the Opening a PR playbook. Agent-facing prose has a higher bar than human prose, because an unhelpful sentence becomes an instruction some future agent follows. Let the playbook hold that bar rather than writing a `SKILL.md` freehand.
+写技能走"创作或修改技能"（Authoring or modifying a skill）剧本（authoring-a-skill.md）这条路：它经 Cursor 内置的 `create-skill` 路由，校验 frontmatter 与链接，并经 Opening a PR 剧本把成果交付出去。面向 agent 的文字比面向人的文字门槛更高，因为一句没用的句子，会变成某个未来 agent 会照着遵从的指令。让剧本替你把住这道门槛，而不是徒手写一个 `SKILL.md`。
 
-Two special cases have their own generators. A skill that must drive your app and prove behavior is a verification skill, so use [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md) and [`/maintain-verification-skill`](../../skills/maintain-verification-skill/SKILL.md) instead. A skill that checks a property of your code with a model checker, a proof, or another verifier is a formal verification skill, so use [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) and [`/maintain-formal-verification-skill`](../../skills/maintain-formal-verification-skill/SKILL.md). [Verify and ship](./06-verify-and-ship.md#prove-a-property-with-a-formal-verification-skill) covers both kinds.
+两个特例各有自己的生成器。必须驱动你的应用并证明行为的技能是验证技能（verification skill），改用 [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md) 与 [`/maintain-verification-skill`](../../skills/maintain-verification-skill/SKILL.md)。用模型检验器（model checker）、证明或其他验证器检查代码某个性质的技能是形式化验证技能，改用 [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) 与 [`/maintain-formal-verification-skill`](../../skills/maintain-formal-verification-skill/SKILL.md)。两类都见「验证与交付」篇（06-verify-and-ship.md）。
 
-## Write docs to a standard with `/technical-writing`
+### 用 `/technical-writing` 把文档写到标准
 
-Skills aren't the only prose you ship. For docs, RFCs, readmes, PR descriptions, and commit messages:
+你发布的文字并不只有技能。文档、RFC、readme、PR 描述与提交信息，都算在内：
 
 ```text
 /technical-writing review the readme changes
 ```
 
-[`/technical-writing`](../../skills/technical-writing/SKILL.md) applies a layered standard. Its goal is prose that a tired engineer understands on the first read. It picks the document's mode first (tutorial, how-to, reference, or explanation), then works sentence by sentence: who does what, one thought per sentence, nothing readable two ways. Use it to review what you or an agent just wrote, or name it up front when you ask for a doc.
+/technical-writing 应用的是一套分层标准。它的目标是让一个疲惫的工程师第一遍就能读懂的文字。它先选定这份文档的模式（是教程、操作指南、参考、还是解释），然后逐句工作：谁在做什么、每句只装一个想法、没有一句话能读出两种意思。用它来评审你或 agent 刚写完的东西，或者在你索要文档时预先点名它。
 
-## Test a skill change blind
+### 盲测一次技能变更
 
-A skill edit affects every future session, so test it like the experiment it is. The same goes for adopting someone else's skill. Check that it makes the agent better on your work before you keep it.
+一次技能编辑会影响之后的每一个会话，所以要像对待一个实验一样去测试它。采用别人写好的技能也是同样的道理。在留下它之前，先确认它让你的 agent 在你自己的工作上变得更好。
 
 ```text
 /poteto-mode run the eval playbook on this skill change. same task for both variants, candidates stay blind.
 ```
 
-When a skill keeps missing and you know what it should do, change and test it in one task:
+当一个技能反复落空、而你清楚它应该做什么时，就在同一个任务里改完就测：
 
 ```text
 /poteto-mode update the review skill so it flags missing migrations, and eval the change.
 ```
 
-Asking for the eval up front keeps the edit honest. A fix written from one bad session tends to overfit that session, and over many edits the skill drifts. The eval catches the drift before it ships.
+预先要求 eval，能让这一次编辑保持诚实。从一次糟糕会话里写出的修复，很容易过拟合那一个会话；编辑积累多了，技能就会漂移。eval 赶在漂移交付出去之前把它抓住。
 
-The [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) is built around one failure mode, the observer effect. An agent that knows it's being evaluated behaves differently. So candidate agents get an organic-looking task in sanitized directories, never the words "eval" or "candidate", and never each other's existence. One judge scores all outputs under neutral labels, and chain-following gets graded from which files each candidate actually read, not from what it claims.
+Eval 剧本（eval.md）围绕一种失败模式构建：观察者效应。一个知道自己正在被评估的 agent，行为会变得不一样。所以候选 agent 拿到的是一个看起来自然的任务、在净化过的目录里进行，文本里从不出现 "eval" 或 "candidate" 字样，候选之间也永远不知道彼此的存在。一个裁判以中性标签给所有输出打分；而链路追踪按每个候选实际读了哪些文件来评分，而不是按它自己的声称。
 
-Read every output yourself before accepting the verdict. If you disagree with the judge, suspect the rubric before you suspect your judgment.
+在接受裁决之前，自己把每一个输出都读一遍。当你与裁判意见相左时，先怀疑评分细则，再怀疑你自己的判断。
 
-## Build a bot UI with `/make-bot-ui`
+### 用 `/make-bot-ui` 搭一个 bot UI
 
-One situational skill is for Grok Bot users. [`/make-bot-ui`](../../skills/make-bot-ui/SKILL.md) builds a small page whose buttons wake a bot over a webhook routine. For example, you could swipe through a review queue and have each swipe ask the bot to act on that item. A server on your machine holds the webhook's sender key, so the key never reaches the browser or the chat. The skill also covers exposing the page on Tailscale.
+有一个情境性的技能，面向 Grok Bot 的用户。[ `/make-bot-ui`](../../skills/make-bot-ui/SKILL.md) 会造一个小页面，页面上的按钮经一个 webhook 例程唤醒 bot。比如你可以滑过一条评审队列，每一次滑动都让 bot 对那一项采取行动。你机器上的一个服务器持有 webhook 的 sender key，所以这个 key 永远到不了浏览器、也到不了 chat。该技能也覆盖把页面暴露在 Tailscale 上的做法。
 
-**Pitfall:** don't edit a skill mid-task because it's misbehaving. Fix it in its own PR and keep the task moving. A skill edit that ships tangled into feature work is invisible to review and impossible to evaluate.
+**坑**：不要因为一个技能在任务进行中表现不佳，就在任务进行到一半时去编辑它。在它自己的 PR 里把它修好，让手头的任务继续往前走。缠在功能工作里一起交付出去的技能编辑，对评审不可见，事后也无法评估。
 
-Next: [Recipes and pitfalls](./10-recipes-and-pitfalls.md).
+下一篇是[《配方与常见问题》](10-recipes-and-pitfalls.md)。

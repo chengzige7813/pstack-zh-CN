@@ -1,15 +1,21 @@
 ---
 name: principle-make-operations-idempotent
-description: "Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs."
+description: 设计可能遇到崩溃、重启和重试的命令、生命周期步骤或处理循环时应用。无论之前运行到哪一步，都应收敛到同一终态。
 disable-model-invocation: true
 ---
+**适用时机**：设计在崩溃、重启、重试中运行的命令、生命周期步骤或处理循环。无论之前跑过多少次、停在哪，都收敛到同一个终态。
 
-# Make Operations Idempotent
+设计操作，让它无论跑多少次、上次停在哪，都收敛到正确状态。每个变更状态的操作都要回答："跑两次会怎样？上次跑到一半崩了会怎样？"
 
-Design every state-changing operation to converge to the correct state however many times it runs and wherever the previous run stopped.
+**为什么**：命令、生命周期操作、处理循环运行在崩溃、重启、重试是常态的环境。若部分状态会改变下一次运行的结果，每次重启都变成一场调试。
 
-Derive each step from the state that exists, not from what the previous run meant to do. Read the current state, compare it to the goal, and apply only the difference.
+**核心想法**：每一步从存在的状态派生，而不是从上一次运行"想做"的事派生。读当前状态，与目标比较，只应用差异。这样写的步骤可以安全重复，因为重复会发现无事可做。
 
-Anything a run leaves behind (a lock, a temporary file, a half-written record, a claimed job) must be recognizable as stale by the next run, by evidence that holds wherever the previous run could have stopped. Write to a temporary path and rename it into place.
+一次运行留下的任何东西——锁、临时文件、半写的记录、被认领的任务——都必须能被下一次运行识别为过期。过期与否的判据，要在"上次运行可能停在的任何位置"都成立，而不是只在常见情形成立。下一次运行无法判定的标记，把每次崩溃都变成手工清理。例如：写到临时路径再 rename 到位，或按内容而不是创建顺序比较制品。
 
-The test: what happens if this runs twice? What if the previous run crashed at every possible point? If the answer depends on what was left behind, add a reconciliation step.
+**检验：**
+1. 连跑两次会怎样？
+2. 上次在每个可能的点崩溃会怎样？
+3. 重复执行会收敛到同一个终态吗？
+
+任一答案是"取决于留下了什么状态"，这个操作就需要一个对账步骤。

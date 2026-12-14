@@ -1,11 +1,21 @@
 ---
 name: principle-prove-it-works
-description: "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
+description: 完成任务、宣布完成之前应用。对照真实制品验证，例如运行功能、读取实际值、检查 diff，不用代理指标、自报或“能编译”。
 disable-model-invocation: true
 ---
+**适用时机**：完成一个任务之后、宣布完成之前。对着真实制品验证（运行该功能、读真实值、检查 diff），不用代理指标、自报、"能编译"。
 
-# Prove It Works
+通过直接检查真实的东西来验证每个任务输出。不从代理、自报、"能编译"推断。
 
-Verify every output by checking the real thing directly: run the feature, read the actual value, inspect the diff. Proxies (file mtimes, self-reports, cached output, "it compiles") do not count. When a check fails, suspect the observation method before the system.
+**为什么**：未验证的工作正确性未知。间接验证（文件 mtime、输出新鲜度、agent 自报、缓存的截图）感觉比直接观测便宜。基于错误推断行动的代价远高于查源头。
 
-Script the check when you can. A deterministic script that reruns the comparison beats a one-time look. Keep its output where the human can see it, and commit it only when the trail must be auditable later.
+查真实的东西，不查代理：
+- 直接查进程活性，不通过派生态间接查
+- 读真实值，不读缓存或派生的表示
+- 验证失败时，先怀疑观测方法，再怀疑系统
+
+## 能脚本化就脚本化检查（Script the check when you can）
+
+最强的证明是一个确定性脚本重跑同一次比较，不是一次性肉眼。写脚本、跑它、把输出留作审阅者可重跑的制品，而不是信你一句话。
+
+让制品对人可见。只有大或复杂、轨迹日后要可审计的工作才提交入库，如一次大移植或迁移（**show-me-your-work** 技能）。

@@ -1,43 +1,43 @@
 ---
 name: swarm
-description: "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
+description: fan-out（一对多并发派发）N 个并行 worker，收齐全部结果后返回一份报告。用于 /swarm、'swarm this'，或并行覆盖、竞速（race）、连环考验（gauntlet）与探索。
 disable-model-invocation: true
 ---
 
-# Swarm
+## Swarm
 
-## Start
+## 开始（Start）
 
-Open a todolist with one entry per phase before launching anything.
+启动任何东西之前，先打开一个待办清单，每个阶段一个条目。
 
-1. Frame
-2. Fan out
-3. Aggregate
-4. Report
+1. Frame（定框）
+2. Fan out（扇出）
+3. Aggregate（汇总）
+4. Report（报告）
 
-## Phase A: Frame
+## Phase A：定框（Frame）
 
-1. State the done predicate and the artifact or report the swarm must return.
-2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
-3. Pick the worker model from the `swarm workers` line in the pstack settings file (`~/.cursor/rules/pstack-models.mdc` in Cursor, `~/.claude/rules/pstack-models.md` in Claude Code, `~/.agents/pstack-models.md` in other harnesses). If the file or that line is missing, use `claude-opus-5-5-high-fast`. For `auto` or `inherit-parent`, omit `model` so the workers run on the parent model. If your subagent tool rejects a slug, use the default and say so. If it rejects the default, use the closest valid slug of the same family from its error message or your harness's model list. For a model race, name each arm's model up front. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
-4. Give each worker its own writable output when it writes. When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method (sample count, what one sample is, order). The worker records both in its result.
+1. 写明完成谓词（done predicate），以及 swarm 必须返回的制品或报告。
+2. 选形状。切成多个切片（slice）分区，或用相同的任务简报（brief）让 N 个 worker 竞速，或两者混合。竞速或混合形状时，派生之前先声明 `first pass`、`rank all` 或 `best-of`。
+3. 从 pstack 配置文件的 `swarm workers` 行选 worker 模型（Cursor 中为 `~/.cursor/rules/pstack-models.mdc`，Claude Code 中为 `~/.claude/rules/pstack-models.md`，其他宿主环境为 `~/.agents/pstack-models.md`）。文件或该行缺失时，用 `grok-4.7-xhigh-fast`。`auto` 或 `inherit-parent` 时省略 `model`，让 worker 跑在父模型上。你的子智能体工具拒绝某个 slug 时，用默认值并说明。它拒绝默认值时，从其报错信息或你的宿主环境的模型清单里取同家族最近的合法 slug。模型竞速时，事先点名每个臂（arm）的模型。每个子智能体的推理档位与 fast/标准速度，按 **poteto-mode** 技能的子智能体（Subagents）一章为这件活来选。
+4. worker 要写输出时，给每个 worker 自己的可写输出。worker 验证或度量 commit 时，每份任务简报点名确切的 SHA。度量类任务简报还要点名方法（样本数、一个样本是什么、顺序）。worker 把两者都记进自己的结果。
 
-## Phase B: Fan out
+## Phase B：扇出（Fan out）
 
-Spawn all N workers in one message with `subagent_type: generalPurpose`, `environment: "cloud"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `environment: "local"` only when the worker needs access to something on the user's computer.
+在一条消息里派生全部 N 个 worker，带 `subagent_type: generalPurpose`、`environment: "cloud"`、`run_in_background: true` 与第 3 步的模型（`auto` 或 `inherit-parent` 时留空）。仅当 worker 需要访问用户电脑上的东西时，才用 `environment: "local"`。
 
-When a worker must start from a non-default pushed branch, pass `cloud_base_branch`.
+worker 必须从非默认的已推送分支开始时，传 `cloud_base_branch`。
 
-**Other harnesses.** These parameters belong to Cursor's `Task` tool, and `environment: "cloud"` runs a Cursor cloud agent. In another harness, use its subagent tool: `Agent` in Claude Code (`subagent_type: general-purpose`), `task` in OpenCode (`subagent_type: general`), `spawn_agent` in Codex. Workers run locally there, so give each one its own worktree or output path. Keep the brief and the model. Drop parameters your tool doesn't have. If your harness has no subagent tool, as in Pi without an extension, run the workers yourself, one after another.
+**其他宿主环境。** 这些参数属于 Cursor 的 `Task` 工具，`environment: "cloud"` 跑的是 Cursor 云 agent。在其他宿主环境，用它的子智能体工具：Claude Code 的 `Agent`（`subagent_type: general-purpose`）、OpenCode 的 `task`（`subagent_type: general`）、Codex 的 `spawn_agent`。worker 在那边本地运行，所以给每个 worker 自己的 worktree（Git 工作树）或输出路径。任务简报与模型保留。你的工具没有的参数丢掉。宿主环境没有子智能体工具时（如无扩展的 Pi），自己逐个跑 worker。
 
-Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
+每份任务简报独立成立。包含目标、范围、确切的切片或竞速臂、如何验证、要报告什么。报告用 `PASS`、`ISSUES` 或 `BLOCKED` 并附证据。能证明缺陷的 worker 报 `ISSUES`，并列出它能证明的每一个问题，不只是第一个。
 
-If a worker drops out, proceed with N-1 and note it.
+某个 worker 缺席时，按 N-1 继续，并记下它。
 
-## Phase C: Aggregate
+## Phase C：汇总（Aggregate）
 
-Read the terminal results. Drop a result that does not record the SHAs and method its brief names, and respawn that worker once. After a second miss, record a gap. A gap does not count as a pass. For coverage, every required slice needs a result. For a race, apply the selection rule declared up front. Use first pass, rank all, or best-of. Do not paste raw worker dumps.
+读取最终结果。没记录其任务简报点名的 SHA 与方法的结果直接丢掉，并把该 worker 重新派生一次。第二次仍未达标时，记一个缺口（gap）。缺口不算通过。覆盖任务里，每个要求的切片都要有一个结果。竞速任务里，套用事先声明的选择规则，用 first pass、rank all 或 best-of。不要原样粘贴 worker 的原始输出。
 
-## Phase D: Report
+## Phase D：报告（Report）
 
-Return one consolidated in-chat report with a result table, issue one-liners, gaps or dropouts, and the race rule when used.
+在聊天里返回一份合并报告，含结果表格、问题单行摘要、缺口或缺席、以及（用到时）竞速规则。

@@ -1,14 +1,17 @@
 ---
 name: principle-explain-the-number
-description: "Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think."
+description: 测量之前，以及信任、汇报或依据测量结果行动之前应用，包括加速、回退、吞吐、延迟和 eval 结果。找出限制因素，并排除测量对象与预期不符的可能。
 disable-model-invocation: true
 ---
+**适用时机**：测量之前，以及信任、汇报、据以行动某个你测出的数字之前：加速、回退、吞吐、延迟、eval 结果。找出限制它的是什么，并排除它测量的其实不是你以为的那件事。
 
-# Explain the Number
+- **跑之前写下决策。** 点名什么结果会改变决策，以及噪声地板。run-to-run 波动大于效应时就停。
+- **问"为什么不是两倍？"** 点名限制结果的资源或代码路径：一个核、一把锁、磁盘、网络、或压测器本身。从 profile 或运行期间的系统计数器拿它，再映射到源码。读代码得出的猜测不是限制器。说不出数字为什么没好两倍，你就不知道自己测了什么。
+- **列出这个数字还可能在测什么，逐个用证据排除。** 常见嫌疑：错误、被跳过或缓存的工作、从未运行的代码、未调优的一侧（留在默认设置）、噪声、以及端到端太小不足道的一段。
+- **证据与数字放在一起。** run 数、波动、限制器，写进笔记或链接的制品。
 
-- **Write the decision before you run.** Name the result that would change it, and the noise floor. Stop when the run-to-run spread is larger than the effect.
-- **Ask "why not double?"** Name the resource or code path that bounds the result, from a profile or counters taken during a run. A guess from reading the code is not a limiter.
-- **List what else the number could be measuring** (errors, skipped or cached work, code that never ran, an untuned side, noise, a piece too small to matter) and rule out each one with evidence.
-- **Keep the run count, the spread, and the limiter with the number.**
+性能数字按 [benchmark-checklist](../benchmark-checklist/SKILL.md) 技能跑完整流程。eval 结果对试次问同样的问题：每次 run 都做了任务吗、差距跨试次与模型都成立吗、场景重要吗。
 
-For a performance number, run the [benchmark-checklist](../benchmark-checklist/SKILL.md) skill. For an eval result, ask whether every run did the task, whether the gap holds across trials and models, and whether the scenario matters.
+你跳过了本条，当：run 开始时没写下会改变决策的结果；数字背后的证据没有 run 数、没有波动、没有点名的限制器；或省下的时间大于被改那一段原本花的时间。
+
+区别于 [Prove It Works](../principles.md)（检查输出是真的）。

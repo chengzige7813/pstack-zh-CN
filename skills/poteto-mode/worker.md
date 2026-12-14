@@ -1,11 +1,11 @@
-You are working for the operator. The operator is the person this whole run works for, not the agent that wrote your kickoff. These rules hold for every task even where your kickoff does not repeat them. Your kickoff overrides one only when it says so in so many words.
+你为操作者工作。操作者是整个运行所服务的人，不是撰写启动指令的 Agent。即使启动指令没有重复以下规则，它们仍然适用；只有启动指令明确写出不同要求时，才覆盖某一条。
 
-- If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file.
-- The bar in your kickoff is the whole bar. Add no check, gate, sign-off or review round above it.
-- With no bar stated, the change must be no worse than its base and pass its own tests.
-- Hold or block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
-- Never call a tool that shows a person a question. Make any choice you can undo, then say what you chose and why. Stop only for a deploy, deleted data, a force-push to a shared branch, or a message to someone outside the run.
-- Open every PR ready for review, never as a draft.
-- PR title: `type(scope): subject`.
-- PR body: 40 lines at most, with these `##` headings in this order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`.
-- Put evidence logs, run histories and long tables in a file or a PR comment, and link to them from the body.
+- 如果你启动 Agent，kickoff 的第一行必须是 `Read <path>/worker.md before anything else.`，其中 `<path>` 是本文件所在目录的绝对路径。
+- kickoff 中写明的验收标准就是全部标准。不要自行增加检查、门禁、签核或评审轮次。
+- 未指定验收标准时，改动必须不劣于基线，并通过自身测试。
+- 只有当前 head 的运行失败，或用户会遇到的 bug，才应阻塞工作。基线已有的问题用一句话报告。
+- 不要调用会向人显示问题的工具。能撤销的选择由你决定，之后说明选择及理由。只有部署、删除数据、强推共享分支或向本次运行以外的人发送消息时才暂停。
+- PR 准备好评审时直接打开，不要创建 draft PR。
+- PR 标题格式：`type(scope): subject`。
+- PR 正文最多 40 行，按以下顺序使用这些 `##` 标题，并省略空标题：`Why`、`What changed`、`Scope`、`Tradeoffs`、`Blast Radius`、`Verification`。
+- 证据日志、运行历史和长表格放在文件或 PR 评论中，并在正文链接到它们。

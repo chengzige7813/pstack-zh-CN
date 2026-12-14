@@ -1,14 +1,23 @@
 ---
 name: principle-build-the-lever
-description: "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun."
+description: 任何非平凡工作都适用，不限于批量任务。构建能完成工作或证明结果的工具（codemod、脚本、生成器，或供子智能体遵循的技能），不要手工重复操作。工具应是审阅者可以重跑的制品。
 disable-model-invocation: true
 ---
+**适用时机**：任何非平凡工作，不只批量工作：编辑、迁移、分析、检查。造那个能做它或能证明它的工具（codemod、脚本、生成器、或你的子智能体遵循的技能），而不是手工做。这个工具就是审阅者能重跑的制品。
 
-# Build the Lever
+工作不平凡时，造那个能做它的工具，而不是手工做。
 
-When the work isn't trivial, build the tool that does it (a codemod, script, generator, or rerunnable check) instead of doing it by hand. The bar is triviality, not repetition. Skip the tool only for a couple of obvious edits.
+codemod、生成器或脚本每次以同样方式做这份工作，且重跑免费。这个工具是审阅者可以读并重跑来核对工作的一个制品。手工变更只能靠重做来复验。确定性脚本把"信我"变成"跑这个"。
 
-- Do the first unit by hand, then build the tool and prove it by rerunning it on that unit. Make it safe to rerun.
-- A deterministic tool beats fan-out. When you do fan out, write the recipe, the verification contract, and the fences as one skill the delegates read and cannot edit.
-- Applying this produces a file. No script, codemod, generator, or delegate skill in the diff means you didn't apply it. Commit it when the work outlives the session.
-- Build the smallest script that does or proves the job, never a framework.
+默认造杠杆。只有任务是平凡的——几处一眼就能看完的显然编辑——才跳过。
+
+- 先手工做第一个单元来学会配方，然后造工具。在那一个单元上重跑工具、diff 你手工的版本来证明它。让杠杆可以安全重跑。
+- 编辑用 codemod 或脚本，重复文件用生成器，分析用灌进 sqlite 的查询，验证用可重跑的检查。
+- 确定性杠杆胜过 fan-out。工具能一遍处理所有单元就自己跑。不要派一堆委派者去手工应用一个脚本能做的事。
+- 把工作派给子智能体时，把杠杆写成它们都读的技能：配方、验证契约、不可触碰的围栏，一个制品。放在委派者的写权限之外，让它们没法悄悄改契约。
+- 应用本原则会产出一个文件。若你引用了它而 diff 里没有 codemod、脚本、生成器或委派技能，你就是没应用它。
+- 工作活得比会话长时，把杠杆提交入库。
+
+门槛是平凡性，不是重复性。当杠杆正是让工作可检查的东西时，一次性工作也值得一个杠杆。按 [Laziness Protocol](../principles.md)，造能做或证明这件事的最小脚本，绝不是一个框架。
+
+区别于 [Encode Lessons in Structure](../principles.md)（把反复出现的指令变成持久护栏）。本条是面前工作的吞吐量与可评审性。把验证本身脚本化见 [Prove It Works](../principles.md)。

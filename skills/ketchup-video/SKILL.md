@@ -1,29 +1,29 @@
 ---
 name: ketchup-video
-description: "Catch the user up like /ketchup, with a short subtitled video of slides for what happened and the waiting calls as text under it. Use for /ketchup-video."
+description: 按 /ketchup 的方式向用户补齐进度，但把发生的事做成一部带字幕的短幻灯片视频，待决事项以文字放在视频下方。用于 /ketchup-video。
 disable-model-invocation: true
 ---
 
-# Ketchup video
+## Ketchup video
 
-Follow [`/ketchup`](../ketchup/SKILL.md), but show what happened in a short subtitled video instead of its summary and visuals. Its window starts at the last message the user wrote before `/ketchup-video`, not before any earlier `/ketchup`. Writing and rendering the video, outside the repo, is the one exception to its read-only rule. The reply is ketchup's opening sentence, the embedded video, one line naming any work left that you can do yourself, and the action items. When the video shows a call's options, call each option by the name the video gives it. If the render fails, say so in one line and give only the calls.
+遵循 [`/ketchup`](../ketchup/SKILL.md)，但把发生的事放进一部带字幕的短幻灯片视频，替代它的总结与视觉物。它的时间窗从用户在 `/ketchup-video` 之前写的最后一条消息算起，不是更早的任何 `/ketchup`。在仓库之外写并渲染视频，是 ketchup 只读规则的唯一例外。回应由 ketchup 的开头句、内嵌的视频、一行点出剩下你自己能做的工作、以及行动项构成。视频展示某决定的可选项时，每个选项用视频给它的名字来称呼。渲染失败时，用一行说明，然后只给决定。
 
-## Slides
+## 幻灯片（Slides）
 
-Use the screenshots, recordings, diffs, and data the work produced, not the chat's prose about them. Before you draw, write the one sentence the user should leave with and one line per slide. Drop each slide that does not change what the user knows. Use at most 10 slides, and fewer is better. Neither note goes in the reply.
+用工作产出的截图、录屏、diff、数据，不用聊天里关于它们的文字。落笔之前，先写出你希望用户带走的那一句话，以及每张幻灯片一行。不改变用户认知的幻灯片一律去掉。至多 10 张，越少越好。这两样笔记都不进回应。
 
-Each slide makes one point. Build the slides on one picture and change it from slide to slide, rather than cut to an unrelated one. A color or shape means the same thing on every slide. Show the work in pictures, such as how a system works, a PR stack with each PR's state, a before and after of a fix, or options side by side. Point at what changed with arrows, highlights, and motion. A slide is never a bullet list, a status list, a table, or boxes with nothing connecting them.
+每张幻灯片只讲一个点。在同一张图上搭建各幻灯片、逐张演化，而不是切到一张无关的图。一种颜色或形状在每张幻灯片上含义相同。用图展示工作，例如一个系统如何运作、一根带每个 PR 状态的 PR 堆叠（stack）、一次修复的前后对比、并排的选项。用箭头、高亮和运动指向变化之处。幻灯片绝不是 bullet 清单、状态清单、表格、或没有任何连线的空盒子。
 
-Keep text to the minimum. Put each label on the thing it names, in plain words a person would say, not tags like "Tests: pass". Never caption what a picture shows, and never give a fact twice, across slides or in the text under them.
+文字压到最少。每个标签放在它所指称的东西上，按一个人会说出的平实用词，不写 "Tests: pass" 这类标签。绝不为画面里已有的东西再写说明，绝不让一个事实出现两遍——各幻灯片之间、或幻灯片与下方文字之间都不要。
 
-Show what came of each thing the user asked for, and whether it is done, still running, failed, or not checked. Never show something done that still waits on the user. Show any bug found and fixed on the way. If a visible change has no screenshot, say so on its slide and name what changed on screen. Draw only from facts you have. Never invent a number, and never draw a screen you did not capture.
+展示用户要求过的每件事的结果，以及它是已完成、仍在跑、已失败、还是未核查。绝不把仍在等用户的东西展示成已完成。顺带发现并修掉的 bug 要展示。可见的变化没有截图时，在它的幻灯片上说明，并点名屏幕上变化了什么。只从你手上的事实来画。绝不编造数字，绝不画你没截取过的屏幕。
 
-## Subtitles
+## 字幕（Subtitles）
 
-Give each slide one short subtitle line, about ten words, that says its point the way you would tell the user, from only what that slide shows. Say what the picture means rather than read out its labels. Put the subtitle in a strip below the slide, the same height on every slide and empty except for the subtitle, so it never covers the slide. Set it small, but readable when the video plays at chat size.
+每张幻灯片配一行短字幕，约十个词，按你会讲给用户的方式说出它的要点，依据仅限该幻灯片所展示的内容。说画面意味着什么，而不是把它的标签念一遍。字幕放在幻灯片下方的条带里，每张幻灯片同高，除字幕外留空，因此永不遮挡画面。设小一点，但视频按聊天尺寸播放时要可读。
 
-## Render
+## 渲染（Render）
 
-Render one silent landscape video, such as an mp4, with motion between slides. Every frame is the slide itself, edge to edge, above its subtitle strip. Make the frames from the slides, never by recording a screen, and burn each subtitle into its slide's frames so it stays on screen for the slide's whole hold. The hold is the time a slide is fully on screen, not counting the motion into or out of it. Hold each slide long enough to read the words it adds, at least one second for each three words. A slide adds its subtitle and each word that was not on the slide before it, including a label it changes. The first slide adds all its words. Words inside a screenshot do not count.
+渲染一部无声的横屏视频，例如 mp4，幻灯片之间带运动。每一帧就是幻灯片本身，铺满边缘，置于其字幕条带之上。帧由幻灯片制作，绝不靠录屏，并把每条字幕烧进它那张幻灯片的帧里，让它在该幻灯片整个停留期（hold）保持在屏幕上。停留期指幻灯片完整出现在屏幕上的时间，不含进入或离开的运动。每张幻灯片的停留要长到能读完它新增的词：每三个词至少一秒。一张幻灯片新增它的字幕、以及此前任何幻灯片上没有的每个词，包括它改动的某个标签。第一张幻灯片新增它全部的词。截图内部的词不计。
 
-Before you embed the video, check the rendered file. Look at one frame from each slide at chat size, and check that its subtitle is readable and covers nothing. Measure each hold by matching the file's frames to the slide, not with a still-frame detector, which counts the faint ends of a fade as still. Count the words each slide adds against its measured hold. Fix any slide you cannot read in that time, render again, and check again.
+内嵌视频之前，先检查渲染出的文件。按聊天尺寸看每张幻灯片的一帧，确认它的字幕可读、未遮挡任何东西。逐个量停留期，用把文件帧与幻灯片对齐的方式量，不用静止帧检测器——它会把淡入淡出的微弱尾帧算作静止。对照量出的停留期核每张幻灯片新增的词数。某张幻灯片在这个时间里读不完就修它，重新渲染，再核一遍。
