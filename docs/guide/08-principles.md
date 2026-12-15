@@ -34,7 +34,7 @@ separate before serializing shared state. give each attempt its own worktree, no
 - [Foundational Thinking（根基思考）](../../skills/principle-foundational-thinking/SKILL.md)在写逻辑之前，先选定核心的数据结构。
 - [Redesign from First Principles（第一性重设计）](../../skills/principle-redesign-from-first-principles/SKILL.md)接入一个新需求时，把它当作从项目第一天起就已经存在那里。
 - [Attack the Premise（攻击前提）](../../skills/principle-attack-the-premise/SKILL.md)把两个以上失败修复所共享的那个前提写下来，在下一次修复之前直接检验它。
-- [Subtract Before You Add（先减后加）](../../skills/principle-subtract-before-you-add/SKILL.md)在它上面开始构建之前，先移除死重（dead weight）。
+- [Subtract Before You Add（先减后加）](../../skills/principle-subtract-before-you-add/SKILL.md)在继续构建之前，先移除冗余部分。
 - [Minimize Reader Load（最小化读者负荷）](../../skills/principle-minimize-reader-load/SKILL.md)收掉读者必须记在脑子里的那些间接层与隐藏状态。
 - [Outcome-Oriented Execution（结果导向执行）](../../skills/principle-outcome-oriented-execution/SKILL.md)让重写向目标架构收敛，而不是保住一次性的兼容状态。
 - [Experience First（体验优先）](../../skills/principle-experience-first/SKILL.md)当用户的结果与实现便利发生冲突时，选用户的结果。

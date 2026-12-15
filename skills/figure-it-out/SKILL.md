@@ -40,7 +40,7 @@ disable-model-invocation: true
 - 决定什么做扇出（fan-out）。
   只在接缝处并行，给每个 worker 自己的 worktree 或分支（**separate-before-serializing-shared-state** 原则技能）。
   不要过度扇出。
-  按 **poteto-mode** 技能的 Subagents 章节，为每个子智能体（subagent）挑推理档位（reasoning level）与快/标准速度。
+  按 **poteto-mode** 技能的 Subagents 章节，为每个子智能体（subagent）选择推理档位（reasoning level）。
 - 把设计好的阶段清单写下来。那份清单就是人类审阅的东西。
 
 然后执行这个设计。
@@ -69,7 +69,7 @@ figure-it-out 的活通常够重大，值得把轨迹提交进库，让审阅者
 
 ## Phase E: Verify and hand back（验证并交回）
 
-对整个成果在真实产品上对照 Phase A 的谓词检查，不只是在宿主上。
+对整个成果在真实产品上对照 Phase A 的谓词检查，不只是在验证装置上。
 反复出现的纠正，编码为门禁、lint 规则、检查或脚本（**encode-lessons-in-structure** 原则技能）。
 
 **回应（Reply）：** 你设计的剧本、严谨档位及其理由、决策轨迹的路径、对照谓词验证了什么、还有什么没解决。

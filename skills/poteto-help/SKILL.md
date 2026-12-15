@@ -50,7 +50,7 @@ disable-model-invocation: true
 ## Get set up（完成安装配置）
 
 1. 在 Cursor 中按上游指南安装 pstack 插件。
-   其他宿主支持 Agent Skills；本中文仓库尚未发布，暂不能通过 Skills CLI 从远端安装。
+   其他支持 Agent Skills 的宿主可运行 `npx skills add chengzige7813/pstack-zh-CN` 安装本中文仓库，并按提示选择技能。
 2. 运行 [`/setup-pstack`](../setup-pstack/SKILL.md)。
    它询问推理预算，为每个角色映射模型，并写入一条规则。规则对新聊天生效。
    随后它会各推荐一次为项目生成验证技能与形式化验证技能，除非项目已有其一。
@@ -72,14 +72,13 @@ pstack 原先以 Cursor 插件发布，也可在 Claude Code 中使用：先 `/p
 在那里每个命令带 `pstack:` 前缀，如 `/pstack:poteto-mode`。
 [Claude Code 宿主适配](../../docs/harness/claude-code.md)说明 Cursor 名称的映射；需要 Cursor 专属功能（如 Bugbot 或 Automations）的步骤会被跳过并附一行说明。
 
-上游英文技能可在其他宿主环境（Claude Code、Codex、Pi、OpenCode 等）通过 `npx skills add backnotprop/pstack` 安装。该命令安装的是上游英文版本，不是本中文镜像。中文仓库的发布状态见 [README](../../README.md)。
+本中文仓库可在其他支持 Agent Skills 的宿主环境（Claude Code、Codex、Pi、OpenCode 等）通过 `npx skills add chengzige7813/pstack-zh-CN` 安装。`npx skills add backnotprop/pstack` 安装的是上游英文版本。
 [poteto-mode](../poteto-mode/SKILL.md) 的 Harness 章节把 Cursor 的子智能体、提问、会话记录与配置路径映射到对应宿主环境自己的。
 Custom Modes 是 Cursor 的功能。
 
 ## Start a task with `/poteto-mode`（用 /poteto-mode 开工）
 
 `/poteto-mode` 把任务匹配到一份剧本（playbook），把剧本的步骤复制进待办清单，并在步骤需要时调用其他技能。
-它跳过的步骤以 `skip: <reason>` 留在清单里。
 好的 prompt 陈述目标以及怎么算完成。
 它不罗列技能，因为手写的顺序往往会丢掉或打乱剧本本会保住的步骤。
 帮人打磨 prompt 之前先读 [`references/prompting.md`](references/prompting.md)。
@@ -131,7 +130,7 @@ Custom Modes 是 Cursor 的功能。
 | 让验证技能及其功能地图与应用重新对齐 | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
 | 形式化验证竞速、不变式或其他测试很少触达的性质 | [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | 被覆盖代码变更后把形式化验证拉回一致，并弄清失败是漂移还是 bug | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
-| 向 PM 或设计师展示用户所见，画成经 TLA+ 模型检验的图，标注破坏规则的每个状态的最短路径 | [`/statechart`](../statechart/SKILL.md) |
+| 将 TLA+ 模型或 Lean 4 证明绘成 Mermaid 图，并用最短路径展示规则违反或尚未证明的缺口 | [`/statechart`](../statechart/SKILL.md) |
 | 在汇报或采信一个性能数字之前先审查它 | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | 执行大型或横切的变更，或需要离开后再回来审阅的变更 | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | 运行期间记决策日志，事后审阅它 | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
@@ -154,14 +153,13 @@ Custom Modes 是 Cursor 的功能。
 - `/recall` 跨近期聊天重建上下文。`/ketchup` 只覆盖本聊天自用户上一条消息以来。
   恢复某个特定聊天或分支走 Session pickup 剧本。
 - `/figure-it-out` 设计一次严谨的运行。
-  跨阶段或跨仓库的工作由 `/figure-it-out` 规划；当前仓库没有 `orchestrate` 剧本。
   Autonomous run 剧本把一个任务推进到终止条件。
 - `/correct` 从反复出现的 Agent 错误出发，编码修复。`/no-prose` 自顶向下审计现有文档、规则和技能，并通过盲测消融删除未通过的散文。
 
 不在 pstack 里：
 
 - `/deslop`、`control-cli`、`control-ui` 随 `cursor-team-kit` 插件发行。
-- `/loop` 与 `/create-skill` 是 Cursor 内置。
+- `/create-skill` 是 Cursor 内置；`/loop` 内置于 Cursor 和 Claude Code。
 - pstack 没有 `/orchestrate` 技能或 `orchestrate` 剧本。
   斜杠菜单里出现 `/orchestrate` 的话，是另一个插件提供的。
 

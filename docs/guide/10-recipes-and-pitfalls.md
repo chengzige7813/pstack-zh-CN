@@ -2,7 +2,7 @@
 
 值得照抄的 prompt，然后是每个人都会犯一次的错误。把其中的路径与完成判据换成你自己的。配方刻意写得随意——实际使用时人们就是这么敲的，技能读得懂意图。
 
-图示：她尝了一道成品菜，机器人按配方盒做菜，台面上方钉着写着 /how、/tdd、/loop 的卡片。
+![她尝了一道成品菜，机器人按配方盒做菜，台面上方钉着写着 /how、/tdd、/loop 的卡片。](./images/recipes.jpg)
 
 ## 理解一个陌生子系统（Understand an unfamiliar subsystem）
 
@@ -156,9 +156,9 @@ apply prove it works. show me the real output, not the build log.
 /ketchup
 ```
 
-[`/ketchup`](../../skills/ketchup/SKILL.md) 用平实的话告诉你，自你上一条消息以来发生了什么，然后逐项列出等你裁决的调用、它的选择、证据与风险。报告期间它什么都不改。
+[`/ketchup`](../../skills/ketchup/SKILL.md) 用平实的话告诉你，自你上一条消息以来发生了什么，然后逐项列出待你决策的事项、推荐、证据与风险。报告期间它什么都不改。
 
-想"看"这份小结，运行 [`/ketchup-video`](../../skills/ketchup-video/SKILL.md)。它用一组带字幕的幻灯片短视频展示发生了什么，并把等你裁决的调用以文字列在视频下面。
+想"看"这份小结，运行 [`/ketchup-video`](../../skills/ketchup-video/SKILL.md)。它用一组带字幕的幻灯片短视频展示发生了什么，并把待你决策的事项以文字列在视频下面。
 
 ## 那些坑（The pitfalls）
 

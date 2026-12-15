@@ -20,7 +20,7 @@ disable-model-invocation: true
 <skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
 ```
 
-首次运行会通过 mise 安装 TLC 和 Java，需要网络连接。`--tactics` 仅用于 `.lean` 文件；用于 `.tla` 输入时以状态码 2 退出。
+首次运行 TLA+ 模式时会通过 mise 安装 TLC 和 Java，需要网络连接。`--tactics` 仅用于 `.lean` 文件；用于 `.tla` 输入时以状态码 2 退出。
 
 ### Lean 4 证明
 
@@ -90,7 +90,7 @@ disable-model-invocation: true
 
 单次运行会对 `FILE.lean` 进行一次 elaboration，并在 `--out` 中最多写入四个文件：
 
-- `lemmas.mmd` 绘制定理依赖关系的 `flowchart TD`，最多 60 个节点。每个引理先显示 docstring 摘要（按单词或分句边界截断），再显示短名称；图例注明“箭头表示使用关系”。实线边会跨越编译器辅助节点，点线 `via def` 边会跨越用户定义、opaque 或 inductive。粗边追踪最短的未证明路径。
+- `lemmas.mmd` 绘制定理依赖关系的 `flowchart TD`，最多 60 个节点。每个引理先显示 docstring 摘要（按单词或分句边界截断），再显示短名称；图例注明“箭头表示使用关系”。实线边仅跨越编译器辅助节点，点线 `via def` 边会跨越用户定义、opaque 或 inductive。粗边追踪最短的未证明路径。
 - `proof.mmd` 在定理包含 tactic 步骤时绘制证明树 `flowchart TD`，最多 40 个方框。方框省略类型与绑定变量前缀，并从嵌套分支中删除重复的父级前缀（例如 `mp.`）。它会将标准 Lean case 标签 `mp`、`mpr`、`inl`、`inr`、`zero`、`succ`、`nil`、`cons`、`true` 和 `false` 翻译成通俗语言。不使用 `--tactics` 时，方框不显示原始 tactic 脚本，而是显示主张、新增局部假设、调用的引理及结果：`Proven`、`Unproven gap (sorry)`、`Failing step`、`Open goal` 或 `Depends on unproven gap`。
 - `report.md` 列出审计结论、最短未证明路径、完整公理列表、未截断的假设、目标、每个方框的 tactic 脚本、引理声明，以及限定在目标定理范围内的 Lean 诊断。
 - `facts.json` 保存由 `scripts/lean/Extract.lean` 生成的 `format: 1` JSON。

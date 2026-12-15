@@ -1,4 +1,4 @@
-### Refactoring（重构）`refactoring.md`
+### Refactoring（重构）
 
 **你拥有契约。结构变，行为不变。** 区别于 Feature（增加行为）与 Bug fix（纠正行为）。
 
@@ -14,5 +14,3 @@
 8. 重排为小的有序 commit。先减法的 commit，再重塑，再后续清理。用 **sequence-verifiable-units** 原则技能塑形，让每个保持行为的切片在下一切片之前保持绿。运行 **Opening a PR**。
 
 **回应：** 变了的结构、你钉住它的 pin、等价性证明、读者负荷差值、交付了什么回退了什么。无新行为。
-
----

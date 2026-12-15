@@ -4,16 +4,16 @@ pstack 在你停止微观管理 agent 时效果最好。你描述要什么、以
 
 学习路线：
 
-1. [安装 pstack](01-setup.md)。装插件，选模型。
-2. [经 `/poteto-mode` 路由工作](02-poteto-mode.md)。给目标，看它挑剧本。
-3. [理解代码](03-understand.md)。只读调查：`/how`、`/why`、`/teach`、`/recall`，然后才动手改。
-4. [设计变更](04-design.md)。`/architect`、`/arena`、`/swarm`、`/interrogate`、原型与计划，赶在代码锁定形状之前。
-5. [构建与清理](05-build-and-clean.md)。构建类剧本、`/tdd`、`/unslop`、`/no-comments`。
-6. [验证与交付](06-verify-and-ship.md)。在真实应用上证明行为、形式化验证测试很少覆盖的性质、用 `/benchmark-checklist` 审数字，然后开聚焦的 PR 并推进到合并。
-7. [睡觉时运行工作](07-overnight.md)。先建立信任再启动循环、通宵契约、可审计的决策日志，以及扩展到多个 agent 的 Projects 与自动化。
-8. [用原则名称引导工作](08-principles.md)。24 个能在任务中途引导 agent 的名称。
-9. [定制 pstack](09-make-it-yours.md)。创建个人 mode、用 `/correct` 修复重复错误，以及测试技能变更。
-10. [配方与常见问题](10-recipes-and-pitfalls.md)。可直接复用的 prompt 与应避免的错误。
+1. [安装 pstack](./01-setup.md)。装插件，选模型。
+2. [经 `/poteto-mode` 路由工作](./02-poteto-mode.md)。给目标，看它挑剧本。
+3. [理解代码](./03-understand.md)。只读调查：`/how`、`/why`、`/teach`、`/recall`，然后才动手改。
+4. [设计变更](./04-design.md)。`/architect`、`/arena`、`/swarm`、`/interrogate`、原型与计划，赶在代码锁定形状之前。
+5. [构建与清理](./05-build-and-clean.md)。构建类剧本、`/tdd`、`/unslop`、`/no-comments`。
+6. [验证与交付](./06-verify-and-ship.md)。在真实应用上证明行为、形式化验证测试很少覆盖的性质、用 `/benchmark-checklist` 审数字，然后开聚焦的 PR 并推进到合并。
+7. [睡觉时运行工作](./07-overnight.md)。先建立信任再启动循环、通宵契约、可审计的决策日志，以及扩展到多个 agent 的 Projects 与自动化。
+8. [用原则名称引导工作](./08-principles.md)。24 个能在任务中途引导 agent 的名称。
+9. [定制 pstack](./09-make-it-yours.md)。创建个人 mode、用 `/correct` 修复重复错误，以及测试技能变更。
+10. [配方与常见问题](./10-recipes-and-pitfalls.md)。可直接复用的 prompt 与应避免的错误。
 
 第一次按顺序读。之后每页独立成立。
 

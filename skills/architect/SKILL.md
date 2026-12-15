@@ -1,6 +1,6 @@
 ---
 name: architect
-description: 写代码前追踪变更涉及的系统，草拟两种不同的类型、签名和模块边界方案，再选择状态所有权清晰、任务路径唯一且调用方所需知识最少的方案。用于 `/architect`、"architect this"、"design this"，或直接编码会过早定型的非平凡任务。
+description: 写代码前草拟类型、签名和模块结构，并在实现过程中持续跟进。用于 `/architect`、"architect this"、"design this"，或直接写代码会过早定型的非平凡任务。
 disable-model-invocation: true
 ---
 

@@ -5,43 +5,40 @@ disable-model-invocation: true
 ---
 # Unslop（去 AI 腔）
 
-编辑文本以移除 AI 模式。扫描下列模式，然后重写。保住含义，匹配预期语气。
+编辑文字以去除 AI 痕迹。检查下列模式，然后重写。保留原意，匹配预期语气。
 
-> 规则编号是稳定 ID，其他技能会引用这些编号；缺号也应保留。各条末尾括注提供中文写作的对应建议。
+规则编号是稳定 ID，其他技能会引用这些编号。删除规则时保留编号空缺。
 
-3. **表层 `-ing` 短语。** "highlighting..."、"ensuring..."、"reflecting..."、"showcasing..."、"fostering..."。删除，或用真实来源展开。（中文对应：空泛的"旨在……""致力于……"）
-5. **模糊归因。** "Experts believe"、"Industry reports suggest"、"Some critics argue"。点名来源或删除。（中文对应："专家认为""有分析指出"）
+3. 不要在句末保留不增加事实的 `-ing` 短语（"highlighting..."、"ensuring..."）。
+5. 不要使用模糊归因（"experts believe"）。点名来源，否则删除。
 
-7. **AI 词汇。** Additionally, crucial, delve, enhance, foster, landscape（抽象义）, pivotal, showcase, tapestry（抽象义）, testament, underscore, vibrant。换平实词。（中文对应：赋能、抓手、闭环、沉淀、打通、颗粒度等黑话）
-8. **花式说"is"。** "serves as"、"stands as"、"boasts"、"features"。直接说 "is" 或 "has"。
-9. **"不仅是 X，更是 Y。"** 直接陈述要点。
-10. **三段式强迫症。** 不要硬凑三个一组。用自然数量。
-11. **同义词轮换。** 同一段里 protagonist、main character、central figure、hero 换着用。选一个，重复它。
-12. **虚假区间。** "from X to Y" 而 X、Y 不在有意义刻度上。直接列条目。
+7. 避免 AI 常用词：additionally、crucial、delve、enhance、foster、landscape、pivotal、showcase、testament、underscore、vibrant。改用平实词。
+8. 直接说 "is" 或 "has"，不要用 "serves as"、"stands as"、"boasts" 或 "features"。
+9. 不要使用 "not just X, but Y"。直接陈述要点。
+10. 不要强行把想法凑成三项。
+11. 每件事只用一个名称。重复使用它。
+12. 除非 X 和 Y 位于真实刻度上，否则不要用 "from X to Y"。
 
-13. **避免破折号。** 不用 em dash、用作破折号的 en dash 或连字符，也不用括号替代破折号。改用句号或逗号。
-14. **冒号滥用。** 列表或示例前的冒号可以；句中连接符不行。"If you're coming from traditional automation: instead of..."这种冒号不增加任何信息。重写让要点自立。
-15. **粗体滥用。** 不要每个专有名词或缩写都加粗。
-16. **行内标题式列表。** 标志是加粗标签加冒号复述本行："**Performance:** Performance improved..."。改成散文。以句号结尾、点名字目、后接真新信息的加粗引子（"**Schema in TypeScript.** Tables live in one file."）没问题，不是标志。
-17. **标题 Title Case。** 用 sentence case。
-18. **装饰性 emoji。** 从标题与要点移除。
-19. **弯引号。** 用直引号。
+13. 不要用 em dash、用作破折号的 en dash 或连字符，也不要用括号替代破折号。改用句号或逗号。
+14. 冒号应放在列表或示例之前，不要在句中充当连接符。
+15. 不要把每个专有名词或缩写都加粗。
+16. 不要用加粗标签和冒号复述本行内容（"**Performance:** Performance improved..."）。以句号结尾并补充新信息的加粗引子可以使用。
+17. 标题使用 sentence case。
+18. 不要使用装饰性 emoji。
+19. 使用直引号。
 
-20. **聊天机器人短语。** "I hope this helps!"、"Let me know if..."、"Of course!"、"Certainly!"、"Found the smoking gun!"。删除。
-22. **谄媚语气。** "Great question! You're absolutely right!"。直接回应。
+20. 不要使用聊天机器人套话（"I hope this helps!"、"Let me know if..."）。
+22. 不要以赞美或附和开场。直接回应。
 
-23. **填充短语。** "In order to" 改 "To"。"Due to the fact that" 改 "Because"。删 "It is important to note that"。（中文对应："值得注意的是""众所周知"）
-24. **过度对冲。** "could potentially possibly be argued that it might" 改 "may"。
-25. **泛泛结论。** "The future looks bright."。陈述具体计划或事实。
+23. 删除填充语。"In order to" 改为 "To"。删除 "It is important to note that"。
+24. 最多保留一种不确定措辞："may"。
+25. 不要写泛泛的结论。陈述具体计划或事实。
 
-26. **抽象隐喻名词。** Substrate（→base）、wedge、wedge in（→add）、vector（→way, method）、locus、vantage、nexus、作名词的 primitive、作隐喻的 harness、"API surface" 的 surface、bedrock、作隐喻的 scaffolding、modality、paradigm、gold-plating（超过工作所需的镀金）、作隐喻的 ratchet（写机制真名，或"只会收紧的限制"）、evacuate 移动代码（→move out）、endgame（→最后阶段）、north star、flywheel。这些读起来很技术，但几乎都有更平实的具体词。选具体的词。
-
-27. **说它做什么，不说它感觉如何。** "the database stays close at hand"、"SQL you can read"、"types that follow your schema" 命名的是一种感觉。修复是命名机制或数字："`.toSQL()` 返回发给数据库的精确字符串"、"重命名一列会让构建失败"。问这句想让读者做什么或知道什么，然后写那个。无法改写成具体指令、事实或数字就砍。多一个检查：这句话若能原样出现在另一个项目的文档里，它对本项目就什么都没说。砍。
-28. **压缩或拆分密句。** 读者要回读才能解析的句子，断成两句或去掉从句。一句一个想法。
-29. **主动语态。** 优先。"is/are/was/were + 过去分词"要抓出来并点名行动者："queries are validated" → "the compiler validates queries"；"the file is parsed by the loader" → "the loader parses the file"。行动者未知或确实无关紧要时被动可以。
-30. **砍副词，或换更强的动词。** "runs quickly" → "is fast" 或那个数字；"significantly improves" → 实测差值。副词撑着弱动词，说明动词选错了。
-31. **优先平实词。** "utilize"、"leverage" → "use"；"facilitate" → "help"；"numerous" → "many"；"in the event that" → "if"。花哨的同义词很少更清楚。
-32. **做作的散文。** 有字面短语却用隐喻或花腔：格言式表达（"wire it or delete it"）、修辞性残句、拟人化代码（"the plan holds it"）、比喻性动词（"rides along"、"stands on"）、套话框架。"A dial worth turning" → "a parameter worth varying"。说你的意思。规则 26 覆盖隐喻名词。
-33. **过度压缩。** 掉冠词、无动词残句、符号腔、逼读者解码而非阅读的缩写。"Parser rejects bad date → exit 2, no write" → "The parser rejects a bad date, exits with code 2, and writes nothing."。写带冠词与动词的完整句子，箭头与缩写展开写。
-
----
+26. 不要使用抽象隐喻名词：substrate、wedge、vector、nexus、primitive、harness、surface、scaffolding、paradigm、ratchet、north star、flywheel。改用具体词。
+27. 说明事物做什么，而不是它给人的感觉。指出机制或数字。删除可以原样出现在其他项目文档中的句子。
+28. 每句只表达一个想法。拆分读者需要回读才能理解的句子。
+29. 使用主动语态。除非行动者未知或无关紧要，否则点明行动者。
+30. 删除副词，或改用更有力的动词。给出数字。
+31. 使用平实词："use"，不要用 "utilize" 或 "leverage"。
+32. 如果存在字面表达，就不要使用隐喻、格言、拟人化代码或比喻性动词。
+33. 写完整句子，保留冠词和动词。展开箭头和缩写。

@@ -15,7 +15,7 @@ disable-model-invocation: true
 
 - **交互面（Surface）：** 用户实际触到的是什么？Web UI、CLI/TUI、桌面应用、API、移动应用，还是库？一个仓库可以有多个；选主要的，记下其余的。
 - **运行（Run）：** 应用在本地怎么启动？优先用仓库自己文档化的开发命令（package scripts、Makefile、README quickstart）。记下端口、环境变量、种子数据、认证。
-- **驱动（Drive）：** agent 怎么以编程方式与它交互？先用现成的宿主——Playwright/Cypress 用例、expect 脚本、PTY 助手、可 curl 的端点、调试端口。然后才挑一个通用配方：Web 与 Electron 用浏览器/CDP，CLI/TUI 用 tmux/PTY 宿主，服务用普通 HTTP。
+- **驱动（Drive）：** agent 怎么以编程方式与它交互？先用现有验证装置——Playwright/Cypress 用例、expect 脚本、PTY 助手、可 curl 的端点、调试端口。然后才挑一个通用配方：Web 与 Electron 用浏览器/CDP，CLI/TUI 用 tmux/PTY 驱动装置，服务用普通 HTTP。
 - **观测（Observe）：** 能捕获什么证据？截图、终端会话记录、响应体、日志、退出码、数据库状态。
 - **隔离（Isolate）：** 两个实例能否并排运行（端口、数据目录、profile）？不能的话，在生成的技能里写明：拒绝双重驱动一个共享实例，好过弄坏用户的会话。
 
@@ -27,14 +27,14 @@ disable-model-invocation: true
 
 - **Launch（启动）：** 为验证启动应用的精确命令，以及如何判断它就绪（一行日志、一个提示符）。启动必须从空数据目录到达可用状态，包括所有迁移与种子数据。就绪意味着可用，不只是有进程应答。数据库健康检查可以通过，而它的初始化脚本仍在运行。包含拆除（teardown）。对短命的 CLI 或 TUI，没有需要保活的服务器：启动意味着构建二进制（或装依赖）一次，然后每次驱动都在自己隔离的 PTY 或 tmux 会话里进行。
 - **Doctor（体检）：** 一个只读检查，回答"这个实例值得驱动吗？"——进程正在运行、版本/构建正确、端口归我们所有、认证有效。任何时候看起来不对劲，agent 都先运行它。
-- **Drive（驱动）：** 宿主配方，用本仓库真实的选择器（selector）/命令，不是示例。优先用稳定句柄（ARIA 标签、data 属性、提示符字符串、路由路径），不用坐标和 tab 顺序。
+- **Drive（驱动）：** 验证装置的使用方案，用本仓库真实的选择器（selector）/命令，不是示例。优先用稳定句柄（ARIA 标签、data 属性、提示符字符串、路由路径），不用坐标和 tab 顺序。
 - **Evidence（证据）：** 一次证明要捕获什么、放到哪里。写明证明标准：演练真实的用户路径，不是内部 setter 或仅供测试的端点；既捕获动作也捕获 resulting 状态，不只是最终画面；把副作用（写进的文件、插入的行、发出的消息）与可见内容一起验证；只在生产边界已经隔离外部系统的地方用 mock。安全路径是 dry-run 或测试模式时，用观测（文件、网络、git ref）验证它实际跳过了什么，不要信它的名字：有些 dry-run 仍然碰网络或开浏览器。
 - **Cleanup（清理）：** 怎么拆除运行创建的实例。绝不按进程名杀；杀你启动的。清理移除实例与临时状态，绝不移除证据：证明制品在拆除后幸存，放在技能点名的位置。
 - **Helpers（辅助脚本）：** 技能附带的任何脚本必须可执行，且调用方式展示在技能正文里。要读者逆向工程才能用的辅助脚本不是辅助脚本。
 
 ## 3. 播种功能地图
 
-创建 `<skills>/verify-<app>/features/README.md`，外加你能识别的每个用户可见功能一个文件（起步瞄准前 3-5 个，从路由、命令、菜单或文档来）。遵循 [`references/feature-map-example/`](references/feature-map-example/README.md) 的形状：一个 README 索引加每功能一个文件。每个文件从用户视角回答：这个功能是什么、怎么到达它、怎么用宿主驱动它、什么可观测的终态证明它工作。四个 H2 是 `Sub-features`、`How to get to it (user POV)`、`Driving it with <harness>` 与 `Gotchas`。种子数据缺某个旅程需要的前置条件的话，该旅程报告失败，原因写进那个功能的 `Gotchas`。绝不为让旅程通过而削弱旅程。地图是仓库持续维护的验证源；地图列出了其他入口时，只驱动一个方便入口的证明是不完整的。
+创建 `<skills>/verify-<app>/features/README.md`，外加你能识别的每个用户可见功能一个文件（起步瞄准前 3-5 个，从路由、命令、菜单或文档来）。遵循 [`references/feature-map-example/`](references/feature-map-example/) 的形状：一个 README 索引加每功能一个文件。每个文件从用户视角回答：这个功能是什么、怎么到达它、怎么用验证装置驱动它、什么可观测的终态证明它工作。四个 H2 是 `Sub-features`、`How to get to it (user POV)`、`Driving it with <harness>` 与 `Gotchas`。种子数据缺某个旅程需要的前置条件的话，该旅程报告失败，原因写进那个功能的 `Gotchas`。绝不为让旅程通过而削弱旅程。地图是仓库持续维护的验证源；地图列出了其他入口时，只驱动一个方便入口的证明是不完整的。
 
 ## 4. 交付前证明生成的技能
 

@@ -8,7 +8,7 @@ pstack 技能使用 Cursor 的名称。在 Claude Code 里，每个会话先读�
 | --- | --- |
 | `Task` | `Agent` |
 | `AskQuestion` | `AskUserQuestion`。`-p` 模式下它不存在，所以用纯文本提问。 |
-| 打开一份待办清单 | 会话提供 `TodoWrite` 就用它。否则把清单留在你的回复里，每个阶段更新一次。 |
+| 打开待办清单，或把步骤复制到待办工具 | 会话提供 `TodoWrite` 就用它。否则把清单留在你的回复里，每个阶段更新一次。 |
 | 运行另一个 pstack 技能（`/name` 或 "the **name** skill"） | `Read` `<pstack>/skills/<name>/SKILL.md` 并照它做。`Skill` 工具会拒绝大多数 pstack 技能。要用户自己输入时，写 `/pstack:<name>`。 |
 | `Grep`、`Glob` | 会话没有 `Grep` 或 `Glob` 时，用带 `rg` 的 `Bash`。 |
 
@@ -66,5 +66,3 @@ Claude Code 没有 Cursor Automations、Bugbot、Cursor 云子智能体或内置
 | Bugbot | Bugbot 在 GitHub PR 上的评论就是普通评审线程，用该步给出的 forge（代码托管平台）命令去分诊即可。PR 没有 Bugbot 检查或评论时，跳过启动、等待或配置 Bugbot 的步骤。 |
 | Cursor 云子智能体 | `environment: "cloud"` 映射为 worktree，同"子智能体字段"。需要云子智能体本身的步骤（如它的面板状态或它自己的机器）跳过。 |
 | 内置 PR 工具 | 用该步给出的 forge 命令，如 `gh pr create`。这不算跳过，所以不写那一行。 |
-
----

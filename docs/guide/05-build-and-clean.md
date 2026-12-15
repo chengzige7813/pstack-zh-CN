@@ -30,7 +30,7 @@
 
 每一条都会路由到各自的剧本（[Bug fix](../../skills/poteto-mode/playbooks/bug-fix.md)、[Feature](../../skills/poteto-mode/playbooks/feature.md)、[Refactoring](../../skills/poteto-mode/playbooks/refactoring.md)、[Perf issue](../../skills/poteto-mode/playbooks/perf-issue.md)），而剧本会补上你没有打出来的那些步骤：先复现再修复、先给数据形态命名再实现、先钉住行为再动结构、先剖析再优化。
 
-要对一个数字做持续改进，有 [Hillclimb 剧本](../../skills/poteto-mode/playbooks/hillclimb.md)（爬坡）。给它指标、目标和一个尝试次数下限，它以一套冻结的测量装置（harness，宿主环境）一次循环一条假设。它保留有效的胜利，回退其余一切。
+要对一个数字做持续改进，有 [Hillclimb 剧本](../../skills/poteto-mode/playbooks/hillclimb.md)（爬坡）。给它指标、目标和一个尝试次数下限，它以一套冻结的测量装置（harness）一次循环一条假设。它保留有效的胜利，回退其余一切。
 
 两个 perf 剧本都会对各自的数字运行 [`/benchmark-checklist`](../../skills/benchmark-checklist/SKILL.md)。Perf issue 审查基线及其后的每一个数字；Hillclimb 在冻结装置之前先审查装置。什么时候需要你自己输入这条命令，见[验证与交付](./06-verify-and-ship.md#用-benchmark-checklist-审查一个测量出的数字)。
 
@@ -48,7 +48,7 @@
 /tdd implement
 ```
 
-在上下文里，这就够了。[`/tdd`](../../skills/tdd/SKILL.md) 技能先写出以预期理由失败的最小测试，然后写修复，再重新运行该测试。如果一个测试需要大范围的宿主环境（harness）搭建或脆弱的 mock（模拟对象），该技能会直说，并改用最接近的可执行检查来代替。真实命令是更强的证据时，不要硬塞一个测试。
+在上下文里，这就够了。[`/tdd`](../../skills/tdd/SKILL.md) 技能先写出以预期理由失败的最小测试，然后写修复，再重新运行该测试。如果一个测试需要大范围的测试设施（harness）搭建或脆弱的 mock（模拟对象），该技能会直说，并改用最接近的可执行检查来代替。真实命令是更强的证据时，不要硬塞一个测试。
 
 ## 按名字加载 TypeScript 规则
 

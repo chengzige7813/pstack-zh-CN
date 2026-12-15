@@ -120,7 +120,7 @@ keep going until done
 /poteto-mode new task. branch off <base> in a fresh worktree, then port the parser change there.
 ```
 
-每个任务使用单独的分支和 worktree，Agent 就不会覆盖其他 Agent 的文件。worktree 会占用磁盘和机器资源，因此笔记本通常只能同时运行少量任务。代码变更的 [Opening a PR 剧本](../../skills/poteto-mode/playbooks/opening-a-pr.md)本身就会使用 worktree，所以通常只有在特定基线或位置很重要时才需要明确要求。
+每个任务使用单独的分支和 worktree，Agent 就不会覆盖其他 Agent 的文件。worktree 会占用磁盘和机器资源，因此笔记本通常只能同时运行少量任务。代码变更的 [Opening a PR 剧本](../../skills/poteto-mode/playbooks/opening-a-pr.md)本身就能在 worktree 中处理，所以通常只有在特定基线或位置很重要时才需要明确要求。
 
 worktree 会不断累积。磁盘空间紧张时，可以要求：
 

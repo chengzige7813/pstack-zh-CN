@@ -6,7 +6,7 @@
 
 验证是多数 agent 工作里最慢的一步，因为它通常是那个要等人类（the human）的一步。让 agent 自己能做验证，你就不再是瓶颈。跳过它，启动再多 agent 也只是堆出更多没人检查、等你评审的活。
 
-图示：一架原型飞机飞一条真实的测试航线，她手持秒表计时，机器人负责拍摄并逐项核对检查清单；终端读出 verify: pass, evidence: captured。
+![一架原型飞机飞过真实的测试航线；她手持秒表计时，机器人负责拍摄并逐项核对检查清单；终端显示 verify: pass, evidence: captured。](./images/verification.jpg)
 
 ## 开头就说清完成判据
 
@@ -143,7 +143,7 @@
 /poteto-mode babysit this pr. get it green.
 ```
 
-Babysit 盯着 PR，GitHub 或 Origin CLI 可用时使用内置 watcher，并按顺序处理阻塞：先冲突，再评审线程，再 CI。它绝不 rebase 或 force-push。遇到冲突或基线过时，会把需要 rebase 的分支交还给你。所有已知修复合并成一次 push，让检查只重启一次，而不是每修一个就重启。评论分诊保持审慎，因为人类和 bot 会把真实问题与噪音放在同一列表中。真实发现对应一项修复；噪音则在线程中附上反证并驳回。你只想了解状态时，就提出更小的问题，Babysit 会直接回答而不启动循环：
+Babysit 盯着 PR，GitHub 或 Origin CLI 可用时使用内置 watcher，并按顺序处理阻塞：先冲突，再评审线程，再 CI。它绝不 rebase 或 force-push。遇到冲突或基线过时，会把需要 rebase 的分支交还给你。评论分诊保持审慎，因为人类和 bot 会把真实问题与噪音放在同一列表中。真实发现对应一项修复；噪音则在线程中附上反证并驳回。你只想了解状态时，就提出更小的问题，Babysit 会直接回答而不启动循环：
 
 ```text
 /poteto-mode check on pr 123. anything outstanding?
@@ -159,6 +159,6 @@ Babysit 停在 merge-ready。它从不合并，哪怕全绿，因为合并是另
 /poteto-mode land the stack.
 ```
 
-[Shipping 剧本](../../skills/poteto-mode/playbooks/shipping.md)在武装任何东西之前，逐个独立验证每个 PR。每个 PR 一个全新的 agent 现场证明行为，而且裁决一个变更的 agent 绝不是写它的那个。然后 Shipping 只从底部落地连续已验证的那一段，默认走 GitHub、Origin CLI 可用时走 Origin，一次一个 PR，并报告第一个打破链条的 PR。一个已验证的 PR 压在未验证的 PR 之上时要等，因为现在合并它会把那段空档拽到脚底下。
+[Shipping 剧本](../../skills/poteto-mode/playbooks/shipping.md)在启动任何落地操作之前，逐个独立验证每个 PR。每个 PR 一个全新的 agent 现场证明行为，而且裁决一个变更的 agent 绝不是写它的那个。然后 Shipping 只从底部落地连续已验证的那一段，默认走 GitHub、Origin CLI 可用时走 Origin，一次一个 PR，并报告第一个打破链条的 PR。一个已验证的 PR 压在未验证的 PR 之上时要等，因为现在合并它会把那段空档拽到脚底下。
 
-下一篇：[睡觉时运行工作](07-overnight.md)。
+下一篇：[睡觉时运行工作](./07-overnight.md)。

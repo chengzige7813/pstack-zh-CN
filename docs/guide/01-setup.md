@@ -2,7 +2,7 @@
 
 本页介绍上游 pstack 插件的安装、模型配置和第一个任务。
 
-> **本地化说明：** 本仓库只包含标准 Agent Skills，不包含 Cursor 插件清单，且尚未发布。因此，本页的上游安装命令不会安装本中文版本。远端仓库创建后，再补充中文版本的安装地址。
+> **本地化说明：** 本仓库不包含 Cursor 插件清单。本页的 Cursor 插件命令安装上游英文版；要安装中文 Agent Skills，请运行 `npx skills add chengzige7813/pstack-zh-CN`。
 
 ## 装插件
 

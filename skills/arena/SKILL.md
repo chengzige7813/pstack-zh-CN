@@ -26,7 +26,7 @@ disable-model-invocation: true
 
 ## Phase C：交叉评审（Cross-judge）
 
-Phase B 的候选全部完成后，从 pstack 配置文件的 `arena cross-judge pool` 行选择一个模型。该文件或该行缺失时，默认使用 `claude-opus-5-5-high-fast` 和 `gemini-4-neon-xhigh`。派生一个只读评审子智能体（judge）。评审者不得来自父模型所属的供应商；Fable 也属于 Claude，因此应选择列表中第一个来自其他供应商的模型。`auto` 或 `inherit-parent` 条目表示父模型。若不知道父模型，使用列表中的第一个真实 slug，并说明未检查供应商差异。子智能体工具拒绝某个 slug 时，从错误信息或宿主环境的模型清单中选择同家族最近的合法 slug，然后尝试下一个此类条目；或者跳过评审者，并说明原因。你在 Phase D 阅读候选时，评审者会并行按 rubric 的每项标准对各候选评分（仅使用路径标签），并给出基底建议。候选仍在生成时，不要派生评审者。
+Phase B 的候选全部完成后，从 pstack 配置文件的 `arena cross-judge pool` 行选择一个模型。该文件或该行缺失时，默认使用 `claude-opus-5-5-high-fast` 和 `gemini-4-neon-xhigh`。派生一个只读评审子智能体（judge）。评审者不得来自父模型所属的供应商；Fable 也属于 Claude，因此应选择列表中第一个来自其他供应商的模型。`auto` 或 `inherit-parent` 条目表示父模型。若不知道父模型，使用列表中的第一个真实 slug，并说明未检查供应商差异。子智能体工具拒绝某个 slug 时，从错误信息或宿主环境的模型清单中选择同家族最近的合法 slug，然后尝试下一个此类条目；或者跳过评审者，并说明原因。你在 Phase D 阅读候选时，评审者会并行按 rubric 的每项标准对各候选评分（仅使用路径标签），并给出基底建议。
 
 ## Phase D：选基底（Pick a base）
 

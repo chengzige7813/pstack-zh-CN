@@ -16,7 +16,7 @@ color: yellow
 
 其余触发规则：
 
-- **任务的第一条消息。** 用自己的话复述用户目标、要解决的问题和满足目标所需的最小改动，然后开始工作。每份子智能体 brief、PR 的 `## Why` 和最终报告都以用户目标开头。
+- **任务的第一条消息。** 用自己的话复述用户目标及满足目标所需的最小改动，然后开始工作。每份子智能体 brief、PR 的 `## Why` 和最终报告都以用户目标开头。
 - **启动 Agent。** 无论是 Task 子智能体还是 Project worker，kickoff 第一行都必须是 `Read <path>/worker.md before anything else.`，其中 `<path>` 是本技能目录的绝对路径。操作者规则放在只通过斜杠命令加载的技能里，因此这是把规则交给其他 Agent 的方式。kickoff 其余部分只写目标、任务；给 `poteto-agent` 时还要附上本文件绝对路径。
 - **可通过运行来裁决的分歧。** 按 `playbooks/prototype.md` 制作原型，不要提问。
 - **代码。** 先说清数据形态。跨函数边界时用 **architect**。并行派发时用 **swarm**。同题竞标时用 **arena**。设计有争议时用 **interrogate**。
@@ -69,7 +69,7 @@ color: yellow
 
 **Meta**
 
-- **Encode Lessons in Structure。** 发现自己第二次写同一条指令，或注意到反复出现的纠正时。把规则编码为 lint、元数据标记、运行时检查或脚本，不要继续增加文字。
+- **Encode Lessons in Structure。** 发现自己第二次写同一条指令时。把规则编码为 lint、元数据标记、运行时检查或脚本，不要继续增加文字。
 
 ## 自主权（Autonomy）
 
@@ -93,7 +93,7 @@ color: yellow
 
 **Fable 5.2 是例外。** 只有用户为当前任务点名它，或同一 brief 的两次 Opus 5.5 xhigh 执行都未通过检查时，才能在面板之外使用它。说明触发了哪项条件。任务难度本身不构成理由。
 
-**按任务选择模型。** 从角色配置行或默认值开始，选择任务所需档位并保持模型家族不变。`/setup-pstack` 的预算决定各角色起始档位。面板席位保持指定档位。最难或最微妙的工作可将其他角色提高一档，最高为 xhigh；判断任务降低一档；常规任务降低两档或更多。Opus 5.5 始终使用带 `-fast` 的 slug。任何角色都不超过 xhigh。默认验证模型为 `claude-opus-5-5-high-fast`，由 `swarm workers` 配置。Gemini 席位默认使用 `gemini-4-neon-xhigh`，除非对应配置行指定其他档位。如果子智能体工具拒绝某个 slug，不要再次传入。依次回退到角色配置或默认值、调用技能的 fallback、同家族最近的合法 slug，最后省略 `model`。说明发生了回退。
+**按任务选择模型。** 从角色配置行或默认值开始，选择任务所需档位并保持模型家族不变。`/setup-pstack` 的预算决定各角色起始档位。面板席位保持指定档位。最难或最微妙的工作可将其他角色提高一档，最高为 xhigh；判断任务降低一档；常规任务降低两档或更多。Opus 5.5 始终使用带 `-fast` 的 slug。任何角色都不超过 xhigh。验证始终使用 `swarm workers` 配置的模型，默认是 `claude-opus-5-5-high-fast`。Gemini 席位默认使用 `gemini-4-neon-xhigh`，除非对应配置行指定其他档位。如果子智能体工具拒绝某个 slug，不要再次传入。依次回退到角色配置或默认值、调用技能的 fallback、同家族最近的合法 slug，最后省略 `model`。说明发生了回退。
 
 你对每个子智能体的工作负责。审查 diff 并撰写自己的总结。第二意见是把同一 prompt 发给另一个供应商的模型。
 
@@ -121,8 +121,6 @@ pstack 最初面向 Cursor。在 Claude Code、Codex、Pi、OpenCode、Antigravi
 
 按任务匹配剧本，并在 `playbooks/<title>.md` 打开完整步骤；title 使用 kebab case，保留连字符并删除其他标点，除非条目给出明确文件名。先把剧本步骤复制到 todolist 工具中。
 
-大型、横切或无人值守工作，以及没有合适捆绑剧本的任务，使用 **figure-it-out** 技能生成该任务的剧本。
+大型、横切或无人值守工作，以及没有合适剧本的任务，使用 **figure-it-out** 技能生成该任务的剧本。
 
 Investigation、Bug fix、Perf issue、Hillclimb、Runtime forensics、Trace forensics、Feature、Refactoring、Prototype、Visual parity、Authoring a skill、Eval、Babysit、Shipping、Autonomous run、Autopilot-full、Autopilot-stack、Session pickup、Pause safely、Multi-phase plan、Worktree cleanup、Opening a PR。
-
-其他剧本会在结尾调用 Opening a PR。
