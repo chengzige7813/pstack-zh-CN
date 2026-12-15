@@ -1,14 +1,14 @@
 ---
 name: figure-it-out
-description: 没有更窄的剧本（playbook）适用时，设计一份可审计的步骤剧本：大型迁移、野心十足的多部分变更，或人类离开之后回来审阅的工作。把严谨度随任务伸缩，跑假设循环，记录决策。用于
+description: 没有更窄的剧本（playbook）适用时，设计一份可审计的步骤剧本：大型迁移、野心十足的多部分变更，或人类离开之后回来审阅的工作。让严谨度随任务伸缩，逐轮检验假设并记录决策。用于
   /figure-it-out 或 "figure it out"。
 disable-model-invocation: true
 ---
 
-## Figure it out
+# Figure it out
 
 任务匹配不上任何剧本时，自己设计一个。
-任何代码之前的交付物就是工作流本身：一串阶段，严谨度随任务伸缩、跑科学方法、并留下人类离开后可审计的决策轨迹。
+任何代码之前的交付物就是工作流本身：一串阶段，严谨度随任务伸缩、按科学方法检验假设，并留下人类离开后可审计的决策轨迹。
 
 ## 开始（Start）
 
@@ -17,7 +17,7 @@ disable-model-invocation: true
 
 ## Phase A: Frame（框定）
 
-先落地事实，再下承诺。能陈述以下内容之前不开跑：
+先落地事实，再下承诺。能陈述以下内容之前，不要启动流程：
 
 - 完成的定义，写成一个可证伪的谓词（**prove-it-works** 原则技能）。
 - 范围，量化：粗略单位与工作量，加上事实落地时暴露的阻塞。
@@ -25,7 +25,7 @@ disable-model-invocation: true
   单向门（one-way door）与高爆炸半径（blast radius）多给；可逆的低风险步骤少给。
   严谨是门禁（gate）与制品（artifact），不是"更用力"。
 
-长跑之前先呈现框定与取舍。
+长任务开始之前先呈现框定与取舍。
 可逆的工作继续推进（**never-block-on-the-human** 原则技能），但一个多小时级的运行值得一次检查点（checkpoint）。
 
 ## Phase B: Design the workflow（设计工作流）
@@ -34,7 +34,7 @@ disable-model-invocation: true
 脚手架（scaffold）与验证先于功能（**foundational-thinking** 原则技能）。
 
 - 先建验证宿主（harness）再干活，基线从改动前状态捕获，让检查读作"旧值 vs 新值"。
-- 单向门式的设计决策，跑 **architect** 技能（它会跑 **arena**）。
+- 单向门式的设计决策，使用 **architect** 技能（该技能会调用 **arena**）。
   形状已经具体的机械性工作跳过它。
   在一个已定设计上再开一场 arena 是过度工程（**laziness-protocol** 原则技能）。
 - 决定什么做扇出（fan-out）。
@@ -47,7 +47,7 @@ disable-model-invocation: true
 把它的步骤作为具体条目加进 todolist，插在 Phase C 与 Phase D 条目之间。
 每一步都在 Phase C 的循环纪律下运行，并把 Phase D 的日志贯穿其间：每落地一步就记一行，而不是把整条轨迹攒到最后。
 
-## Phase C: Run the loop（跑循环）
+## Phase C: Run the loop（运行循环）
 
 每个单元都是一次实验。
 陈述假设，做最小改动，对着谓词在真实制品上测量，有进展就保留，没有就回退。

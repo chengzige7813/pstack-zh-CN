@@ -3,7 +3,7 @@ name: principle-never-block-on-the-human
 description: 当你想为可逆工作询问“要不要我做 X”时应用。继续执行并展示结果，让用户之后纠正。
 disable-model-invocation: true
 ---
-**适用时机**：对可逆工作想说"要不要我做 X？"时。
+# Never Block on the Human（不要阻塞等待人类）
 
 人类异步监督。agent 必须保持不被阻塞。做合理的决定，继续，让人类事后纠偏。代码变更可逆且可评审，一个错误决定通常比阻塞便宜。
 

@@ -3,7 +3,7 @@ name: principle-outcome-oriented-execution
 description: 进行有明确阶段边界的计划性重写或迁移时应用。向目标架构收敛，不保留临时兼容状态。
 disable-model-invocation: true
 ---
-**适用时机**：有明确阶段边界的计划性重写与迁移。向目标架构收敛；不用一次性兼容代码保住平滑的中间态。
+# Outcome-Oriented Execution（以结果为导向执行）
 
 优化预期的、可验证的终态，而不是保住平滑的中间态。
 

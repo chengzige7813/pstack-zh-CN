@@ -5,7 +5,7 @@ description: 找出 agent 在本仓库反复犯的错误，并让每一个都变
 disable-model-invocation: true
 ---
 
-## Correct
+# Correct
 
 操作者在这个仓库不断为同样的错误纠正 agent。改仓库，让下一个 agent 犯不了。
 
@@ -24,7 +24,7 @@ disable-model-invocation: true
 
 ## 修复并证明（Fix and prove）
 
-现在就修最高频的类别，一类一个 commit。证明每个新检查在真实的既往错误上会失败。同一条命令本地与 CI 各跑一遍。例外写在违规行上，附理由、过期日期，并经一个人类批准。
+现在就修最高频的类别，一类一个 commit。证明每个新检查在真实的既往错误上会失败。同一条命令在本地与 CI 各运行一遍。例外写在违规行上，附理由、过期日期，并经一个人类批准。
 
 ## 维护规则表（rule table）
 

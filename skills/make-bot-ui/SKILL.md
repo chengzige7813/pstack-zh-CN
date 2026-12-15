@@ -4,7 +4,7 @@ description: 构建可通过 webhook 唤起 Grok Bot 的自定义界面（页面
   Tailscale 时使用。
 disable-model-invocation: true
 ---
-## How to make a bot UI
+# How to make a bot UI
 
 构建一个用户点击的页面。
 本机上的一个服务器把 JSON POST 到一条 webhook 例程（routine）。
@@ -126,7 +126,7 @@ sudo tailscale up --hostname=<short-name> --accept-dns=false --ssh=false
 节点上线后，用 `tailscale status` 与 `tailscale ip -4` 确认。
 探测 `http://<100.x.x.x>:<port>/` 并期待 HTTP 200。
 
-登录 URL 过期的话，重跑 `tailscale up` 并发送新的 URL。
+登录 URL 过期时，重新运行 `tailscale up` 并发送新的 URL。
 
 ## 处理 webhook 唤醒
 

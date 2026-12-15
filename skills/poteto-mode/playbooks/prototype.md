@@ -1,4 +1,4 @@
-# Prototype（原型）`prototype.md`
+### Prototype（原型）`prototype.md`
 
 **你拥有设计决策，不是代码。原型是一次性仪表。真正的构建走 Feature。**
 

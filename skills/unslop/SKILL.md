@@ -3,29 +3,23 @@ name: unslop
 description: 去除任何文本中的 AI 腔。
 disable-model-invocation: true
 ---
-## Unslop（去 AI 腔）`unslop`（技能）
+# Unslop（去 AI 腔）
 
 编辑文本以移除 AI 模式。扫描下列模式，然后重写。保住含义，匹配预期语气。
 
-> 译注：规则编号是稳定 id，被其他技能引用。规则 13/14 涉及英文标点，中文写作不适用原文约束（详见《失效与误导条款清单》），但保留原文以完整呈现技能全貌。各条末尾括注为中文写作的对应建议。
-
-### 内容
+> 规则编号是稳定 ID，其他技能会引用这些编号；缺号也应保留。各条末尾括注提供中文写作的对应建议。
 
 3. **表层 `-ing` 短语。** "highlighting..."、"ensuring..."、"reflecting..."、"showcasing..."、"fostering..."。删除，或用真实来源展开。（中文对应：空泛的"旨在……""致力于……"）
 5. **模糊归因。** "Experts believe"、"Industry reports suggest"、"Some critics argue"。点名来源或删除。（中文对应："专家认为""有分析指出"）
 
-### 语言
-
-7. **AI 词汇。** Additionally, crucial, delve, enduring, enhance, fostering, garner, interplay, intricate, landscape（抽象义）, pivotal, showcase, tapestry（抽象义）, testament, underscore, vibrant。换平实词。（中文对应：赋能、抓手、闭环、沉淀、打通、颗粒度等黑话）
+7. **AI 词汇。** Additionally, crucial, delve, enhance, foster, landscape（抽象义）, pivotal, showcase, tapestry（抽象义）, testament, underscore, vibrant。换平实词。（中文对应：赋能、抓手、闭环、沉淀、打通、颗粒度等黑话）
 8. **花式说"is"。** "serves as"、"stands as"、"boasts"、"features"。直接说 "is" 或 "has"。
 9. **"不仅是 X，更是 Y。"** 直接陈述要点。
 10. **三段式强迫症。** 不要硬凑三个一组。用自然数量。
 11. **同义词轮换。** 同一段里 protagonist、main character、central figure、hero 换着用。选一个，重复它。
 12. **虚假区间。** "from X to Y" 而 X、Y 不在有意义刻度上。直接列条目。
 
-### 风格
-
-13. **Em dash 滥用。** 完全避免 em dash。只用句号或逗号（不用括号、en dash、连字符替代）。需要分隔就结束句子或用逗号。
+13. **避免破折号。** 不用 em dash、用作破折号的 en dash 或连字符，也不用括号替代破折号。改用句号或逗号。
 14. **冒号滥用。** 列表或示例前的冒号可以；句中连接符不行。"If you're coming from traditional automation: instead of..."这种冒号不增加任何信息。重写让要点自立。
 15. **粗体滥用。** 不要每个专有名词或缩写都加粗。
 16. **行内标题式列表。** 标志是加粗标签加冒号复述本行："**Performance:** Performance improved..."。改成散文。以句号结尾、点名字目、后接真新信息的加粗引子（"**Schema in TypeScript.** Tables live in one file."）没问题，不是标志。
@@ -33,22 +27,14 @@ disable-model-invocation: true
 18. **装饰性 emoji。** 从标题与要点移除。
 19. **弯引号。** 用直引号。
 
-### 对话腔
-
 20. **聊天机器人短语。** "I hope this helps!"、"Let me know if..."、"Of course!"、"Certainly!"、"Found the smoking gun!"。删除。
 22. **谄媚语气。** "Great question! You're absolutely right!"。直接回应。
-
-### 填充
 
 23. **填充短语。** "In order to" 改 "To"。"Due to the fact that" 改 "Because"。删 "It is important to note that"。（中文对应："值得注意的是""众所周知"）
 24. **过度对冲。** "could potentially possibly be argued that it might" 改 "may"。
 25. **泛泛结论。** "The future looks bright."。陈述具体计划或事实。
 
-### 行话
-
 26. **抽象隐喻名词。** Substrate（→base）、wedge、wedge in（→add）、vector（→way, method）、locus、vantage、nexus、作名词的 primitive、作隐喻的 harness、"API surface" 的 surface、bedrock、作隐喻的 scaffolding、modality、paradigm、gold-plating（超过工作所需的镀金）、作隐喻的 ratchet（写机制真名，或"只会收紧的限制"）、evacuate 移动代码（→move out）、endgame（→最后阶段）、north star、flywheel。这些读起来很技术，但几乎都有更平实的具体词。选具体的词。
-
-### 平实言语
 
 27. **说它做什么，不说它感觉如何。** "the database stays close at hand"、"SQL you can read"、"types that follow your schema" 命名的是一种感觉。修复是命名机制或数字："`.toSQL()` 返回发给数据库的精确字符串"、"重命名一列会让构建失败"。问这句想让读者做什么或知道什么，然后写那个。无法改写成具体指令、事实或数字就砍。多一个检查：这句话若能原样出现在另一个项目的文档里，它对本项目就什么都没说。砍。
 28. **压缩或拆分密句。** 读者要回读才能解析的句子，断成两句或去掉从句。一句一个想法。

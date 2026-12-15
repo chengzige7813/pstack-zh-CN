@@ -3,7 +3,7 @@ name: principle-guard-the-context-window
 description: 上下文逐渐填满时应用，包括大输出、长文件、重复读取和 fan-out 规划。把批量工作交给子智能体，在主线程保留摘要而非原始载荷。
 disable-model-invocation: true
 ---
-**适用时机**：上下文被填满时：大输出、长文件、重复读、fan-out 规划。把重活路由给子智能体；主线程留摘要，不留原始载荷。
+# Guard the Context Window（保护上下文窗口）
 
 **为什么**：上下文溢出劣化推理质量，制造压缩伪影，让进展停摆。
 

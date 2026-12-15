@@ -6,7 +6,7 @@ description: 用于 "interrogate"、"adversarial review"、"multi-model review"�
 disable-model-invocation: true
 ---
 
-## Interrogate
+# Interrogate
 
 对抗者试图打破一个变更或一个设计。finding（审查发现）只有被一次运行证明才算存活。报告这些 findings，不要动手修。
 
@@ -16,13 +16,13 @@ disable-model-invocation: true
 
 ## 扇出（Fan out）
 
-跑 **arena** 技能的 Phase A 第 3、4 步与 Phase B，改四处：改读 `interrogate reviewers` 行，替代 `arena runners`；把范围的未提交变更复制进每个 worktree（Git 工作树）；每个对抗者作为 general-purpose 子智能体派生（Cursor 中为 `generalPurpose`）；不放 arena 的任务与 rationale，改给每个对抗者范围、意图与这份任务简报：
+运行 **arena** 技能的 Phase A 第 3、4 步与 Phase B，改四处：改读 `interrogate reviewers` 行，替代 `arena runners`；把范围的未提交变更复制进每个 worktree（Git 工作树）；每个对抗者作为 general-purpose 子智能体派生（Cursor 中为 `generalPurpose`）；不提供 arena 的任务与 rationale，改为给每个对抗者范围、意图与这份任务简报：
 
-> 打破这个变更。每个 finding 都用对真实代码的一次运行来证明，比如一个失败的测试、一个 repro（复现）脚本、或显示错误行为的命令输出。对设计或方案，跑一个原型（prototype）或在当前树上探查。repro 留在你自己的 worktree 里。每个 finding 报告四件事：标题、确切命令、它打印的输出、以及意图所要求的输出。没跑过的东西一律不报。这包括风格、命名、结构，以及要靠未来变更才成立的风险。没有 findings 也是一个合法结果。
+> 打破这个变更。每个 finding 都用对真实代码的一次执行来证明，比如一个失败的测试、一个 repro（复现）脚本，或显示错误行为的命令输出。对设计或方案，制作一个原型（prototype）或探查当前树。repro 留在你自己的 worktree 里。每个 finding 报告四件事：标题、确切命令、它打印的输出、以及意图所要求的输出。未实际验证的内容一律不报。这包括风格、命名、结构，以及要靠未来变更才成立的风险。没有 findings 也是一个合法结果。
 
 ## 验证（Verify）
 
-按 arena 的 Phase F 验证每个 finding：重跑它的命令。输出显示失败、且失败破坏意图时，保留该 finding。其余丢掉。共享同一根因的 findings 合并。
+按 arena 的 Phase F 验证每个 finding：重新运行对应命令。输出显示失败、且失败破坏意图时，保留该 finding。其余丢弃。共享同一根因的 findings 合并。
 
 跳过 arena 的 Phase C、D、E。各对抗者找到的失败不同，所以裁决保留每一个已验证的 finding，而不是某一个对抗者的清单。
 

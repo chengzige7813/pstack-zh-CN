@@ -6,7 +6,7 @@ description: 用于 "automate me"、"create/update/refresh my -mode skill"、"tu
 disable-model-invocation: true
 ---
 
-## Automate me
+# Automate me
 
 一套引导式流程，把用户的工作约定变成 agent 会遵循的技能。
 产出是一个为其量身定制的 `-mode` 技能（如 `jay-mode`、`priya-mode`）。
@@ -51,7 +51,7 @@ mode 技能可以放在个人分类目录（`<skills>/<handle>/`）里，不只�
 - **其他宿主环境：** 该宿主环境为此工作区设的会话目录。
 
 在这个范围内排查最近的 agent 对话里反复出现的模式。
-跨历史切片并行跑多个子智能体（subagent）（如最近 2-4 周切成 3 片，每片都有足量素材）。
+跨历史切片并行派发多个子智能体（subagent）（如最近 2-4 周切成 3 片，每片都有足量素材）。
 按 **poteto-mode** 技能的 Subagents 章节，为每个子智能体挑推理档位（reasoning level）与快/标准速度。
 每个切片挖掘子智能体从父级提供的工作区范围内的路径读会话记录，寻找下面的信号，并返回一份带证据指针的简明结构化模式清单。
 值得搜寻的默认信号：
@@ -140,7 +140,7 @@ commit 并开 PR。不要直接 push 到 main。
 `create-skill` 式的测试/迭代基准循环在这里没用。
 和用户一起做氛围校验（vibe-check）：读起来像不像他们？漏了什么？然后交付。
 
-只有技能的触发准确率在实践中成了问题，才跑 description 优化循环。
+只有技能的触发准确率在实践中成了问题，才运行 description 优化循环。
 
 ## 何时不适用
 

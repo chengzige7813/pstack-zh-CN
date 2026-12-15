@@ -4,7 +4,7 @@ description: 接入校验、错误处理或框架适配器时应用。将守卫�
 disable-model-invocation: true
 ---
 
-# Boundary Discipline
+# Boundary Discipline（边界纪律）
 
 在数据跨越系统边界（CLI 参数、配置文件、外部 API、网络）时校验、收窄类型并处理错误。系统内部信任类型：不重复校验，不做冗余的 nil 检查。在边界处将原始数据解析为领域类型，并避免在公共接口暴露传输层和框架类型。业务逻辑放进不依赖框架的纯函数。调用这些函数的外壳保持轻薄。
 

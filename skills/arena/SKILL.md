@@ -5,7 +5,7 @@ description: 在同一任务上并行派生 N 个候选（candidate），选出�
 disable-model-invocation: true
 ---
 
-## Arena
+# Arena
 
 启动任何东西之前，先打开一个待办清单，每个阶段一个条目：Frame（定框）、Fan out（扇出）、Cross-judge（交叉评审）、Pick（选基底）、Graft（嫁接）、Verify（验证）。
 
@@ -15,7 +15,7 @@ disable-model-invocation: true
 
 1. 写明每个候选要产出的制品。
 2. 推导评分标准（rubric）：3-6 条具体的、可打分的准则，定义*本*任务上成功长什么样。它是 Phase D 里挑选者的工具。候选只看到任务。
-3. 选参赛者（runner）。用 pstack 配置文件（settings file）里的 `arena runners` 行（Cursor 中为 `~/.cursor/rules/pstack-models.mdc`，Claude Code 中为 `~/.claude/rules/pstack-models.md`，其他宿主环境为 `~/.agents/pstack-models.md`）。文件或该行缺失时，默认在 `claude-opus-5-5-xhigh` 与 `grok-4.7-xhigh-fast` 上各占一席。该行中的 `auto` 或 `inherit-parent` 条目指父模型，此时省略其 `model`。你的子智能体（subagent）工具拒绝某个已配置条目时，该席位改跑其家族的默认模型，并说明。家族按前缀划分：`claude-*`，以及 `grok-*`（含 `cursor-grok-*` 与 `composer-*`）。被拒绝的 `composer-*` 条目改跑 `grok-4.7-xhigh-fast`。该家族没有默认模型、或你的子智能体工具拒绝该默认时，从其报错信息或你的宿主环境的模型清单里取同家族最近的合法 slug；一个都没有时丢掉该席位并说明。被丢的席位导致参赛者不足两个时，补参赛者直到有两个；该行只有一个条目时补到一个即可。每个新增参赛者跑在某个剩余参赛者的模型上；一个都不剩时省略 `model`，让它跑在父模型上，并说明。竞技场覆盖多个设计方向时多派参赛者。工作受生成吞吐限制而不是对判断敏感时，同一模型用 N 次。每个子智能体的推理档位与 fast/标准速度，按 **poteto-mode** 技能的子智能体（Subagents）一章为这件活来选。
+3. 从 pstack 配置文件的 `arena runners` 行选择参赛者（runner）（Cursor 中为 `~/.cursor/rules/pstack-models.mdc`，Claude Code 中为 `~/.claude/rules/pstack-models.md`，其他宿主环境为 `~/.agents/pstack-models.md`）。默认使用 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast` 和 `gemini-4-neon-xhigh`。`auto` 或 `inherit-parent` 条目表示使用父模型，此时省略 `model`，并派生通用子智能体（general-purpose subagent；Cursor 中为 `generalPurpose`）。子智能体工具拒绝某个 slug 时，从错误信息或宿主环境的模型清单中选择同家族最近的合法 slug；或者删除该席位，并确保至少保留两个参赛者，同时说明处理结果。家族按前缀判断，最长前缀优先：先删除开头的 `cursor-`，再依次识别 `claude-fable-*`、`claude-*` 和 `gemini-*`。其他 slug 的家族是第一个连字符前的文本。探索多个设计方向时增加参赛者。工作受生成吞吐限制而不依赖判断时，重复使用同一个模型。每个子智能体的推理档位按 **poteto-mode** 技能的 Subagents 章节为任务选择。
 4. 给每个候选自己的输出位置：能上 git worktree（Git 工作树）就上，否则用 `/tmp/arena-<slug>/candidate-<n>/`。依据 **separate-before-serializing-shared-state** 原则技能。
 
 ## Phase B：扇出（Fan out）
@@ -26,11 +26,11 @@ disable-model-invocation: true
 
 ## Phase C：交叉评审（Cross-judge）
 
-Phase B 全部候选完成后，从 pstack 配置文件的 `arena cross-judge pool` 行里选一个模型。文件或该行缺失时，从 `claude-opus-5-5-xhigh` 与 `grok-4.7-xhigh-fast` 里选。派生一个 readonly 评审子智能体（judge）。评审者绝不来自父模型的家族，家族划分见 Phase A 第 3 步。只按池内顺序尝试来自另一个家族的条目。`auto` 或 `inherit-parent` 条目即父模型，永远不评审。默认池下，Claude 父模型拿到 `grok-4.7-xhigh-fast`；其他任何家族的父模型先试 `claude-opus-5-5-xhigh`。你的子智能体工具拒绝某个条目时，从其报错信息或你的宿主环境的模型清单里取同一模型最近档位或速度的合法 slug；没有就换下一个条目。来自另一家族的条目一个都没跑起来时，按同样方式改试默认池里来自另一家族的条目。这些也都不行时，跳过评审者，Phase D 独自选基底，并说明。不知道父模型是什么时，按池内顺序试池中的真实 slug，并说明家族检查没有执行。评审者看到 rubric 与以路径标签指代的各候选，逐条准则打分，并给出基底推荐与理由。它与你在 Phase D 的阅读并行。候选还在写时不要派它。
+Phase B 的候选全部完成后，从 pstack 配置文件的 `arena cross-judge pool` 行选择一个模型。该文件或该行缺失时，默认使用 `claude-opus-5-5-high-fast` 和 `gemini-4-neon-xhigh`。派生一个只读评审子智能体（judge）。评审者不得来自父模型所属的供应商；Fable 也属于 Claude，因此应选择列表中第一个来自其他供应商的模型。`auto` 或 `inherit-parent` 条目表示父模型。若不知道父模型，使用列表中的第一个真实 slug，并说明未检查供应商差异。子智能体工具拒绝某个 slug 时，从错误信息或宿主环境的模型清单中选择同家族最近的合法 slug，然后尝试下一个此类条目；或者跳过评审者，并说明原因。你在 Phase D 阅读候选时，评审者会并行按 rubric 的每项标准对各候选评分（仅使用路径标签），并给出基底建议。候选仍在生成时，不要派生评审者。
 
 ## Phase D：选基底（Pick a base）
 
-挑选之前，每个候选从头到尾读完。按 rubric 逐条准则给每个候选打分，不凭整体感觉；Phase C 跑了交叉评审时与它对照。双方对基底一致，确认这次挑选。不一致说明你们之一有偏差、或 rubric 有歧义。决定之前，把两份 rationale 都读一遍。
+挑选之前，每个候选从头到尾读完。按 rubric 逐条准则给每个候选打分，不凭整体感觉；若 Phase C 已完成交叉评审，则与评审结果对照。双方对基底一致，确认这次挑选。不一致说明你们之一有偏差、或 rubric 有歧义。决定之前，把两份 rationale 都读一遍。
 
 选那个未来的维护者最容易在不破坏不变式（invariant）的前提下扩展的基底。两个感觉打平时，按 Laziness Protocol（懒惰协议）选边界更干净或 API 更小的那个。
 
@@ -38,11 +38,11 @@ Phase B 全部候选完成后，从 pstack 配置文件的 `arena cross-judge po
 
 把每个落选候选再过一遍，找值得搬进基底的东西，通常每个候选一两处，不是它的大部分。每个嫁接（graft）都手工融合，依据 **redesign-from-first-principles** 原则技能，让结果在同一个心智模型下保持连贯。不要机械粘贴。
 
-候选收敛到同一个形状，就是强共识。记下它，交付共识形状，无需嫁接。它们剧烈发散，则是 Phase A 定得不够细。重新定框重跑，不要把发散取平均。
+候选收敛到同一个形状，就是强共识。记下它，交付共识形状，无需嫁接。它们剧烈发散，则是 Phase A 定得不够细。重新定框并再次运行，不要把发散取平均。
 
 ## Phase F：验证（Verify）
 
-像验证任何其他产出一样验证综合出的制品，依据 **prove-it-works** 原则技能。验证发现竞技场漏掉的问题时，要么是 Phase A 错了（重新定框重跑），要么是某个候选抓到了它而你漏了嫁接（回到 Phase E）。不要粉饰过去。
+像验证任何其他产出一样验证综合出的制品，依据 **prove-it-works** 原则技能。验证发现竞技场漏掉的问题时，要么是 Phase A 错了（重新定框并再次运行），要么是某个候选抓到了它而你漏了嫁接（回到 Phase E）。不要粉饰过去。
 
 ## 输出（Outputs）
 

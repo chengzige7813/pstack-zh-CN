@@ -1,12 +1,10 @@
 ---
 name: typescript-best-practices
 description: 阅读或编辑任何 `.ts` 或 `.tsx` 文件时使用 TypeScript 最佳实践。
-paths:
-- '**/*.ts'
-- '**/*.tsx'
+paths: ["**/*.ts", "**/*.tsx"]
 disable-model-invocation: true
 ---
-## TypeScript best practices（TypeScript 最佳实践）`typescript-best-practices`（技能）
+# TypeScript best practices（TypeScript 最佳实践）
 
 先应用 **type-system-discipline** 原则技能。
 
@@ -26,7 +24,7 @@ disable-model-invocation: true
 | 边界验证 | 在数据流入处解析为命名的领域类型。`Record<string, unknown>`（无论怎么拼写）止于该次解析。内部信任类型。见 **boundary-discipline** 原则技能。 |
 | Schema 派生类型 | 声明新 interface 之前先用 `Pick`/`Omit`/`Parameters`/`ReturnType`/`Awaited`/`typeof`。 |
 | 对象参数 | 传对象不传位置参数，参数顺序自说明。热路径（逐帧渲染、tokenizer、parser）例外。 |
-| 真测试 | 能跑的不 mock。优先框架的真测试原语并带泄漏/释放检查，UI 在运行中的构建里验证。只 mock 本地跑不了的。 |
+| 真测试 | 可直接运行的部分不要 mock。优先使用框架的真测试原语并带泄漏/释放检查，在运行中的构建里验证 UI。只 mock 本地无法运行的部分。 |
 | 结构化遥测 | 优先结构化日志诊断，带足以凭一个 id 调试的上下文。交付代码里无 `console.log`。 |
 
 示例见 `references/patterns.md`。

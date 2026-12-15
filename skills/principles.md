@@ -1,6 +1,6 @@
 # 二十四条工程原则（索引）
 
-> 翻译自 `skills/principle-*/SKILL.md`，每条的完整译文是独立文件，与上游目录一一对应。**Agent 运行时读取对应的中文原则技能。** 术语见 [TRANSLATION-GLOSSARY.md](../TRANSLATION-GLOSSARY.md)。
+> 本文件是中文仓库新增的导航索引。原则正文逐条依据上游 `skills/principle-*/SKILL.md` 翻译，完整译文各自存放在对应目录中。**Agent 运行时读取对应的中文原则技能。** 术语见 [TRANSLATION-GLOSSARY.md](../TRANSLATION-GLOSSARY.md)。
 
 每条原则是一个独立技能，`poteto-mode` 在任务开始时读它自己的内联索引，应用某条时才读该条的完整原文。这里同样按索引 + 独立文件组织，与上游的寻址结构保持一致。
 
@@ -36,7 +36,7 @@
 
 | # | 原则 | 适用时机 |
 |---|---|---|
-| 17 | [Prove It Works（证明它真的能跑）](principle-prove-it-works/SKILL.md) | 任务之后、宣布完成之前，对着真实制品验证 |
+| 17 | [Prove It Works（证明它有效）](principle-prove-it-works/SKILL.md) | 任务之后、宣布完成之前，对着真实制品验证 |
 | 18 | [Fix Root Causes（修根因）](principle-fix-root-causes/SKILL.md) | 调试时，把症状回溯到系统最初出错的那一处 |
 | 19 | [Sequence Work into Verifiable Units（串成可验证单元）](principle-sequence-verifiable-units/SKILL.md) | 多步骤工作，以及 commit 与 PR 的堆叠方式 |
 | 20 | [Test Behavior, Not Implementation（测行为不测实现）](principle-test-behavior-not-implementation/SKILL.md) | 写、改、保留测试时 |
@@ -54,15 +54,3 @@
 | # | 原则 | 适用时机 |
 |---|---|---|
 | 24 | [Encode Lessons in Structure（把教训编码进结构）](principle-encode-lessons-in-structure/SKILL.md) | 发现自己第二次写同一条指令，或注意到反复出现的纠正 |
-
-## 三条最值得先读的
-
-若只读三条：[Prove It Works](principle-prove-it-works/SKILL.md)（最普遍的失效模式是宣称完成而实际没完成）、[Attack the Premise](principle-attack-the-premise/SKILL.md)（最浪费时间的失效模式是连续修三次都没修好）、[Guard the Context Window](principle-guard-the-context-window/SKILL.md)（最隐蔽的失效模式是上下文污染后判断力下降）。
-
-## 三条容易被读歪的
-
-`Laziness Protocol` 不是偷懒，是克制加抽象，反义词是过度设计。`Never Block on the Human` 不是不要汇报，是不要为可逆决策索取批准，在不可逆操作前必须被更严的权限规则覆盖。`Experience First` 不是忽略技术约束，是功能范围与实现便利冲突时优先用户。
-
-## 一条统计
-
-24 个源文件合计 33,868 字符，24 篇译文合计约 16,100 字节（中文 UTF-8 三字节每字，约 5,300 汉字）。列表项数量逐条核对一致：90 = 90。

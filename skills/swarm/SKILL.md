@@ -4,7 +4,7 @@ description: fan-out（一对多并发派发）N 个并行 worker，收齐全部
 disable-model-invocation: true
 ---
 
-## Swarm
+# Swarm
 
 ## 开始（Start）
 
@@ -19,7 +19,7 @@ disable-model-invocation: true
 
 1. 写明完成谓词（done predicate），以及 swarm 必须返回的制品或报告。
 2. 选形状。切成多个切片（slice）分区，或用相同的任务简报（brief）让 N 个 worker 竞速，或两者混合。竞速或混合形状时，派生之前先声明 `first pass`、`rank all` 或 `best-of`。
-3. 从 pstack 配置文件的 `swarm workers` 行选 worker 模型（Cursor 中为 `~/.cursor/rules/pstack-models.mdc`，Claude Code 中为 `~/.claude/rules/pstack-models.md`，其他宿主环境为 `~/.agents/pstack-models.md`）。文件或该行缺失时，用 `grok-4.7-xhigh-fast`。`auto` 或 `inherit-parent` 时省略 `model`，让 worker 跑在父模型上。你的子智能体工具拒绝某个 slug 时，用默认值并说明。它拒绝默认值时，从其报错信息或你的宿主环境的模型清单里取同家族最近的合法 slug。模型竞速时，事先点名每个臂（arm）的模型。每个子智能体的推理档位与 fast/标准速度，按 **poteto-mode** 技能的子智能体（Subagents）一章为这件活来选。
+3. 从 pstack 配置文件的 `swarm workers` 行选择 worker 模型（Cursor 中为 `~/.cursor/rules/pstack-models.mdc`，Claude Code 中为 `~/.claude/rules/pstack-models.md`，其他宿主环境为 `~/.agents/pstack-models.md`）。文件或该行缺失时，使用 `claude-opus-5-5-high-fast`。`auto` 或 `inherit-parent` 表示使用父模型，此时省略 `model`。子智能体工具拒绝某个 slug 时，改用默认值并说明；如果默认值也被拒绝，从错误信息或宿主环境的模型清单中选择同家族最近的合法 slug。模型竞速时，预先指定每个 arm 使用的模型。每个子智能体的推理档位按 **poteto-mode** 技能的 Subagents 章节为任务选择。
 4. worker 要写输出时，给每个 worker 自己的可写输出。worker 验证或度量 commit 时，每份任务简报点名确切的 SHA。度量类任务简报还要点名方法（样本数、一个样本是什么、顺序）。worker 把两者都记进自己的结果。
 
 ## Phase B：扇出（Fan out）
@@ -28,7 +28,7 @@ disable-model-invocation: true
 
 worker 必须从非默认的已推送分支开始时，传 `cloud_base_branch`。
 
-**其他宿主环境。** 这些参数属于 Cursor 的 `Task` 工具，`environment: "cloud"` 跑的是 Cursor 云 agent。在其他宿主环境，用它的子智能体工具：Claude Code 的 `Agent`（`subagent_type: general-purpose`）、OpenCode 的 `task`（`subagent_type: general`）、Codex 的 `spawn_agent`。worker 在那边本地运行，所以给每个 worker 自己的 worktree（Git 工作树）或输出路径。任务简报与模型保留。你的工具没有的参数丢掉。宿主环境没有子智能体工具时（如无扩展的 Pi），自己逐个跑 worker。
+**其他宿主环境。** 这些参数属于 Cursor 的 `Task` 工具，`environment: "cloud"` 会在 Cursor 云端运行 agent。在其他宿主环境，用它的子智能体工具：Claude Code 的 `Agent`（`subagent_type: general-purpose`）、OpenCode 的 `task`（`subagent_type: general`）、Codex 的 `spawn_agent`。worker 在那边本地运行，所以给每个 worker 自己的 worktree（Git 工作树）或输出路径。任务简报与模型保留。你的工具没有的参数丢掉。宿主环境没有子智能体工具时（如无扩展的 Pi），自己逐个运行 worker。
 
 每份任务简报独立成立。包含目标、范围、确切的切片或竞速臂、如何验证、要报告什么。报告用 `PASS`、`ISSUES` 或 `BLOCKED` 并附证据。能证明缺陷的 worker 报 `ISSUES`，并列出它能证明的每一个问题，不只是第一个。
 

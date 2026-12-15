@@ -3,7 +3,7 @@ name: principle-redesign-from-first-principles
 description: 把新需求接入现有设计时应用。
 disable-model-invocation: true
 ---
-**适用时机**：把一个新需求接进已有设计时。
+# Redesign From First Principles（从第一性原理重新设计）
 
 接入变更时，不要把它拴在现有设计上。假想这个需求从第一天起就是根基假设，照此重设计。
 

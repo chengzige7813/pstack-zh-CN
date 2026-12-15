@@ -1,6 +1,6 @@
-# Worktree and simulator cleanup（worktree 与模拟器清理）`worktree-cleanup.md`
+### Worktree and simulator cleanup（worktree 与模拟器清理）`worktree-cleanup.md`
 
-1. 快照并审计。记录 `df -h /`，然后跑 `scripts/worktree-audit.sh [-b <pr-base-ref>] [repo-path]`（principle-build-the-lever）。不带 `-b` 时按 `origin/HEAD` 检查 `MERGED`，所以 PR 以别的分支为 base 时传 `-b origin/<branch>`。它从 `git worktree list` 读路径，绝不手打——手打的 `myrepo-worktrees/x` 会漏掉住在 `.cursor/worktrees/myrepo/x` 的那个（principle-encode-lessons-in-structure）。它按大小、年龄、合并状态、未提交工作、PR 状态、最近触碰它的会话给每个 worktree 分类，然后建议一个桶。会话记录扫描很慢，放后台。
+1. 快照并审计。记录 `df -h /`，然后运行 `scripts/worktree-audit.sh [-b <pr-base-ref>] [repo-path]`（principle-build-the-lever）。不带 `-b` 时按 `origin/HEAD` 检查 `MERGED`，所以 PR 以别的分支为 base 时传 `-b origin/<branch>`。它从 `git worktree list` 读取路径，绝不手动填写——手动填写的 `myrepo-worktrees/x` 会漏掉位于 `.cursor/worktrees/myrepo/x` 的那个（principle-encode-lessons-in-structure）。它按大小、年龄、合并状态、未提交工作、PR 状态、最近触碰它的会话给每个 worktree 分类，然后建议一个桶。会话记录扫描很慢，放后台。
 2. 桶是建议，不是许可。被钉住与活跃的会话才是真制品（principle-prove-it-works）。从用户或侧栏拿那个集合，交叉核对每个候选。杠杆（审计脚本）曾把用户钉住的 worktree 标成 `safe`，所以钉住集合获胜。
 3. 删除前验证用途。对每个 `verify-recent-chat` 行、或任何你存疑的东西，扇出子智能体读会话记录，报告该会话是否被钉住或进行中、触碰了哪些 worktree（principle-guard-the-context-window，会话记录是重活）。被钉住的会话会通过后台子智能体把 arena 和 repro 树派生到兄弟 worktree，那些即使名字从未出现在侧栏也属于在用。按"子智能体"一节选档位与速度。
 4. 不可逆损失前暂停。`wip:N` 是 N 个已跟踪未提交的编辑。先展示 diff 拿决策——删干净的 worktree 能从分支恢复，未提交的工作没了就是没了。`scratch:N` 是未跟踪的一次性产物，可安全丢弃，但要报出文件名。按自主权：干净、已合并、不在用的直接进行。`wip` 与在用的暂停。

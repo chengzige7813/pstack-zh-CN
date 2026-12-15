@@ -4,7 +4,7 @@ description: 引导用户完成 pstack 配置、使用 `/poteto-mode`，并为�
   加问题调用。
 disable-model-invocation: true
 ---
-## pstack 帮助
+# pstack 帮助
 
 回答用户关于 pstack 的问题，递给他们一条可以直接发送的 prompt，并附上答案所出的文件链接。
 帮助类问题，不要直接开工。
@@ -32,7 +32,7 @@ disable-model-invocation: true
 
 检查会改变答案的状态，只在有影响时提及：
 
-- 没有 pstack 配置文件（settings file）（Cursor 是 `~/.cursor/rules/pstack-models.mdc`，Claude Code 是 `~/.claude/rules/pstack-models.md`，其他宿主环境是 `~/.agents/pstack-models.md`）说明 `/setup-pstack` 还没为这个用户跑过，每个角色都在用默认模型。
+- 没有 pstack 配置文件（settings file）（Cursor 是 `~/.cursor/rules/pstack-models.mdc`，Claude Code 是 `~/.claude/rules/pstack-models.md`，其他宿主环境是 `~/.agents/pstack-models.md`）说明该用户还没有运行过 `/setup-pstack`，每个角色都在用默认模型。
 - 项目里没有 `verify-*` 技能或其他应用宿主（harness）说明 agent 没有脚本化手段驱动应用。
   问题涉及证明改动有效时，提及 `/create-verification-skill`。
 - 项目里没有形式化验证技能，说明测试够得着之外没有任何性质被检查。
@@ -40,39 +40,39 @@ disable-model-invocation: true
   已有其一、且它记录的"最后同步" commit 之后被覆盖代码变过的话，问题触及那段代码就提及 `/maintain-formal-verification-skill`。
 
 模型规则缺失且这件事要紧时，问用户是否现在就为每个角色挑模型、定推理预算（reasoning budget）。
-要紧的情形：用户是新用户、问题关于安装或成本、或答案取决于跑哪些模型。
+要紧的情形：用户是新用户、问题关于安装或成本，或答案取决于使用哪些模型。
 每次聊天至多问一次。
 需求本身也不清楚的话，两个问题一起问。给两个选择：
 
 - 现在：把 `/setup-pstack` 给他们打，同时也回答他们的问题。
-- 以后：回答他们的问题，另加一句：在他们跑 `/setup-pstack` 之前，每个角色继续用默认模型。
+- 以后：回答他们的问题，另加一句：在他们运行 `/setup-pstack` 之前，每个角色继续用默认模型。
 
 ## Get set up（完成安装配置）
 
 1. 在 Cursor 中按上游指南安装 pstack 插件。
-   其他宿主通过 Skills CLI 安装本中文仓库；发布地址确认前，按 README 所述状态处理。
-2. 跑 [`/setup-pstack`](../setup-pstack/SKILL.md)。
+   其他宿主支持 Agent Skills；本中文仓库尚未发布，暂不能通过 Skills CLI 从远端安装。
+2. 运行 [`/setup-pstack`](../setup-pstack/SKILL.md)。
    它询问推理预算，为每个角色映射模型，并写入一条规则。规则对新聊天生效。
    随后它会各推荐一次为项目生成验证技能与形式化验证技能，除非项目已有其一。
 3. 用 `/poteto-mode` 开一个真实任务，带一个目标，和一个能判过判不过的检查。
 
 安装本身什么也不改变，直到用户调用某个技能。
 只有 `/setup-pstack` 从用户的话里加载。
-[README](../../README.md) 与[指南首页](../../docs/guide/README.md)有细节。
+[README](../../README.md) 与[指南第 1 篇](../../docs/guide/01-setup.md)有细节。
 主动提出帮他们一起打磨第一条 prompt，依据本技能的 [`references/prompting.md`](references/prompting.md)。
 
 担心的是成本的话，讲清 token 花在哪、怎么少花。
 pstack 的额外 token 花在子智能体（subagent）与审阅 panel 上。
-重跑 `/setup-pstack` 选更小的预算或更便宜的模型。
-设为 `auto` 或 `inherit-parent` 的角色跑在聊天的模型上，聊天本身跑在 Auto 或便宜模型上时省 token。
-更短的 panel 清单跑更少的子智能体，每个条目一个。
+重新运行 `/setup-pstack`，选择更小的预算或更便宜的模型。
+设为 `auto` 或 `inherit-parent` 的角色使用聊天本身的模型；当聊天使用 Auto 或更便宜的模型时，这样能节省 token。
+缩短 panel 清单可以减少子智能体数量，每个条目对应一个子智能体。
 把 `/poteto-mode` 留给需要严谨度的活。
 
 pstack 原先以 Cursor 插件发布，也可在 Claude Code 中使用：先 `/plugin marketplace add cursor/plugins`，再 `/plugin install pstack@cursor-plugins`。
 在那里每个命令带 `pstack:` 前缀，如 `/pstack:poteto-mode`。
 [Claude Code 宿主适配](../../docs/harness/claude-code.md)说明 Cursor 名称的映射；需要 Cursor 专属功能（如 Bugbot 或 Automations）的步骤会被跳过并附一行说明。
 
-本镜像的技能在其他宿主环境（Claude Code、Codex、Pi、OpenCode 及其他）也能用，走 `npx skills add backnotprop/pstack`。
+上游英文技能可在其他宿主环境（Claude Code、Codex、Pi、OpenCode 等）通过 `npx skills add backnotprop/pstack` 安装。该命令安装的是上游英文版本，不是本中文镜像。中文仓库的发布状态见 [README](../../README.md)。
 [poteto-mode](../poteto-mode/SKILL.md) 的 Harness 章节把 Cursor 的子智能体、提问、会话记录与配置路径映射到对应宿主环境自己的。
 Custom Modes 是 Cursor 的功能。
 
@@ -109,6 +109,7 @@ Custom Modes 是 Cursor 的功能。
 | 以严谨度做任何非平凡任务 | [`/poteto-mode`](../poteto-mode/SKILL.md) |
 | 让 agent 开工前先复述它理解的目标与问题 | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |
 | 发送前把 prompt 改写得更深而非更大：顶级专业人士会补充什么、他们的原材料与方法、外加一道外部核查。返回改写后的 prompt，不执行任务 | [`/sharpen`](../sharpen/SKILL.md) |
+| 了解正在构建的事物对应的专家术语（包括借自相邻领域的术语），核实所有引用来源，并用这些术语重写描述 | [`/reframe`](../reframe/SKILL.md) |
 | 弄清代码现在怎么工作，或新代码该放哪 | [`/how`](../how/SKILL.md) |
 | 弄清代码为什么长这样，或某个数字从哪来 | [`/why`](../why/SKILL.md) |
 | 平实地讲解一个改动或子系统 | [`/teach`](../teach/SKILL.md) |
@@ -132,12 +133,13 @@ Custom Modes 是 Cursor 的功能。
 | 被覆盖代码变更后把形式化验证拉回一致，并弄清失败是漂移还是 bug | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
 | 向 PM 或设计师展示用户所见，画成经 TLA+ 模型检验的图，标注破坏规则的每个状态的最短路径 | [`/statechart`](../statechart/SKILL.md) |
 | 在汇报或采信一个性能数字之前先审查它 | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
-| 跑一次大型或横切的变更，或一次离开后回来审阅的变更 | [`/figure-it-out`](../figure-it-out/SKILL.md) |
+| 执行大型或横切的变更，或需要离开后再回来审阅的变更 | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | 运行期间记决策日志，事后审阅它 | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
 | 为每个角色挑模型并定推理预算 | [`/setup-pstack`](../setup-pstack/SKILL.md) |
 | 把用户自己的工作习惯变成个人 mode 技能 | [`/automate-me`](../automate-me/SKILL.md) |
 | 把一次完成的任务教给我们的东西变成技能修改 | [`/reflect`](../reflect/SKILL.md) |
 | 阻止 agent 在本仓库重复犯同样的错误 | [`/correct`](../correct/SKILL.md) |
+| 审计面向 Agent 的说明文字，把可强制执行的规则改为代码和检查，并通过盲测消融裁剪剩余内容 | [`/no-prose`](../no-prose/SKILL.md) |
 | 构建一个按钮能经 webhook 唤醒 Grok Bot 的页面 | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | 在 pstack 里找路 | `/poteto-help` |
 
@@ -148,13 +150,13 @@ Custom Modes 是 Cursor 的功能。
 
 - `/how` 解释代码做什么。`/why` 解释为什么。`/teach` 运行其中之一或两者，并平实讲解结果。
 - `/arena` 给每个 worker 同一份任务简报并合并最好的部分。`/swarm` 把工作切成切片或竞速，返回一份报告。
-- `/architect` 定完设计紧接着实现。加 "with checkpoint" 可在写代码前先审设计。
 - `/interrogate` 审 diff。`/blast-radius` 找 diff 之外的破坏，并证明那个让改动安全的唯一事实。
 - `/recall` 跨近期聊天重建上下文。`/ketchup` 只覆盖本聊天自用户上一条消息以来。
   恢复某个特定聊天或分支走 Session pickup 剧本。
 - `/figure-it-out` 设计一次严谨的运行。
   跨阶段或跨仓库的工作由 `/figure-it-out` 规划；当前仓库没有 `orchestrate` 剧本。
   Autonomous run 剧本把一个任务推进到终止条件。
+- `/correct` 从反复出现的 Agent 错误出发，编码修复。`/no-prose` 自顶向下审计现有文档、规则和技能，并通过盲测消融删除未通过的散文。
 
 不在 pstack 里：
 
@@ -205,7 +207,7 @@ pstack 没有规划技能。Cursor 的 Plan Mode 与它并行工作。
 | 通宵运行有动静但一无所成 | `/loop` 需要一个能判过判不过的检查，不是一个时长。见[指南「在睡眠时运行工作」](../../docs/guide/07-overnight.md)。 |
 | 回应拿绿色构建当成功证据 | 要真实的命令、流程、落库的值或 profile。这是 prove-it-works 原则。 |
 
-对跑偏的运行，[`references/prompting.md`](references/prompting.md) 有单行纠偏语。
+运行偏离预期时，[`references/prompting.md`](references/prompting.md) 提供单行纠偏语。
 [指南「配方与常见问题」](../../docs/guide/10-recipes-and-pitfalls.md)有更多示例与常见问题。
 
 ## Make pstack my own（把 pstack 变成自己的）
@@ -216,10 +218,9 @@ pstack 没有规划技能。Cursor 的 Plan Mode 与它并行工作。
   eval 剧本对技能修改做盲测。
 - 坏掉的技能在它自己的 PR 里修，不要在出错的那个功能工作里顺手修。
 
+详见[指南第 9 篇](../../docs/guide/09-make-it-yours.md)。
+
+## 回应（Reply）
+
+先给答案。代码块中至多给一个示例 prompt，适用时从 [`references/recipes.md`](references/recipes.md) 改编，然后链接到该文件。除非用户要求完整目录，否则保持简短。
 [指南「定制 pstack」](../../docs/guide/09-make-it-yours.md)逐一覆盖这些。
-
-## Reply（回应）
-
-答案先行。
-示例 prompt 至多给一条，放代码块里，[`references/recipes.md`](references/recipes.md) 有合适的就改编一条，然后附该文件的链接。
-用户没要完整地图就保持简短。

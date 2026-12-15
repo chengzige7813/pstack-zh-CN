@@ -3,7 +3,7 @@ name: principle-experience-first
 description: 遇到产品、UX 或功能范围权衡时应用。优先用户体验而非实现便利；宁可交付更少但打磨好的功能，也不交付更多粗糙功能。
 disable-model-invocation: true
 ---
-**适用时机**：产品、UX 或功能范围的权衡出现时。选用户惊喜，不选实现便利；交付更少但打磨好的功能，而不是更多粗糙的。
+# Experience First（先体验）
 
 实现便利与用户惊喜冲突时，选惊喜。
 

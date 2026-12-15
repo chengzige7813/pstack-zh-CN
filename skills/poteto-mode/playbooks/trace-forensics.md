@@ -1,8 +1,8 @@
-# Trace forensics（轨迹取证）`trace-forensics.md`
+### Trace forensics（轨迹取证）`trace-forensics.md`
 
 **你拥有来自制品的诊断。**
 
-区别于 **Runtime forensics**（对活进程做仪表测量）。这里采集已经存在。制品是固定的数据集，读它，不要重跑。工具保持通用：cpuprofile 和 `.json.gz` 用 DevTools 或 trace 解析器，spindump 用文本编辑器，heapsnapshot 用你的堆工具。
+区别于 **Runtime forensics**（对活进程做仪表测量）。这里采集已经存在。制品是固定的数据集，读取它，不要重新采集。工具保持通用：cpuprofile 和 `.json.gz` 用 DevTools 或 trace 解析器，spindump 用文本编辑器，heapsnapshot 用你的堆工具。
 
 1. 识别格式，用对的工具加载。大制品在子智能体里解析（**principle-guard-the-context-window** 技能），主线程只留压缩后的发现。按"子智能体"一节选档位与速度。
 2. 把原始制品变成可查询的形态。把 trace 或堆快照灌进 sqlite，每个样本、帧或节点一行。先拿到可查询的形状，再开始读。
